@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Angular Momentum &amp; Angular Impulse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Source+Serif+4:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef1f3;--panel:#fafbfb;--ink:#15202b;--mute:#566573;--rule:#c8d0d6;--steel:#1f5b85;--soft:#dbe8f1;--ok:#2a7a4b;--okbg:#dff1e6;--bad:#a8402f;--badbg:#f6e0db;--hl:#e9b52d;color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#11181f;--panel:#18222c;--ink:#e6ecf1;--mute:#94a3b0;--rule:#2c3a46;--steel:#6fb0dc;--soft:#1d3446;--ok:#6cc58f;--okbg:#17301f;--bad:#ee8b78;--badbg:#3a1f1a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#11181f;--panel:#18222c;--ink:#e6ecf1;--mute:#94a3b0;--rule:#2c3a46;--steel:#6fb0dc;--soft:#1d3446;--ok:#6cc58f;--okbg:#17301f;--bad:#ee8b78;--badbg:#3a1f1a;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{background:var(--bg);color:var(--ink);font:400 1rem/1.65 "Instrument Sans",system-ui,sans-serif;display:grid;grid-template-columns:230px minmax(0,1fr);min-height:100vh}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--steel);outline-offset:2px}
+aside{position:sticky;top:0;align-self:start;height:100vh;padding:2rem 1.5rem;border-right:1px solid var(--rule);display:flex;flex-direction:column;gap:2rem}
+aside b{font:600 1.05rem/1.3 "Source Serif 4",Georgia,serif}
+aside nav{display:flex;flex-direction:column;gap:.25rem}
+aside nav a{text-decoration:none;color:var(--mute);padding:.35rem .75rem;border-left:2px solid var(--rule);font-weight:500;font-size:.95rem}
+aside nav a:hover{color:var(--ink);border-color:var(--steel)}
+.score{margin-top:auto;font-size:.9rem;color:var(--mute)}
+.score strong{display:block;font:600 1.6rem "Source Serif 4",Georgia,serif;color:var(--ink)}
+.bar{height:6px;background:var(--rule);border-radius:3px;margin:.5rem 0;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--steel);transition:width .3s}
+main{padding:3rem clamp(1.25rem,5vw,4rem) 5rem;max-width:880px;width:100%}
+h1{font:600 clamp(2rem,5vw,3.2rem)/1.1 "Source Serif 4",Georgia,serif;letter-spacing:-.02em;max-width:16ch}
+.lede{color:var(--mute);max-width:56ch;margin:1rem 0 2rem}
+h2{font:600 1.7rem/1.2 "Source Serif 4",Georgia,serif;margin-bottom:1.25rem}
+section{margin-top:4rem}
+.lab{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:1rem 1rem 1.25rem}
+.lab svg{width:100%;height:auto;display:block}
+.ctl{display:flex;flex-wrap:wrap;gap:1rem 2rem;align-items:center;margin-top:.5rem}
+.ctl label{font-weight:500;font-size:.95rem}
+.ctl input[type=range]{width:200px;accent-color:var(--steel);vertical-align:middle;margin-left:.5rem}
+.read{font:1.15rem "Source Serif 4",Georgia,serif}
+.cap{color:var(--mute);font-size:.9rem;margin-top:.5rem}
+.th{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:1rem 2.5rem;padding:1.5rem 0;border-top:1px solid var(--rule)}
+.th h3{font-size:1.05rem;font-weight:600}
+.th p{color:var(--mute);margin-top:.4rem;font-size:.95rem}
+.f{font:1.15rem/1.5 "Source Serif 4",Georgia,serif;background:var(--soft);border-radius:8px;padding:.9rem 1.1rem;overflow-x:auto;align-self:start}
+.f small{display:block;font:.85rem "Instrument Sans",sans-serif;color:var(--mute);margin-top:.35rem}
+.note{border-left:4px solid var(--hl);background:var(--panel);padding:1rem 1.25rem;border-radius:0 8px 8px 0;margin-top:1rem}
+ol.steps{list-style:none;counter-reset:s;padding:0}
+ol.steps>li{counter-increment:s;position:relative;padding:0 0 1.5rem 3rem;border-left:1px solid var(--rule);margin-left:1rem}
+ol.steps>li::before{content:counter(s);position:absolute;left:-1rem;top:0;width:2rem;height:2rem;border-radius:50%;background:var(--steel);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:.9rem}
+ol.steps ul{margin:.4rem 0 0 1.1rem;color:var(--mute)}
+.q{background:var(--panel);border:1px solid var(--rule);border-radius:10px;padding:1.4rem;margin-bottom:1.25rem}
+.q header{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.q h3{font-size:1.05rem;font-weight:600}
+.pts{color:var(--mute);font-size:.85rem;white-space:nowrap}
+.prompt{margin:.6rem 0 1rem}
+.opts{display:grid;gap:.5rem}
+.opts label{display:flex;gap:.7rem;align-items:center;padding:.65rem .85rem;border:1px solid var(--rule);border-radius:8px;cursor:pointer}
+.opts label:hover{border-color:var(--steel)}
+.opts label:has(input:checked){border-color:var(--steel);background:var(--soft)}
+.opts input{accent-color:var(--steel)}
+.opts label.right{border-color:var(--ok);background:var(--okbg)}
+.opts label.wrong{border-color:var(--bad);background:var(--badbg)}
+.num{display:flex;gap:.6rem;align-items:center}
+.num input{width:170px;padding:.55rem .75rem;border:1px solid var(--rule);border-radius:8px;font:inherit;background:var(--bg);color:var(--ink)}
+button{font:600 .95rem "Instrument Sans",sans-serif;background:var(--steel);color:var(--bg);border:0;border-radius:8px;padding:.65rem 1.2rem;cursor:pointer}
+button.ghost{background:none;color:var(--ink);border:1px solid var(--rule)}
+button:disabled{opacity:.45;cursor:default}
+.act{margin-top:1rem}
+.res{margin-top:1rem;padding:1rem 1.15rem;border-radius:8px}
+.res.ok{background:var(--okbg);border-left:4px solid var(--ok)}
+.res.bad{background:var(--badbg);border-left:4px solid var(--bad)}
+.res b{display:block;margin-bottom:.35rem}
+.res p{font-size:.95rem}
+.res .m{font-family:"Source Serif 4",Georgia,serif}
+@media(max-width:860px){body{display:block}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:1rem;padding:1rem 1.25rem;border-right:0;border-bottom:1px solid var(--rule)}aside nav{flex-direction:row;flex-wrap:wrap}aside nav a{border-left:0;border-bottom:2px solid var(--rule);padding:.25rem .5rem}.score{margin:0 0 0 auto}.score strong{display:inline;font-size:1.1rem}.bar{display:none}.th{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<aside>
+  <b>Angular momentum &amp; impulse</b>
+  <nav aria-label="Sections"><a href="#top">Overview</a><a href="#theory">Theory</a><a href="#method">Method</a><a href="#practice">Practice</a></nav>
+  <div class="score" aria-live="polite"><strong id="sc">0 / 100</strong><div class="bar"><i id="bar"></i></div><span id="ans">0 of 7 checked</span></div>
+</aside>
+<main id="top">
+  <h1>Angular momentum and angular impulse</h1>
+  <p class="lede">Dynamics theory, a five-step solving method, and seven practice questions with worked solutions.</p>
+
+  <div class="lab">
+    <svg viewBox="0 0 560 250" role="img" aria-label="A particle moving in a straight line at perpendicular distance d from point O">
+      <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--steel)"/></marker></defs>
+      <line id="pth" x1="30" x2="540" y1="106" y2="106" stroke="var(--rule)" stroke-width="2" stroke-dasharray="6 5"/>
+      <line id="perp" x1="90" x2="90" y1="106" y2="200" stroke="var(--ink)" stroke-width="1.5"/>
+      <circle cx="90" cy="200" r="6" fill="var(--ink)"/><text x="102" y="220" fill="var(--ink)" font-family="Source Serif 4,serif" font-style="italic" font-size="18">O</text>
+      <text id="dl" x="98" y="150" fill="var(--ink)" font-family="Source Serif 4,serif" font-style="italic" font-size="18">d</text>
+      <line id="vel" y1="106" y2="106" stroke="var(--steel)" stroke-width="3" marker-end="url(#ah)"/>
+      <circle id="par" r="11" cy="106" fill="var(--steel)"/>
+    </svg>
+    <div class="ctl">
+      <label>Distance from O to the path <input id="d" type="range" min="0" max="2.4" step="0.1" value="1.2"></label>
+      <div class="read" id="rd"></div>
+    </div>
+    <p class="cap">Particle: m = 2 kg, v = 4 m/s. Only the perpendicular distance d matters, so H<sub>O</sub> stays constant as the particle moves along the line. Set d to 0 and it vanishes.</p>
+  </div>
+
+  <section id="theory">
+    <h2>Core theory</h2>
+    <div class="th"><div><h3>Angular momentum of a particle</h3><p>The moment of the particle’s linear momentum about a fixed point O. <em>r</em> runs from O to the particle; <em>d</em> is the perpendicular distance from O to the line of action of <b>v</b>.</p></div>
+      <div class="f"><b>H</b><sub>O</sub> = <b>r</b> × <i>m</i><b>v</b><br><i>H</i><sub>O</sub> = <i>mvd</i> = <i>mvr</i> sin θ<small>Unit: N·m·s (kg·m²/s)</small></div></div>
+    <div class="th"><div><h3>Equation of motion in angular form</h3><p>The sum of external moments about O equals the rate of change of angular momentum about O.</p></div>
+      <div class="f">Σ<b>M</b><sub>O</sub> = <b>Ḣ</b><sub>O</sub> = d<b>H</b><sub>O</sub>/d<i>t</i></div></div>
+    <div class="th"><div><h3>Angular impulse</h3><p>The time integral of the moment. For a constant moment over Δ<i>t</i> = <i>t</i><sub>2</sub> − <i>t</i><sub>1</sub>, it reduces to <i>M</i>Δ<i>t</i>.</p></div>
+      <div class="f">∫<sub><i>t</i>₁</sub><sup><i>t</i>₂</sup> <b>M</b><sub>O</sub> d<i>t</i><small>Unit: N·m·s</small></div></div>
+    <div class="th"><div><h3>Impulse–momentum and conservation</h3><p>Integrating the equation of motion over time gives the principle of angular impulse and momentum. If Σ<b>M</b><sub>O</sub> = <b>0</b>, angular momentum about O is conserved.</p></div>
+      <div class="f"><b>H</b><sub>O,1</sub> + ∫ Σ<b>M</b><sub>O</sub> d<i>t</i> = <b>H</b><sub>O,2</sub><small>Zero moment: <b>H</b><sub>O,2</sub> = <b>H</b><sub>O,1</sub></small></div></div>
+    <div class="note"><b>Line-of-action rule.</b> A particle moving along a straight line through O has d = 0, so its angular momentum about O is zero at every instant.</div>
+  </section>
+
+  <section id="method">
+    <h2>How to solve these problems</h2>
+    <ol class="steps">
+      <li><b>Choose O and a positive sense.</b> Pick the reference point and a positive rotation direction, such as counterclockwise.</li>
+      <li><b>Check the geometry.</b> If the path passes through O, H<sub>O</sub> = 0. Otherwise find the radius or moment arm from O.</li>
+      <li><b>Find the initial angular momentum.</b> If the system starts from rest, H<sub>O,1</sub> = 0.</li>
+      <li><b>Compute the angular impulse.</b>
+        <ul><li>Given directly: use that value.</li><li>Constant M: multiply M × Δt.</li><li>M as a function of time: integrate M(t) from t₁ to t₂.</li></ul></li>
+      <li><b>Apply H<sub>O,1</sub> + impulse = H<sub>O,2</sub>.</b> Then use H<sub>O,2</sub> = m v r to find the speed of a particle on a light rod of length r.</li>
+    </ol>
+  </section>
+
+  <section id="practice">
+    <h2>Practice questions</h2>
+    <div id="qs"></div>
+    <button class="ghost" id="reset">Reset all questions</button>
+  </section>
+</main>
+<script>
+const $=s=>document.querySelector(s);
+const FIG=`<svg viewBox="0 0 320 190" role="img" aria-label="A light rod pivoted at O with a couple M, carrying a sphere 0.6 m from O" style="width:100%;max-width:360px;display:block;margin:0 0 1rem"><defs><marker id="ah2" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--steel)"/></marker></defs><path d="M60 150h40l-10-40H70z" fill="var(--rule)"/><line x1="80" y1="70" x2="250" y2="160" stroke="var(--mute)" stroke-width="7" stroke-linecap="round"/><circle cx="262" cy="166" r="22" fill="var(--steel)"/><circle cx="80" cy="70" r="7" fill="var(--panel)" stroke="var(--ink)" stroke-width="2"/><path d="M72 99.6A30 30 0 1 1 86 40.3" fill="none" stroke="var(--steel)" stroke-width="3" marker-end="url(#ah2)"/><g font-family="Source Serif 4,serif" font-style="italic" font-size="17" fill="var(--ink)"><text x="26" y="76">M</text><text x="94" y="92">O</text></g><line x1="93" y1="45" x2="275" y2="141" stroke="var(--ink)" stroke-width="1"/><text x="205" y="82" font-family="Source Serif 4,serif" font-size="15" fill="var(--ink)">0.6 m</text></svg>`;
+const Q=[
+{t:"Definition of angular momentum",p:"Angular momentum is defined as:",o:["Cross product of the force and the velocity","Integral of moment over time","Rate of change of the linear momentum","Moment of the linear momentum"],a:"d",pts:10,
+ s:"Angular momentum about a point is the moment of the linear momentum, <b>H</b><sub>O</sub> = <b>r</b> × <i>m</i><b>v</b>, just as moment is the moment of a force. Option b is angular impulse; option c is the net force Σ<b>F</b>."},
+{t:"Definition of angular impulse",p:"Angular impulse is defined as:",o:["Product of mass and velocity","Rate of change of angular momentum","Integral of moment over time","Cross product of force and velocity"],a:"c",pts:10,
+ s:"Like linear impulse ∫<b>F</b> d<i>t</i>, angular impulse is ∫<b>M</b><sub>O</sub> d<i>t</i>. Option b is the moment Σ<b>M</b><sub>O</sub> itself."},
+{t:"Zero net external moment",p:"If the net external moment about a point is zero, then:",o:["Angular momentum is conserved","Velocity is constant","Linear momentum is zero","Angular momentum is zero"],a:"a",pts:10,
+ s:"Σ<b>M</b><sub>O</sub> = d<b>H</b><sub>O</sub>/d<i>t</i> = <b>0</b>, so <b>H</b><sub>O</sub> is constant. It need not be zero, and velocity need not be constant."},
+{t:"Meaning of ΣM<sub>O</sub> = Ḣ<sub>O</sub>",p:"The relation ΣM<sub>O</sub> = Ḣ<sub>O</sub> represents:",o:["Work-energy principle","Equation of motion in linear form","Equation of motion in angular form","Conservation of energy"],a:"c",pts:10,
+ s:"The dot means d/d<i>t</i>. It is the angular counterpart of Σ<b>F</b> = <i>m</i><b>a</b>."},
+{t:"Line of motion through O",p:"A particle moves in a straight line passing through point O. Its angular momentum about O is:",o:["Maximum","Increasing","Zero","Constant"],a:"c",pts:10,
+ s:"The perpendicular distance from O to the line of action of <b>v</b> is zero, so <i>H</i><sub>O</sub> = <i>mvd</i> = 0.<br>Zero is also constant, but Zero is the specific answer expected here."},
+{t:"Final angular momentum",p:"A particle initially has zero angular momentum. A constant moment acts for 5 s, producing an angular impulse of 54 N·m·s. The final angular momentum is:",a:54,tol:.1,u:"N·m·s",pts:20,
+ s:"<i>H</i><sub>2</sub> = <i>H</i><sub>1</sub> + impulse = 0 + 54 = <b>54 N·m·s</b>."},
+{t:"Speed after a time-varying couple",p:"A 2kg sphere is attached to the light rigid rod, which rotates in the horizontal plane centered at O. If the system is subjected to a couple moment M = 9.6 t² Nm where t is in seconds, determine the speed of the sphere at the instant t = 6s starting from rest.",fig:FIG,a:576,tol:1,u:"m/s",pts:30,
+ s:"<b>Impulse:</b> ∫<sub>0</sub><sup>6</sup> 9.6<i>t</i>² d<i>t</i> = 3.2 × 6³ = 691.2 N·m·s.<br><b>Final momentum:</b> <i>H</i><sub>O,2</sub> = 0 + 691.2 = 691.2 N·m·s.<br><b>Speed:</b> 691.2 = (2)(<i>v</i>)(0.6) = 1.2<i>v</i>, so <i>v</i> = <b>576 m/s</b>.<br>The rod is treated as massless and the sphere as a particle 0.6 m from O, as in the figure."}
+];
+let got={};
+function build(){
+  got={};const box=$("#qs");box.innerHTML="";
+  Q.forEach((q,i)=>{
+    const el=document.createElement("article");el.className="q";
+    el.innerHTML=`<header><h3>Question ${i+1}: ${q.t}</h3><span class="pts">${q.pts} pts</span></header><p class="prompt">${q.p}</p>${q.fig||""}`+
+    (q.o?`<div class="opts">${q.o.map((o,j)=>`<label><input type="radio" name="q${i}" value="${"abcd"[j]}"><span>${"abcd"[j]}. ${o}</span></label>`).join("")}</div>`
+        :`<div class="num"><input type="number" step="any" aria-label="Your answer" placeholder="Your answer"><span>${q.u}</span></div>`)+
+    `<div class="act"><button>Check answer</button></div><div class="res" hidden></div>`;
+    el.querySelector("button").onclick=()=>check(el,q,i);
+    box.appendChild(el);
+  });
+  score();
+}
+function check(el,q,i){
+  let ok=false,v;
+  if(q.o){const c=el.querySelector("input:checked");if(!c)return msg(el,"","Choose an option first.");v=c.value;ok=v===q.a;
+    el.querySelectorAll(".opts label").forEach(l=>{const x=l.querySelector("input");if(x.value===q.a)l.classList.add("right");else if(x.checked)l.classList.add("wrong")});}
+  else{v=parseFloat(el.querySelector(".num input").value);if(isNaN(v))return msg(el,"","Enter a number first.");ok=Math.abs(v-q.a)<=q.tol;}
+  got[i]=ok?q.pts:0;
+  el.querySelectorAll("input").forEach(x=>x.disabled=true);el.querySelector("button").disabled=true;
+  const ans=q.o?`${q.a}. ${q.o["abcd".indexOf(q.a)]}`:`${q.a} ${q.u}`;
+  msg(el,ok?"ok":"bad",ok?`Correct. +${q.pts} pts`:`Not quite. The answer is ${ans}.`,q.s);score();
+}
+function msg(el,cls,head,sol){const r=el.querySelector(".res");r.hidden=false;r.className="res "+cls;r.innerHTML=`<b>${head}</b>`+(sol?`<p class="m">${sol}</p>`:"");}
+function score(){const s=Object.values(got).reduce((a,b)=>a+b,0),n=Object.keys(got).length;
+  $("#sc").textContent=s+" / 100";$("#bar").style.width=s+"%";$("#ans").textContent=n+" of 7 checked";}
+$("#reset").onclick=build;build();
+
+/* hero diagram */
+const O=200,sc=70,m=2,v=4,rm=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let px=300,t0=0;
+function draw(){const d=+$("#d").value,y=O-d*sc;
+  $("#pth").setAttribute("y1",y);$("#pth").setAttribute("y2",y);
+  $("#perp").setAttribute("y1",y);$("#perp").style.display=d?"":"none";$("#dl").setAttribute("y",(y+O)/2+6);$("#dl").style.display=d?"":"none";
+  const p=$("#par");p.setAttribute("cx",px);p.setAttribute("cy",y);
+  const a=$("#vel");a.setAttribute("x1",px+14);a.setAttribute("x2",px+64);a.setAttribute("y1",y);a.setAttribute("y2",y);
+  $("#rd").innerHTML=`<i>H</i><sub>O</sub> = <i>mvd</i> = 2 × 4 × ${d.toFixed(1)} = <b>${(m*v*d).toFixed(1)}</b> N·m·s`;}
+$("#d").oninput=draw;
+function tick(t){px=300+110*Math.sin(t/1100);draw();requestAnimationFrame(tick)}
+draw();if(!rm)requestAnimationFrame(tick);
+</script>
+</body>
+</html>
