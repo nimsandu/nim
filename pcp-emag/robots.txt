@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nimaat.top/pcp-emag/sitemap.xml
