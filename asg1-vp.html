@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Viva Prep – Smart Supermarket System (GRP A12)</title>
+<meta name="claude:search" content="A study page for a Python programming viva on a console supermarket system. It has per-person speaking scripts, a function-by-function walkthrough, known bugs with honest answers, live-coding drills with solutions, a flashcard Q&amp;A drill, a predict-the-output quiz, a timed self-scored mock viva, a line-by-line code explorer and a step-through purchase tracer. Also known as a viva cheat sheet.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#fafaf7;--card:#fff;--tx:#1d1d1b;--mut:#6b6b66;--ac:#c2410c;--bd:#e3e1d8;--code:#f1efe6;--ok:#15803d;--bad:#b91c1c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#161615;--card:#1f1f1d;--tx:#ecebe6;--mut:#9a9990;--ac:#fb923c;--bd:#33332f;--code:#2a2a27;--ok:#4ade80;--bad:#f87171}}
+:root[data-theme="dark"]{--bg:#161615;--card:#1f1f1d;--tx:#ecebe6;--mut:#9a9990;--ac:#fb923c;--bd:#33332f;--code:#2a2a27;--ok:#4ade80;--bad:#f87171}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:860px;margin:0 auto;padding:16px}
+h1{font-size:1.4rem;margin:.2em 0}h2{font-size:1.15rem;margin:1.2em 0 .4em}
+.sub{color:var(--mut);margin:0 0 12px}
+nav{display:flex;gap:6px;flex-wrap:wrap;position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:8px 0;z-index:5}
+nav button,.b{border:1px solid var(--bd);background:var(--card);color:var(--tx);padding:8px 12px;border-radius:8px;font:inherit;cursor:pointer}
+nav button.on,.b.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:12px 14px;margin:10px 0}
+.tag{display:inline-block;font-size:.75rem;border:1px solid var(--bd);border-radius:99px;padding:1px 8px;color:var(--mut);margin-right:4px}
+pre{background:var(--code);padding:10px;border-radius:8px;overflow-x:auto;font:13px/1.45 ui-monospace,Menlo,Consolas,monospace;margin:8px 0}
+details summary{cursor:pointer;font-weight:600}
+.say{border-left:3px solid var(--ac);padding-left:10px;color:var(--tx)}
+.fc{min-height:150px}.row{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.ok{color:var(--ok)}.bad{color:var(--bad)}
+section{display:none}section.on{display:block}
+:root{--bg:#f6f3ec;--card:#fff;--tx:#22201c;--mut:#78746b;--ac:#c2410c;--bd:#e8e3d6;--code:#f0eadb;--ok:#15803d;--bad:#b91c1c;--glow:rgba(234,88,12,.13);--sh:0 1px 2px rgba(40,30,10,.05),0 10px 24px -14px rgba(40,30,10,.28);--cb:#1d2130}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#121214;--card:#1b1b1f;--tx:#ecebe6;--mut:#9d9a92;--ac:#ff8a4c;--bd:#2c2c31;--code:#2b2b31;--ok:#4ade80;--bad:#f87171;--glow:rgba(251,146,60,.15);--sh:0 1px 2px rgba(0,0,0,.4),0 10px 24px -14px rgba(0,0,0,.7);--cb:#0c0d11}}
+:root[data-theme="dark"]{--bg:#121214;--card:#1b1b1f;--tx:#ecebe6;--mut:#9d9a92;--ac:#ff8a4c;--bd:#2c2c31;--code:#2b2b31;--ok:#4ade80;--bad:#f87171;--glow:rgba(251,146,60,.15);--sh:0 1px 2px rgba(0,0,0,.4),0 10px 24px -14px rgba(0,0,0,.7);--cb:#0c0d11}
+body{background:radial-gradient(900px 380px at 50% -120px,var(--glow),transparent 70%),var(--bg);-webkit-font-smoothing:antialiased;letter-spacing:.005em}
+main{max-width:880px;padding:14px 16px 56px}
+.hero{position:relative;background:linear-gradient(135deg,#9a3412,#c2410c 60%,#b45309);color:#fff;border-radius:20px;padding:22px 20px 18px;margin:6px 0 10px;box-shadow:var(--sh);overflow:hidden}
+.hero::after{content:"";position:absolute;right:-50px;top:-50px;width:190px;height:190px;border-radius:50%;background:rgba(255,255,255,.1)}
+.hero .kick{font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;opacity:.85;font-weight:600}
+.hero h1{font-size:1.75rem;line-height:1.15;margin:.3em 0 .55em;font-weight:800}
+.chips{display:flex;gap:8px;flex-wrap:wrap;position:relative;z-index:1}
+.chips span{background:rgba(255,255,255,.18);border-radius:99px;padding:4px 12px;font-size:.84rem}
+#tg{position:absolute;right:14px;top:14px;z-index:2;border:0;background:rgba(255,255,255,.2);color:#fff;border-radius:99px;width:38px;height:38px;font-size:1.05rem;cursor:pointer}
+.sub{font-size:.92rem}
+nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:8px;padding:10px 2px;margin:0 -2px;background:color-mix(in srgb,var(--bg) 88%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+nav::-webkit-scrollbar{display:none}
+nav button{white-space:nowrap;border-radius:99px;padding:8px 14px;font-weight:600;font-size:.9rem;flex:none}
+nav button.on,.b.on{background:linear-gradient(135deg,#b93a0b,#d9480f);border-color:transparent;color:#fff;box-shadow:0 6px 14px -6px rgba(217,72,15,.6)}
+.b,nav button{transition:transform .12s,box-shadow .12s,border-color .12s}
+.b{border-radius:12px;padding:10px 14px;min-height:42px}
+.b:hover,nav button:hover{border-color:var(--ac)}
+.b:active,nav button:active{transform:scale(.96)}
+.b:focus-visible,nav button:focus-visible,summary:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+h2{font-size:1.22rem;margin:1.5em 0 .5em;display:flex;align-items:center;gap:10px;font-weight:750}
+h2::before{content:"";width:5px;height:1.15em;border-radius:3px;background:linear-gradient(var(--ac),#f59e0b);flex:none}
+.card{border-radius:16px;padding:14px 16px;margin:12px 0;box-shadow:var(--sh)}
+.tag{background:var(--code);border:0;font-weight:600;padding:2px 10px}
+pre{background:var(--cb);color:#e6e9f2;border-radius:12px;padding:12px 14px;border:1px solid rgba(255,255,255,.06)}
+code{background:var(--code);color:var(--ac);padding:1px 6px;border-radius:6px;font:.88em ui-monospace,Menlo,Consolas,monospace}
+.say{border-left:4px solid var(--ac);background:color-mix(in srgb,var(--ac) 9%,transparent);padding:9px 12px;border-radius:0 10px 10px 0}
+summary{list-style:none;display:flex;align-items:center;gap:8px;padding:2px 0}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"\25B8";color:var(--ac);transition:transform .15s;flex:none}
+details[open]>summary::before{transform:rotate(90deg)}
+details[open]>summary{margin-bottom:6px}
+section.on{animation:fin .28s ease}
+@keyframes fin{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media (max-width:480px){.hero h1{font-size:1.45rem;padding-right:34px}.b{padding:10px 12px}}
+html{-webkit-text-size-adjust:100%}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.card{overflow-wrap:break-word}
+.b,nav button{min-height:44px}
+#card{cursor:pointer;user-select:none;-webkit-user-select:none}
+@media (max-width:700px){
+main{padding:8px 12px 40px}
+.hero{padding:18px 16px 14px;border-radius:16px}
+.hero h1{font-size:1.45rem;padding-right:52px}
+#tg{width:44px;height:44px}
+.chips span{font-size:.8rem;padding:3px 10px}
+h2{font-size:1.1rem}
+.card{padding:12px 13px;border-radius:14px}
+pre{font-size:12.5px;padding:10px 11px}
+#quiz .row{flex-direction:column}
+#quiz .row .b{width:100%;text-align:left}
+#flt{gap:6px}
+#flt .b{flex:1 1 auto;padding:8px 10px;font-size:.86rem;min-height:40px}
+#card p,#exam .fc p{font-size:1.05rem}
+#lns .b{overflow-wrap:anywhere}
+#qa>.row:last-child,#exam>.row:last-child,#trace>.row:last-child{position:sticky;bottom:0;z-index:4;margin:12px -12px 0;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid var(--bd)}
+#qa>.row:last-child .b,#exam>.row:last-child .b,#trace>.row:last-child .b{flex:1}
+}
+</style></head><body><main>
+<header class="hero"><button id="tg" title="Light / dark" aria-label="Toggle light or dark">&#9728;</button><div class="kick">EC1451 · GRP A12 · Viva toolkit</div><h1>Smart Supermarket System</h1><div class="chips"><span><b id="n1"></b> flashcards</span><span><b id="n2"></b> quiz questions</span><span><b>22</b> functions</span><span>3 owners, all covered</span></div></header>
+<p class="sub">GRP A12 · you must be able to explain <b>everyone's</b> code. Read tabs in order; finish with the Q&amp;A drill.</p>
+<nav id="nav"></nav>
+
+<section id="start"></section><section id="walk"></section><section id="traps"></section><section id="drills"></section><section id="qa"></section><section id="quiz"></section><section id="exam"></section><section id="code"></section><section id="trace"></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+const OWN={N:'Kottage (Nimsandu)',T:'Thuvarani',J:'Jayathilini (Sedasna)'};
+
+/* ---------- START ---------- */
+const scripts=[
+['Kottage N.N. – cart, billing, main menu',"I wrote fpi, cart_position, add_to_cart, calculate_total, view_cart, print_receipt, checkout and main_menu. fpi searches the parallel lists for an ID and returns its index, or -1. add_to_cart loops until the user types x; it validates the ID, checks stock minus what is already in the cart, then appends a new cart line or increases the existing one. checkout re-checks stock, shows the bill, asks y/n, and on y reduces stock, updates sales_summary and prints the receipt. The cart is emptied either way."],
+['Thuvarani K. – login, add/update product, menus',"I wrote login, add_product, update_product and the customer and officer menus. login allows 3 attempts using a counter in a while loop, then prints access denied. add_product validates the ID is unique and the name and category are not empty, then appends to all five parallel lists. update_product finds the index, shows current details and lets the officer change price or stock. The menus are while loops with an if/elif chain on a running flag."],
+['Jayathilini M.N.S. – display, search, reports',"I wrote show_products, search_product, officer_view, low_stock and report. show_products loops over the lists and prints a table, showing 'Out of stocks' when stock is 0. officer_view adds a status: OUT if 0, LOW if at most LOW_STOCK, else OK. low_stock lists items at or below the threshold with a found counter. report prints completed purchases and revenue from sales_summary."]];
+$('start').innerHTML='<h2>60-second scripts (say these out loud twice)</h2>'+scripts.map(s=>`<div class="card"><b>${s[0]}</b><p class="say">${s[1]}</p></div>`).join('')+
+`<h2>Viva tactics</h2><div class="card"><ul>
+<li><b>Know the data model:</b> 5 parallel lists (ids, names, categories, prices, stocks) – same index = same product. Cart = 2 lists (cart_ids, cart_qtys). sales_summary = [count, revenue].</li>
+<li><b>Trace, don't memorise:</b> when asked to explain a line, say what the variables hold with a real example (e.g. pid=106 → idx=5 → stock 60).</li>
+<li><b>Be honest about flaws</b> (see Traps tab). Saying "this is a limitation, here is the fix" scores better than being caught.</li>
+<li><b>When asked to change code:</b> say the plan first, change one thing, run it, test one valid and one invalid input.</li>
+<li><b>When asked to remove and redo a chunk:</b> write the simplest version that works first, then improve.</li>
+<li>Names in code comments (Nimsandu, Sedasna) are first names of Kottage and Jayathilini.</li></ul></div>
+<h2>Program map</h2><pre>main_menu ─┬─ customer_menu ─ show_products / search_product / add_to_cart / view_cart / checkout
+           └─ login → officer_menu ─ officer_view / add_product / update_product / low_stock / report
+helpers: get_int  get_float  get_nonzero  money  fpi  cart_position  calculate_total  print_receipt   (22 functions total)</pre>`;
+
+/* ---------- WALKTHROUGH ---------- */
+const W=[
+['get_int(prompt)','All','Reads text, loops while it is not all digits or is &lt;= 0, returns int. Uses <code>isdigit()</code> so "abc", "-4", "" fail; <code>or int(x)&lt;=0</code> rejects 0. Short-circuit: isdigit is checked first, so int() never crashes.'],
+['get_float(prompt)','All','<code>x.replace(".","",1)</code> removes ONE dot so "12.5" passes isdigit but "1.2.3" does not. Rejects &lt;= 0.'],
+['get_nonzero(prompt)','All','Accepts digits including 0 (used for stock). Name is misleading – it actually allows zero. Say so.'],
+['money(amount)','All','round to 2 dp → str. If second-last char is "." (e.g. "150.5") add "0". Returns "Rs 150.50/=".'],
+['fpi(pid)','N','Linear search over product_ids; returns index or -1. The for/else is redundant (return inside loop already exits).'],
+['show_products()','J','Loops with range(len(list)); prints ID, name, category, money(price) and stock (or "Out of stocks" when 0).'],
+['search_product()','J','get_int → fpi → if -1 "Product not found" else print row.'],
+['officer_view / low_stock / report','J','Status ladder if/elif/else: ==0 OUT, &lt;=LOW_STOCK LOW, else OK. low_stock uses a counter <code>found</code> to print "No low stock items". report reads sales_summary[0], [1].'],
+['cart_position(pid)','N','Same as fpi but over cart_ids. -1 = not in cart yet.'],
+['add_to_cart()','N','Infinite loop; "x" returns. Validate digits → fpi → stock==0? → get_int qty → <code>avail = stock − already_in_cart</code> → if qty&gt;avail refuse; elif new line append to both cart lists; else increase cart_qtys[pos]. <code>continue</code> restarts the loop. (<code>running=False</code> there is unused.)'],
+['calculate_total()','N','Loop cart; idx=fpi(cart id); total += qty × price[idx]; returns rounded float (not formatted, so it can be reused for revenue).'],
+['view_cart / print_receipt','N','view_cart prints lines + total or "no items". print_receipt prints header, Receipt No = sales_summary[0] (already incremented), calls view_cart, footer. Its <code>total</code> parameter is unused.'],
+['checkout()','N','Empty? stop. Re-check stock per line. total=calculate_total(); view_cart; y → subtract stock, count+1, revenue+total, receipt. Anything else → cancel. Finally <code>while len(cart_ids)>0: pop()</code> empties both lists.'],
+['login()','T','attempts counter, while attempts&lt;3, compares to constants ADMIN and PASS with <code>and</code>. Returns True or, after 3 fails, prints access denied and returns False.'],
+['add_product()','T','Unique ID loop using fpi != -1; non-empty name/category loops; get_float price; get_nonzero stock; append to ALL 5 lists (order matters – same index).'],
+['update_product()','T','fpi → show current → menu 1/2/3 validated by while → update price (get_float) or stock (get_nonzero) and print old → new. f-strings used for output.'],
+['customer_menu / officer_menu / main_menu','T / N','while running flag + if/elif chain. Customer option 5 sets running=False so after checkout you return to main menu. main_menu uses input() strings "1","2","3" (not get_int).']
+];
+$('walk').innerHTML='<h2>Function-by-function</h2><p class="sub">Owner: N = Kottage, T = Thuvarani, J = Jayathilini. Know all of them.</p>'+W.map(w=>`<details class="card"><summary>${w[0]} <span class="tag">${w[1]}</span></summary><p>${w[2]}</p></details>`).join('');
+
+/* ---------- TRAPS ---------- */
+const TR=[
+['checkout() stock-fail branch is buggy','<code>cart_ids.remove(i)</code> removes the VALUE i, not index i (can raise ValueError), and it edits lists mid-loop. It is practically unreachable because add_to_cart already guards stock.','Admit it, fix with <code>del cart_ids[i]; del cart_qtys[i]</code> then return.'],
+['get_nonzero allows zero','Name says non-zero, behaviour allows 0 on purpose (stock can be 0).','Better name: get_stock / get_non_negative.'],
+['Cart not cleared on "6. back"','Only checkout empties the cart. Back keeps items for the next customer.','Say: design choice, simple fix is clearing the lists when leaving the menu.'],
+['add_product pads name with "\\t"','Existing names are padded with spaces, new ones get a tab → table misaligns (visible in Screenshot 4a). Category is not padded either.','Store clean names and pad when printing with f"{name:<16}".'],
+['Names stored with trailing spaces','Done only for table alignment; breaks any future search-by-name.','Use .strip() or format widths when printing.'],
+['LOW list includes OUT items','low_stock uses &lt;= LOW_STOCK so stock 0 appears too.','Intended: out of stock is also "needs restock".'],
+['Hard-coded, visible password','ADMIN/PASS in code; input() echoes characters.','Improve: store hash, use getpass, read from file.'],
+['No persistence','All data in lists; lost on exit.','Use files (open/write) or JSON; or dictionaries/classes.'],
+['Parallel lists are fragile','If one append fails the lists go out of step.','A list of dictionaries or a Product class fixes it.'],
+['get_int/get_float edge cases','isdigit accepts some Unicode digits (e.g. "²") which then crash int(); no scientific notation; no negatives (by design).','Use try/except ValueError.'],
+['Unused code','<code>running=False</code> in add_to_cart; <code>total</code> param in print_receipt; money() assumes the normal float string form.','Harmless; would clean up.'],
+['Report says 22 functions','Count: 4 input + 6 display + 6 cart + 3 officer + 3 menu = 22. Correct.','']
+];
+$('traps').innerHTML='<h2>Weak points examiners can find – and your answers</h2>'+TR.map(t=>`<div class="card"><b class="bad">${t[0]}</b><p>${t[1]}</p>${t[2]?'<p class="ok">→ '+t[2]+'</p>':''}</div>`).join('');
+
+/* ---------- DRILLS ---------- */
+const D=[
+['Fix the checkout stock-fail bug',`# inside the for loop in checkout()
+if cart_qtys[i] > product_stocks[cid]:
+    print("Not enough stock for", product_names[cid], "sorry")
+    del cart_ids[i]
+    del cart_qtys[i]
+    return`],
+['Max login attempts = 5 (use a constant)',`MAX_TRIES = 5          # near LOW_STOCK at the top
+...
+while attempts < MAX_TRIES:`],
+['10% discount if total is over Rs 5000',`def calculate_total():
+    total = 0.0
+    for i in range(len(cart_ids)):
+        idx = fpi(cart_ids[i])
+        total = total + cart_qtys[i] * product_prices[idx]
+    if total > 5000:
+        total = total * 0.9
+    return round(total, 2)
+# view_cart, checkout and revenue all use this, so every place stays consistent`],
+['Add "remove item from cart" (new function + menu option)',`def remove_from_cart():
+    pid = get_int("Enter product ID to remove: ")
+    pos = cart_position(pid)
+    if pos == -1:
+        print("Item not in cart")
+    else:
+        cart_ids.pop(pos)
+        cart_qtys.pop(pos)
+        print("Removed")
+# customer_menu: add "6. remove item" , move back to 7, add elif choice==6: remove_from_cart()`],
+['Search by product name',`def search_name():
+    key = input("Enter name: ").strip().lower()
+    found = 0
+    for i in range(len(product_names)):
+        if key in product_names[i].lower():
+            print(product_ids[i], "|", product_names[i], "|", money(product_prices[i]), "|", product_stocks[i])
+            found += 1
+    if found == 0:
+        print("Product not found")`],
+['Add average bill to the sales report',`def report():
+    print("Sales Report")
+    print("Completed purchases:", sales_summary[0])
+    print("Total revenue:", money(sales_summary[1]))
+    if sales_summary[0] > 0:
+        print("Average bill:", money(sales_summary[1] / sales_summary[0]))`],
+['Delete a product (officer)',`def delete_product():
+    pid = get_int("Enter product ID to delete: ")
+    idx = fpi(pid)
+    if idx == -1:
+        print("That ID does not exist.")
+    else:
+        product_ids.pop(idx); product_names.pop(idx); product_categories.pop(idx)
+        product_prices.pop(idx); product_stocks.pop(idx)
+        print("Deleted")   # must pop from ALL five lists`],
+['REMOVE-AND-REDO: rewrite fpi without a loop',`def fpi(pid):
+    if pid in product_ids:
+        return product_ids.index(pid)
+    return -1`],
+['REMOVE-AND-REDO: rewrite get_int with try/except',`def get_int(prompt):
+    while True:
+        try:
+            x = int(input(prompt))
+            if x > 0:
+                return x
+        except ValueError:
+            pass
+        print("Invalid input. Try Again.")`],
+['REMOVE-AND-REDO: calculate_total with zip',`def calculate_total():
+    total = 0.0
+    for pid, qty in zip(cart_ids, cart_qtys):
+        total += qty * product_prices[fpi(pid)]
+    return round(total, 2)`],
+['One-line changes: know the effect',`LOW_STOCK = 10   -> more items flagged LOW (status + low_stock report)
+"admin123" in PASS -> change password
+text[-2] in money() -> why: adds missing trailing 0 (150.5 -> 150.50)
+checkout 'y' -> accept 'yes': if cnfrm.lower() in ("y","yes"):
+get_int <= 0 -> < 0 would allow 0 (then qty 0 would be accepted - bad)`]
+];
+$('drills').innerHTML='<h2>Change / remove-and-redo drills</h2><p class="sub">Hide the answer, write it on paper or in PyCharm, then compare. Always test one valid and one invalid input.</p>'+D.map(d=>`<details class="card"><summary>${d[0]}</summary><pre></pre></details>`).join('');
+document.querySelectorAll('#drills pre').forEach((p,i)=>p.textContent=D[i][1]);
+
+/* ---------- Q&A ---------- */
+const Q=[
+['Why parallel lists?','N','Simplest structure we had covered: same index = same product. Weakness: they must be updated together; dictionaries or classes are better.'],
+['Why do IDs start at 101?','All','So IDs are not confused with quantities or menu choices (1–6).'],
+['What does fpi return and why -1?','N','The index of the ID in product_ids; -1 cannot be a valid index so it means not found.'],
+['How do you stop a customer buying more than stock when adding the same item twice?','N','cart_position finds the existing line; avail = stock − quantity already in cart; refuse if qty > avail; otherwise increase that line (Challenge 1 in report).'],
+['What happens to stock if the customer cancels?','N','Nothing. Stock is only reduced inside the y branch. Cart is emptied in both cases.'],
+['How is the receipt number produced?','N','sales_summary[0] after it is incremented, so first receipt is 1.'],
+['Why does calculate_total return a number and not money()?','N','It is reused for revenue arithmetic; money() only formats for display.'],
+['Explain while True and continue in add_to_cart','N','Loop runs until "x" triggers return. continue jumps straight back to the prompt after an error without running the rest.'],
+['Explain how login locks after 3 tries','T','attempts starts at 0, increases per wrong try; loop condition attempts &lt; 3; after loop prints access denied and returns False so main_menu skips officer_menu.'],
+['Why return True/False from login?','T','main_menu uses it in an if: only a True opens officer_menu.'],
+['How does add_product guarantee unique IDs?','T','while fpi(pid) != -1 – keeps asking while the ID is found.'],
+['Why get_float for price but get_nonzero for stock?','T','Price is decimal and must be &gt; 0; stock is a whole number and may be 0.'],
+['Difference between for and while here?','All','for + range(len) when we know the size (walking lists); while when repeating until a condition (valid input, menu running, login attempts).'],
+['What is the running flag?','T','A boolean controlling the menu loop; set to False to leave the loop.'],
+['Why does customer option 5 end the menu?','T','After a checkout the customer is done, so it sets running=False and returns to the main menu.'],
+['How is LOW/OUT/OK decided?','J','if stock==0 → OUT; elif stock &lt;= LOW_STOCK → LOW; else OK. Order matters: 0 would also satisfy &lt;=5, so OUT is tested first.'],
+['Why is LOW_STOCK a constant?','J','One place to change the threshold; UPPERCASE signals a constant.'],
+['What does money() do with 150.5?','All','round → "150.5"; second-last char is "." so append "0" → Rs 150.50/=.'],
+['Difference between = and ==','All','= assigns; == compares.'],
+['Difference between list append and pop','All','append adds to the end; pop removes (last item by default, or at an index).'],
+['What are the data types used?','All','int (IDs, stock), float (prices, totals), str (names, login), bool (flags), list (all data).'],
+['Why are tuples not used?','All','Tuples are immutable; our data changes.'],
+['What is a function parameter vs return value?','All','Parameter = input to function (pid in fpi); return = output back to the caller (index or -1).'],
+['What would you improve?','All','File/JSON storage, dictionaries or classes, hashed password, remove from cart, discounts, clear cart on back, try/except input handling.'],
+['Who tested what and how?','All','Thuvarani and Jayathilini led testing; we tested valid and invalid input: letters, 0, negatives, over-stock, cancel, 3 wrong logins (report Section 4.1).'],
+['Walk me through a purchase of 2 Rice (101)','All','Menu 1 → 3; show_products; enter 101 → fpi gives 0; stock 45 &gt; 0; qty 2; pos −1 so already 0; avail 45; append to cart; x; menu 5; total 560; y; stock 43; count 1; revenue 560; receipt; cart emptied.']
+];
+Q.push(
+['Why does main_menu use input() but the other menus use get_int()?','N','main_menu compares the strings "1","2","3", so any other text just prints Invalid choice. get_int re-asks until a valid number. Both work; get_int is stricter.'],
+['Why can functions change cart_ids without the global keyword?','All','append/pop/indexing MUTATE the existing list. global is only needed to REASSIGN a name (cart_ids = []), which would otherwise create a new local variable.'],
+['Why is sales_summary a list [count, revenue]?','J','A list is mutable, so checkout can update sales_summary[0] and [1] in place without global, and report can read it.'],
+['Why use lower() on the x and y/n inputs?','N','So X and Y work as well as x and y.'],
+['Why round() in calculate_total?','N','Float arithmetic can give 0.1+0.2=0.30000000000000004; round(total,2) keeps money at 2 decimals.'],
+['What is the time complexity of fpi? Better option?','N','O(n) linear search. Fine for 10 items. A dictionary keyed by ID gives O(1) lookup.'],
+['Difference between continue, break and return?','All','continue skips to the next loop iteration; break exits the loop; return exits the whole function (add_to_cart uses return for x, continue after errors).'],
+['Explain the for-else in fpi','N','else on a for runs only if the loop finished without break. Here return exits first, so else just returns -1 when nothing matched. It could be a plain return -1 after the loop (cart_position does that).'],
+['Local vs global variables in your code?','All','Globals: the lists, LOW_STOCK, ADMIN, PASS. Locals: pid, idx, total, attempts etc. exist only inside their function.'],
+['Why is stock checked again in checkout?','N','Defensive programming: stock must never go negative even if something changed since add_to_cart.'],
+['isdigit() vs try/except for validation?','All','isdigit checks first and avoids the error; try/except int() attempts and catches ValueError. try/except is more robust (handles Unicode digits).'],
+['What is an f-string? Where used?','T','A string prefixed with f where {expressions} are evaluated, e.g. f"Price updated: {money(old_price)} -> {money(new_price)}" in update_product.'],
+['How would you save the products to a file?','All','Write each product as a line (id,name,category,price,stock) using open(file,"w"), and read it back at startup with open(file,"r"), split(",") and convert types. Or use the json module.'],
+['How would you redesign with a dictionary?','All','products = {101: {"name":"Rice","cat":"Groceries","price":280.0,"stock":45}}. Then lookup is products[pid] and fpi is not needed.'],
+['What if two customers shop at once?','N','The program is single-session and the cart is global. A real system needs a cart per customer (a cart object or dictionary per user).'],
+['Why separate officer and customer portals?','T','Separation of roles: only authenticated officers can change prices and stock.'],
+['How did the group split and merge the work?','All','Shared skeleton of named stubs, each member filled their functions, then Jayathilini assembled and everyone tested and reviewed (report Challenge 3).'],
+['What happens if add_to_cart gets qty equal to all remaining stock?','N','avail = stock - already; qty > avail is False so it is accepted. A further add is refused because avail becomes 0.']
+);
+let deck=[],ci=0,flt='All',shown=false;
+function build(){deck=Q.filter(q=>flt=='All'||q[1]==flt||q[1]=='All');ci=0;shown=false;draw()}
+function draw(){const q=deck[ci];$('card').innerHTML=q?`<span class="tag">${q[1]=='All'?'Everyone':OWN[q[1]]}</span><span class="tag">${ci+1}/${deck.length}</span><p><b>${q[0]}</b></p>`+(shown?`<p class="say">${q[2]}</p>`:'<p class="sub">Say your answer out loud, then tap the card to reveal. Swipe left or right for next / previous.</p>'):''}
+$('qa').innerHTML='<h2>Flashcard drill</h2><div class="row" id="flt"></div><div class="card fc" id="card"></div><div class="row"><button class="b" id="rv">Reveal</button><button class="b" id="nx">Next</button><button class="b" id="sh">Shuffle</button></div>';
+$('flt').innerHTML=['All','N','T','J'].map(f=>`<button class="b ${f==flt?'on':''}" data-f="${f}">${f=='All'?'All':OWN[f]}</button>`).join('');
+$('flt').onclick=e=>{if(e.target.dataset.f){flt=e.target.dataset.f;$('flt').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.f==flt));build()}};
+$('rv').onclick=()=>{shown=!shown;draw()};
+$('nx').onclick=()=>{ci=(ci+1)%deck.length;shown=false;draw()};
+$('sh').onclick=()=>{deck.sort(()=>Math.random()-.5);ci=0;shown=false;draw()};
+build();
+
+/* ---------- MORE DRILLS ---------- */
+const X=[
+['Clear the cart when the customer presses "6. back"',`elif choice==6:
+    cart_ids.clear()
+    cart_qtys.clear()
+    running=False`],
+['Show products of one category',`def by_category():
+    cat=input("Category: ").strip().lower()
+    found=0
+    for i in range(len(product_ids)):
+        if product_categories[i].strip().lower()==cat:
+            print(product_ids[i],"|",product_names[i],"|",money(product_prices[i]),"|",product_stocks[i])
+            found+=1
+    if found==0:
+        print("No products in that category")`],
+['Show item count in view_cart',`# at the end of view_cart(), before the total
+items=0
+for q in cart_qtys:
+    items=items+q
+print("Items:",items)`],
+['Save products to a file (idea)',`def save():
+    f=open("products.txt","w")
+    for i in range(len(product_ids)):
+        f.write(str(product_ids[i])+","+product_names[i].strip()+","+product_categories[i].strip()+","+str(product_prices[i])+","+str(product_stocks[i])+"\n")
+    f.close()`]
+];
+X.forEach(d=>{const e=document.createElement('details');e.className='card';const s=document.createElement('summary');s.textContent=d[0];const p=document.createElement('pre');p.textContent=d[1];e.append(s,p);$('drills').append(e)});
+
+/* ---------- PREDICT QUIZ ---------- */
+const QZ=[
+['What does fpi(107) return?',['6','107','7','-1'],0,'IDs start at 101, so 107 is at index 6.'],
+['What does money(150.5) return?',['Rs 150.5/=','Rs 150.50/=','Rs 150/=','150.50'],1,'text is "150.5"; text[-2] is "." so a "0" is appended.'],
+['Coke has stock 2, cart is empty. Customer enters qty 3. What happens?',['Added','Not enough stock, prompt again','Program crashes','Stock becomes -1'],1,'avail = 2 - 0 = 2, and 3 > 2 so it prints Not enough stock and continues the loop.'],
+['Dhal (stock 4): customer adds 3, then adds 2 more. Result?',['Cart has 5','Refused: not enough stock','Cart resets','Crash'],1,'avail = 4 - 3 = 1, and 2 > 1, so it is refused.'],
+['get_int receives "0". What happens?',['Returns 0','Returns 1','Invalid input, asked again','Crash'],2,'int(x) <= 0 is True, so it is rejected.'],
+['A product has stock 5. officer_view status?',['OK','LOW','OUT','Error'],1,'stock <= LOW_STOCK (5) and not 0, so LOW.'],
+['2 orders confirmed (Rs 922 and Rs 1160) and 1 cancelled. sales_summary?',['[3, 2082.0]','[2, 2082.0]','[2, 922.0]','[1, 1160.0]'],1,'Cancelled orders do not touch sales_summary.'],
+['get_float receives "1.2.3". Result?',['1.23','Accepted as 1.2','Rejected','Crash'],2,'replace(".","",1) gives "12.3", which still has a dot, so isdigit() is False.'],
+['Where is product_stocks reduced?',['add_to_cart','view_cart','Inside the y branch of checkout','print_receipt'],2,'Only after confirming. Cancel leaves stock unchanged.'],
+['Third confirmed purchase. Receipt number?',['2','3','4','0'],1,'sales_summary[0] is already incremented before print_receipt.'],
+['What does this line do in checkout?\n cart_ids.remove(i)',['Removes the item at index i','Removes the value i from the list','Clears the list','Nothing'],1,'remove() deletes by VALUE. i is an index, so this is a bug. Use del cart_ids[i] or pop(i).'],
+['Customer adds items, picks 6 (back) and leaves. What about the cart?',['Emptied','Items remain','Stock reduced','Crash'],1,'Only checkout clears the cart. This is a limitation.'],
+['Officer logs in with 3 wrong tries. What does login return?',['True','False','None','Raises error'],1,'After the loop it prints access denied and returns False, so main_menu skips officer_menu.']
+];
+let qs=0,qn=0;
+$('quiz').innerHTML='<h2>Predict the output / spot the bug</h2><p class="sub" id="sc">Score 0 / 0</p>'+QZ.map((z,i)=>`<div class="card"><b>${i+1}. ${esc(z[0])}</b><div class="row">${z[1].map((o,j)=>`<button class="b" data-i="${i}" data-j="${j}">${esc(o)}</button>`).join('')}</div><p class="sub" id="ex${i}"></p></div>`).join('');
+$('quiz').onclick=e=>{const b=e.target;if(b.dataset.j===undefined)return;const row=b.parentNode;if(row.dataset.done)return;row.dataset.done=1;const i=+b.dataset.i,z=QZ[i],ok=+b.dataset.j==z[2];qn++;if(ok)qs++;row.children[z[2]].style.borderColor='var(--ok)';row.children[z[2]].style.borderWidth='2px';if(!ok){b.style.borderColor='var(--bad)';b.style.borderWidth='2px'}$('ex'+i).innerHTML=(ok?'<b class="ok">Correct.</b> ':'<b class="bad">Not quite.</b> ')+z[3];$('sc').textContent='Score '+qs+' / '+qn}
+
+/* ---------- MOCK VIVA ---------- */
+let ms=null,mt=null;
+function mdraw(){const el=$('exam');if(!ms){el.innerHTML='<h2>Mock viva</h2><div class="card"><p>10 random questions. Answer out loud, reveal, then mark yourself honestly. Aim for 8+.</p><button class="b on" data-a="go">Start</button></div>';return}
+if(ms.i>=10){clearInterval(mt);el.innerHTML=`<h2>Result: ${ms.ok} / 10</h2><p class="sub">Time ${ms.t}s</p>`+(ms.miss.length?'<h2>Revise these</h2>'+ms.miss.map(q=>`<div class="card"><b>${q[0]}</b><p class="say">${q[2]}</p></div>`).join(''):'<div class="card">Perfect round.</div>')+'<button class="b on" data-a="go">Try again</button>';return}
+const q=ms.p[ms.i];el.innerHTML=`<h2>Question ${ms.i+1} / 10 <span class="tag" id="mt">${ms.t}s</span></h2><div class="card fc"><span class="tag">${q[1]=='All'?'Everyone':OWN[q[1]]}</span><p><b>${q[0]}</b></p>${ms.sh?`<p class="say">${q[2]}</p>`:''}</div><div class="row">${ms.sh?'<button class="b" data-a="ok">I nailed it</button><button class="b" data-a="no">Missed it</button>':'<button class="b on" data-a="rv">Reveal answer</button>'}</div>`}
+$('exam').onclick=e=>{const a=e.target.dataset.a;if(!a)return;if(a=='go'){clearInterval(mt);ms={p:Q.slice().sort(()=>Math.random()-.5).slice(0,10),i:0,ok:0,miss:[],sh:false,t:0};mt=setInterval(()=>{ms.t++;const t=$('mt');if(t)t.textContent=ms.t+'s'},1000)}
+else if(a=='rv')ms.sh=true;else{if(a=='ok')ms.ok++;else ms.miss.push(ms.p[ms.i]);ms.i++;ms.sh=false}mdraw()};
+mdraw();
+
+/* ---------- CODE EXPLORER ---------- */
+const CX={
+fpi:[['def fpi(pid):','Takes the product ID to look for.'],['    for i in range(len(product_ids)):','i walks 0..9, every index of the list.'],['        if pid == product_ids[i]:','Is the ID at position i the one we want?'],['            return i','Yes: return the INDEX. It works for every parallel list.'],['    else:','for-else: runs only if the loop ended without returning.'],['        return -1','Not found. -1 is never a valid index.']],
+get_int:[['x = input(prompt)','Always read text first.'],['while not x.isdigit() or int(x) <= 0:','Not all digits, OR zero. Short-circuit: int(x) only runs when x is digits, so it never crashes.'],['    print("Invalid input. Try Again.")','Tell the user.'],['    x = input(prompt)','Ask again, then the condition is re-checked.'],['return int(x)','Valid: convert text to int and return.']],
+money:[['text = str(round(float(amount), 2))','Round to 2 dp then make text, e.g. 150.5 becomes "150.5".'],['if text[-2] == ".":','Second-last character is the dot, so only one decimal digit.'],['    text = text + "0"','Pad it: "150.50".'],['return "Rs " + text + "/="','Final display string.']],
+add_to_cart:[['pid = input("Enter product ID (x to go back): ")','Text, so the letter x can be accepted.'],['if pid.lower() == "x": return','x or X leaves the function.'],['if not pid.isdigit(): ... continue','Letters, negatives, empty: warn and re-prompt.'],['cid = fpi(pid)','Index of the product, or -1.'],['if cid == -1: ... continue','Unknown ID: message and re-prompt.'],['if product_stocks[cid] == 0: ... continue','Out of stock: cannot add.'],['qts = get_int("Enter quantity: ")','Validated positive integer.'],['pos = cart_position(pid)','Already in the cart? -1 means no.'],['avail = product_stocks[cid] - already','Stock minus what the cart already holds. This is the fix for Challenge 1.'],['if qts > avail: print("Not enough stock")','Refuse over-buying.'],['elif pos == -1: cart_ids.append(pid); cart_qtys.append(qts)','New cart line: BOTH lists are appended so indexes match.'],['else: cart_qtys[pos] = cart_qtys[pos] + qts','Existing line: just increase its quantity.']],
+checkout:[['if len(cart_ids)==0: ... return','Nothing to buy.'],['for i in range(len(cart_ids)): (stock re-check)','Safety re-check of each line against stock. Contains the remove(i) bug.'],['total=calculate_total()','A number (not text) so it can be added to revenue.'],['view_cart()','Show the bill lines.'],['cnfrm=str(input("Confirm Order? (y/n)"))','Ask for confirmation.'],['if cnfrm.lower() == "y":','Only y or Y confirms. Anything else cancels.'],['product_stocks[cid]=product_stocks[cid]-cart_qtys[i]','Reduce stock for every cart line.'],['sales_summary[0]=sales_summary[0]+1','One more completed purchase.'],['sales_summary[1]=sales_summary[1]+total','Add the bill to revenue.'],['print_receipt(total)','Receipt No is sales_summary[0].'],['while len(cart_ids)>0: cart_qtys.pop(); cart_ids.pop()','Empty both lists whether confirmed or cancelled.']],
+login:[['attempts=0','Counter of failed tries.'],['while attempts < 3:','At most 3 tries.'],['username = input(...)  password = input(...)','Both read as text.'],['if username==ADMIN and password==PASS:','and: BOTH must match.'],['    return True','Success leaves the function at once.'],['else: print("Invalid username or password."); attempts+=1','Count the failure and loop.'],['print("access denied"); return False','Reached only after 3 failures.']]
+};
+let cf='fpi';
+function cdraw(){$('code').innerHTML='<h2>Code explorer</h2><p class="sub">Pick a function. Tap each line and explain it out loud BEFORE reading the note.</p><div class="row">'+Object.keys(CX).map(k=>`<button class="b ${k==cf?'on':''}" data-f="${k}">${k}</button>`).join('')+'</div><div id="lns"></div><div class="card say" id="lnx">Tap a line.</div>';
+CX[cf].forEach((l,i)=>{const b=document.createElement('button');b.className='b';b.dataset.n=i;b.textContent=l[0];b.style.cssText='display:block;width:100%;text-align:left;margin:3px 0;font:13px ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap';$('lns').append(b)})}
+$('code').onclick=e=>{const d=e.target.dataset;if(d.f){cf=d.f;cdraw()}else if(d.n!==undefined){$('lns').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b===e.target));$('lnx').textContent=CX[cf][+d.n][1]}};
+cdraw();
+
+/* ---------- STEP-THROUGH ---------- */
+const TS=[
+['Start. Menu 1, then option 3 (add to cart). show_products prints the table.','customer_menu() -> add_to_cart()','[]','[]',45,60,'[0, 0.0]'],
+['Type 101. isdigit() is True, pid becomes 101, cid = fpi(101) = 0.','pid = int(pid); cid = fpi(pid)','[]','[]',45,60,'[0, 0.0]'],
+['Stock is 45 (not 0). get_int returns 2. cart_position(101) = -1 so already = 0, avail = 45.','qts = get_int(...); pos = cart_position(pid)','[]','[]',45,60,'[0, 0.0]'],
+['2 > 45 is False and pos == -1, so a new cart line is appended to both lists.','cart_ids.append(pid); cart_qtys.append(qts)','[101]','[2]',45,60,'[0, 0.0]'],
+['Type 106: cid = 5, qty 5, avail = 60. New line appended. Stock has NOT changed yet.','cart_ids.append(106); cart_qtys.append(5)','[101, 106]','[2, 5]',45,60,'[0, 0.0]'],
+['Type x: pid.lower() == "x" so add_to_cart returns. Option 4 would show total 2x280 + 5x120 = 1160.0.','if pid.lower() == "x": return','[101, 106]','[2, 5]',45,60,'[0, 0.0]'],
+['Option 5, checkout(). Cart is not empty. Re-check: 2 <= 45 and 5 <= 60, OK. total = 1160.0. Bill shown, user types y.','total=calculate_total(); cnfrm.lower() == "y"','[101, 106]','[2, 5]',45,60,'[0, 0.0]'],
+['Confirmed: stock is reduced for each cart line and the sales summary is updated.','product_stocks[cid] -= qty; sales_summary[0]+=1; [1]+=total','[101, 106]','[2, 5]',43,55,'[1, 1160.0]'],
+['print_receipt: Receipt No = sales_summary[0] = 1. The cart is still full here so view_cart can print it.','print_receipt(total)','[101, 106]','[2, 5]',43,55,'[1, 1160.0]'],
+['Cart emptied by the while/pop loop. customer_menu sets running=False and returns to main_menu.','while len(cart_ids)>0: pop()','[]','[]',43,55,'[1, 1160.0]']
+];
+let ti=0;
+function tdraw(){const s=TS[ti];$('trace').innerHTML=`<h2>Step-through: 2 Rice + 5 Water</h2><p class="sub">Step ${ti+1} / ${TS.length}. Predict the next state before you press Next.</p><div class="card"><pre>${esc(s[1])}</pre><p>${esc(s[0])}</p></div><div class="card"><b>Variable state</b><pre>cart_ids      = ${s[2]}\ncart_qtys     = ${s[3]}\nstock of 101  = ${s[4]}\nstock of 106  = ${s[5]}\nsales_summary = ${s[6]}</pre></div><div class="row"><button class="b" data-d="-1">Back</button><button class="b on" data-d="1">Next</button></div>`}
+$('trace').onclick=e=>{const d=e.target.dataset.d;if(d){ti=Math.max(0,Math.min(TS.length-1,ti+ +d));tdraw()}};
+tdraw();
+
+$('n1').textContent=Q.length;$('n2').textContent=QZ.length;
+$('tg').onclick=()=>{const r=document.documentElement;const cur=r.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');r.dataset.theme=cur=='dark'?'light':'dark'};
+document.addEventListener('keydown',e=>{if(!$('qa').classList.contains('on'))return;if(e.key=='ArrowRight')$('nx').click();else if(e.key==' '&&e.target.tagName!='BUTTON'){e.preventDefault();$('rv').click()}});
+
+/* ---------- NAV ---------- */
+const T=[['start','🏠 Start'],['walk','📖 Walkthrough'],['code','🔍 Code explorer'],['trace','👣 Step-through'],['traps','⚠️ Traps'],['drills','⌨️ Live coding'],['qa','🃏 Q&A drill'],['quiz','🧠 Predict quiz'],['exam','🎤 Mock viva']];
+$('nav').innerHTML=T.map(t=>`<button data-t="${t[0]}">${t[1]}</button>`).join('');
+function go(id){T.forEach(t=>{$(t[0]).classList.toggle('on',t[0]==id)});$('nav').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.t==id));window.scrollTo(0,0)}
+$('nav').onclick=e=>{if(e.target.dataset.t)location.hash=e.target.dataset.t};
+function show(){const h=location.hash.slice(1);go(T.some(t=>t[0]==h)?h:'start');const a=document.querySelector('#nav .on');if(a)a.scrollIntoView({inline:'center',block:'nearest'})}
+show();addEventListener('hashchange',show);
+function swipe(el,fn){let x=0,y=0;el.addEventListener('touchstart',e=>{x=e.changedTouches[0].clientX;y=e.changedTouches[0].clientY},{passive:true});el.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)fn(dx<0?1:-1)},{passive:true})}
+swipe($('qa'),d=>{ci=(ci+d+deck.length)%deck.length;shown=false;draw()});
+swipe($('trace'),d=>{ti=Math.max(0,Math.min(TS.length-1,ti+d));tdraw()});
+$('card').onclick=()=>{shown=!shown;draw()};
+</script></body></html>
