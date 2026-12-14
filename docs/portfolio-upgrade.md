@@ -11,10 +11,18 @@ A complete redesign of the portfolio around a monochrome mission-through-space a
 ## Pages
 
 - `/`: portrait-led landing, interactive orbital sculpture, engineering projects, featured software, interactive discipline console, open source, creative gallery and contact.
-- `/work.html`: software archive. Ten project entries plus the featured FoE-SemApp make eleven software projects. Category filters operate on the ten-entry index.
-- `/engineering/illuminating-margins.html`: a simple case study with the A+ result, project summary, team-photo placeholder, report area, and the original interactive overview in an expandable iframe. A separate link opens the overview in a new tab.
+- `/work.html`: software archive. Twelve project cards and the featured FoE-SemApp make thirteen software projects. Category filters operate on two apps, six tools and four experiments.
+- `/engineering/illuminating-margins.html`: a simple case study with the A+ result, project summary, Group 19 credit, report area, and the original interactive overview in an expandable iframe. A separate link opens the overview in a new tab.
 - `/pro/monolyft/`: the user's complete case study, reframed in the shared mission shell. Its text, prototype photographs, results and working spring demo are retained. The homepage records its Y1S1 grade A.
 - `/pro/asg-sus.html`: the original interactive overview, retained unchanged.
+
+## Project studies
+
+The thirteen software projects and two open-source contributions each have a static page in `projects/<slug>/index.html`. A card leads to its study. The study links to the app and to public source when available. The site needs no build step.
+
+Keep card images and icons grayscale on the home page and in the archive. The expanded gallery and the studies display the originals. The `data-shot` value pairs thumbnails with cover images for browsers that support cross-document view transitions. `study.css` styles the pages. `study.js` draws the five interactive examples only when an input changes. Code examples are simplified explanations.
+
+The Deepbolt and Cozy Dots images show their opening screens. The SemApp phone shows the public invite screen. BitPaint, Scrapbook and Cutout previews were captured from the corresponding local projects. The Bloom cover comes from [the theme repository](https://github.com/nimsandu/spicetify-bloom). The Latin font files and accompanying OFL licenses are in `fonts/`.
 
 ## Asset handoff
 
@@ -28,30 +36,33 @@ window.MISSION_ASSETS = Object.freeze({
 });
 ```
 
-These example paths are instructions, not files included in this change. Keep a value `null` until its actual file is added. The project report PDF was not found in the repository or the available file search. The site shows an honest “coming soon” label instead of a broken download link. Once configured, the real download anchor is displayed with the `download` attribute, and the pending notice disappears. The team image and SemApp screenshot likewise replace their placeholders automatically.
+The example paths above are optional overrides. With null values the site uses the bundled SemApp screen, the Group 19 credit and a pending report notice. Adding an actual report path enables its download link.
 
 ## Interaction and accessibility
 
+- On the homepage, `journey.js` and `journey.css` add depth to the portrait and gallery, a particle ocean at `#ocean` and the closing NK. signature. Tap or move the pointer over the ocean to disturb the surface. The canvases stop animating outside the viewport. Eco renders the fields without continuous animation.
+- At `#showcase`, vertical scrolling moves four projects horizontally across a sticky stage. A drag, swipe, arrow key or chapter control also moves between projects. The stage releases after the last project. Pausing motion, requesting reduced motion or using a short viewport returns the projects to a grid.
+- Keep the view transition declaration in each page head before the theme script. This lets the browser opt in before the first paint, even when external styles are still loading.
 - The discipline explorer morphs between an engineering gear, a development cube and a design ribbon. Each selection updates relevant skills, two real project links and their connecting lines. It supports drag rotation and click disturbance, with semantic buttons and a live selection announcement.
-- The portrait fades horizontally toward the scene on desktop; mobile uses a vertical fade beneath the name. The source photograph is unchanged.
+- The portrait fades horizontally toward the scene on desktop; mobile uses a vertical fade beneath the name. Responsive WebP versions use the original photograph.
 - Engineering cards expose day/night solar and spring-release previews through keyboard-operable buttons.
 - The discipline console switches between engineering, development and design content.
 - Software filters announce their result count. Native dialog semantics provide creative preview focus handling, Escape and focus return.
 - Contact supports copying the email address, with a readable fallback if clipboard access fails.
-- Motion respects the system preference, can be paused, and keeps that choice for the browser session. Background-tab animation stops; the sculpture skips rendering outside the viewport. Rendering is capped near 30 FPS and 1.6 device pixel ratio, with fewer stars and particles on small screens.
+- Motion respects the system preference, can be paused, and keeps that choice for the browser session. Background-tab animation stops; the sculpture skips rendering outside the viewport. Eco, Balanced and Fluid target 24, 40 and 60 frames per second with pixel ratio limits of 1, 1.4 and 1.8. Auto starts from processor, memory, input and data-saving hints. Sustained missed frames or high render time lower quality. Longer periods of spare capacity allow recovery. A manual choice persists locally. The starfield is static, and the sculpture stops while menus and dialogs are open.
 - The main content remains readable without JavaScript. Mobile navigation keeps background content inert while open.
 
 ## Validation
 
-JavaScript syntax; local routes, assets and cross-page anchors; unique IDs and no nested links. Browser checks cover desktop and 390px embedded mobile layouts, sculpture forms and pause, engineering controls, discipline switching, archive filters (10 total / 3 experiments), creative dialog open/Escape, the embedded overview and expand control, MonoLyft's original spring demo, mobile menu navigation, loaded images and horizontal overflow.
+JavaScript syntax; local routes, assets and cross-page anchors; unique IDs and no nested links. Browser checks cover desktop and 390px embedded mobile layouts, sculpture forms and pause, engineering controls, discipline switching, archive filters (12 total / 4 experiments), creative dialog open/Escape, the embedded overview and expand control, MonoLyft's original spring demo, mobile menu navigation, loaded images and horizontal overflow.
 
-The report PDF, team photo and actual SemApp screenshot still need to be supplied. The academic grades are supplied by the user. The Illuminating summary describes the proposal and avoids presenting estimated benefits in the older interactive map as measured project outcomes.
+The report PDF and team photo remain optional additions. The academic grades are supplied by the user. The Illuminating summary describes the proposal and avoids presenting estimated benefits in the older interactive map as measured project outcomes.
 
 ## Day and night themes
 
 `theme.js` runs before the stylesheet to choose the initial palette without flashing the wrong theme. Auto uses Asia/Colombo time: light from 06:00 inclusive to 18:00 exclusive; dark otherwise. It refreshes once a minute and when the page becomes visible again. Light and Dark override Auto, and the choice persists between pages and visits in local storage. Blocked or invalid storage falls back to Auto. The theme selector is visible on mobile as well as desktop.
 
-The canvas changes its ink for each palette, including when motion is paused. `theme.css` contains the daylight styling, project-map cards, restored FractalX feature and refined contact/footer layouts. The original photo and video assets are unchanged.
+The canvas changes its ink for each palette, including when motion is paused. `theme.css` contains the daylight styling, project-map cards, restored FractalX feature and refined contact/footer layouts. The original assets remain in the repository alongside optimized previews.
 
 ## Restored film and closing chapter
 
@@ -70,3 +81,22 @@ The MonoLyft mechanism is corrected to pivot at the outer edge opposite the back
 Validation: JavaScript syntax; direct execution of the actual detailed-demo script with reduced motion to verify the pivot, backrest rise, connected spring, status and reset; section order, both logo sources and light-only inversion; local links/assets/anchors and IDs; desktop and 390px mobile browser checks.
 
 ![Corrected MonoLyft mechanism](monolyft-hinge.jpg)
+
+## Project navigation
+
+Use the magnifier or ⌘ K / Ctrl K on any portfolio page. The finder searches project names, disciplines and technologies. Enter opens the highlighted result. Arrow keys move between links and Escape closes the dialog. The project data and preview images load on demand. Update the entries in `finder.js` when adding a study.
+
+Archive filters use the `category` query parameter so browser Back and reload preserve the selection. The return link on a study uses a same-origin archive referrer when available. Every software and open-source study includes direct links to `#why`, `#implementation` and `#try`, followed by a preview of the next project.
+
+For a local review, run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root. Check the following in light and dark themes.
+
+- Open the finder, search for “canvas dots”, press Enter and jump to How it works. Change the brightness slider and follow the next project.
+- From the archive, select Tools, open a preview and navigate between results. Open a study and return to the filtered archive.
+- On the homepage, drag across the four highlights. Pause motion and verify the same links remain available as a grid. Resume and navigate by keyboard.
+- At narrow widths, open the menu, visit Open source and check the engineering results table with keyboard focus.
+
+![Search by project or technology](project-finder.jpg)
+
+![Pinned showcase in daylight](project-showcase.jpg)
+
+![Mobile Deepbolt case study](mobile-study.jpg)

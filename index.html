@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <style>@view-transition { navigation:auto; }</style>
     <script src="/theme.js"></script>
     <meta name="theme-color" content="#0b0c0e">
     <meta charset="UTF-8">
@@ -63,27 +64,31 @@
     <!-- ── FAVICON ────────────────────────────────────────────── -->
     <link rel="icon" href="/img/favicon.png" type="image/png">
     <!-- ── FONTS ──────────────────────────────────────────────── -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/mission.css">
     <link rel="canonical" href="https://nimaat.top/">
     <meta property="og:title" content="Nimsandu Kottage — Design, Code &amp; Mechanical Engineering">
     <meta property="og:url" content="https://nimaat.top/">
     <meta property="og:description" content="Design, software and mechanical engineering by Nimsandu Kottage. Explore projects, prototypes and visual work from Sri Lanka.">
     <link rel="stylesheet" href="/theme.css">
+    <link rel="stylesheet" href="/journey.css">
   </head>
   <body class="mission-site">
     <a class="skip-link" href="#main-content">Skip to content</a>
     <canvas id="starfield" aria-hidden="true"></canvas>
     <div class="reading-progress" aria-hidden="true"></div>
     <header class="site-nav">
-      <a class="wordmark" href="/" aria-label="Nimsandu Kottage home">NK<span>.</span>
+      <a class="wordmark" href="/" aria-label="NK. Nimsandu Kottage home">NK<span>.</span>
       </a>
       <a class="nav-coordinate" href="/#home">EARTH / SRI LANKA</a>
       <nav aria-label="Main navigation">
-<a href="/#about">About</a><a href="/#engineering">Engineering</a><a href="/work.html">Software</a><a href="/#creative">Creative</a>
+<a href="/#about">About</a><a href="/#engineering">Engineering</a><a href="#software">Software</a><a href="/#opensource">Open source</a><a href="/#creative">Creative</a>
 </nav>
       <a class="nav-contact" href="/#contact">Let’s talk <span>↗</span>
+      </a>
+      <a class="find-work" href="/work.html" aria-label="Find work" title="Find a project">
+        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <span>Find work</span><kbd aria-hidden="true">⌘ K</kbd>
       </a>
       <label class="theme-picker">
         <span class="sr-only">Colour theme</span>
@@ -101,13 +106,14 @@
     <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation" hidden>
 <a href="/#about">About <span>01</span>
       </a><a href="/#engineering">Engineering <span>02</span>
-      </a><a href="/work.html">Software <span>03</span>
-      </a><a href="/#creative">Creative <span>05</span>
-      </a><a href="/#contact">Contact <span>↗</span>
+      </a><a href="#software">Software <span>03</span>
+      </a><a href="/#opensource">Open source <span>04</span></a><a href="/#creative">Creative <span>05</span>
+      </a><a href="/#contact">Contact <span>06</span>
       </a><a href="/rates.html">Rates &amp; policies ↗</a>
 </nav>
     <main id="main-content" class="mission-main">
       <section id="home" class="landing" data-chapter="00 / DEPARTURE">
+        <canvas class="drift" aria-hidden="true"></canvas>
         <div class="landing-top">
           <span>PORTFOLIO / VOL. 03</span>
           <span>DESIGN × CODE × ENGINEERING</span>
@@ -121,7 +127,9 @@
             <em>Kottage.</em>
           </h1>
           <div class="hero-portrait">
-            <img src="/img/hero.jpg" alt="Nimsandu Kottage" fetchpriority="high">
+            <img src="/img/portrait-1440.webp" width="1920" height="1080"
+                 srcset="/img/portrait-880.webp 880w, /img/portrait-1440.webp 1440w, /img/portrait-1920.webp 1920w"
+                 sizes="(max-width:760px) 780px, (max-width:1500px) 830px, 940px" alt="Nimsandu Kottage" fetchpriority="high">
             <span class="portrait-coordinate">01 / THE HUMAN BEHIND THE WORK</span>
           </div>
           <div class="hero-statement">
@@ -165,7 +173,7 @@
               <button data-shape="design" aria-pressed="false">03 Design</button>
             </div>
             <span id="sceneHint">A GEAR / IDEAS THAT MOVE THE PHYSICAL WORLD</span>
-            <span class="scene-help">SELECT A DISCIPLINE · DRAG TO ROTATE</span>
+            <span class="scene-help">DRAG TO ROTATE · TAP TO PULSE</span>
           </div>
           <span class="sr-only" id="shapeStatus" aria-live="polite">Engineering selected. Explore MonoLyft and Illuminating the Margins.</span>
         </div>
@@ -196,10 +204,14 @@
             </div>
           </div>
         </div>
+        <div class="tide" id="ocean" hidden>
+          <canvas aria-hidden="true"></canvas>
+          <div aria-hidden="true"><span>01 / WAVE FIELD</span><span>MOVE OR TAP TO MAKE WAVES</span><span>+ &nbsp; <span class="wave-meter">0</span>°</span></div>
+        </div>
         <div class="institution-grid" aria-label="Education and background">
           <div class="institution-card">
             <div class="institution-mark">
-              <img src="/img/st.png" alt="SLIIT crest" loading="lazy" width="48" height="64">
+              <img src="/img/st.webp" alt="SLIIT crest" loading="lazy" width="48" height="64">
             </div>
             <div>
               <span class="eyebrow">CURRENT / MECHANICAL ENGINEERING UG</span>
@@ -209,7 +221,7 @@
           </div>
           <div class="institution-card">
             <div class="institution-mark">
-              <img src="/img/ac.png" alt="Ananda College crest" loading="lazy" width="48" height="64">
+              <img src="/img/ac.webp" alt="Ananda College crest" loading="lazy" width="48" height="64">
             </div>
             <div>
               <span class="eyebrow">BACKGROUND / ALUMNUS</span>
@@ -340,13 +352,15 @@
           <h2>From a thought<br>
             <em>to your everyday.</em>
           </h2>
-          <a class="text-link" href="/work.html">View all software <span>↗</span>
-          </a>
+          <div class="software-links">
+            <a class="text-link" href="#showcase">Explore highlights <span>↓</span></a>
+            <a class="text-link" href="/work.html">All 13 projects <span>↗</span></a>
+          </div>
         </div>
         <article class="semapp-mission spotlight reveal">
           <div class="semapp-content">
             <span class="eyebrow">FLAGSHIP / NATIVE AND EVERYWHERE</span>
-            <h3>FoE-SemApp<em>.</em>
+            <h3><img class="project-icon" src="/img/projects/semapp.png" alt="" width="28" height="28" loading="lazy">FoE-SemApp<em>.</em>
             </h3>
             <p class="large-copy">One system.<br>Everywhere you are.</p>
             <p>A fully automated app with native Android notifications, biometrics, and widgets. A PWA for any platform. Everything connected by real-time sync.</p>
@@ -357,38 +371,74 @@
               <span>Android</span>
               <span>PWA</span>
             </div>
-            <a class="primary-link" href="https://semapp.nimaat.top" target="_blank" rel="noopener">Launch FoE-SemApp <span>↗</span>
+            <a class="primary-link" href="/projects/semapp/">Read the case study <span>→</span>
             </a>
           </div>
           <div class="semapp-display tilt-surface">
             <span class="display-coordinate">CROSS-PLATFORM / CONNECTED</span>
             <div class="display-orbit" aria-hidden="true"></div>
-            <img src="/img/semapp-placeholder.png" alt="FoE-SemApp illustrative placeholder; app screenshot to be added" loading="lazy">
-            <span class="placeholder-note">PLACEHOLDER VISUAL / APP IMAGE COMING SOON</span>
+            <a class="phone" href="/projects/semapp/" aria-label="Read the FoE-SemApp case study">
+              <img src="/img/projects/sem.webp" data-shot="shot-semapp" alt="FoE-SemApp mobile welcome screen with invite and sign-in options" loading="lazy" decoding="async" width="780" height="1688">
+            </a>
           </div>
         </article>
-        <div class="selected-software">
-          <a href="https://tpcalen.vercel.app" target="_blank" rel="noopener" class="software-tile spotlight reveal">
-            <div>
-              <span class="eyebrow">01 / VISION PROJECTS</span>
-              <h3>The Poet’s Calendar <span>↗</span>
-              </h3>
-              <p>A quiet place for the things you cannot leave unwritten.</p>
+        <div id="showcase" class="showcase" role="region" aria-label="Selected software">
+          <div class="showcase-stage">
+            <div class="reel-bar" hidden>
+              <span>SELECTED SOFTWARE</span>
+              <span class="reel-instruction">SCROLL OR DRAG TO EXPLORE</span>
+              <a href="#all-projects">Skip ahead ↓</a>
             </div>
-            <img src="/img/pro1.png" alt="The Poet’s Calendar" loading="lazy">
-          </a>
-          <a href="/pro/BitPaint.html" target="_blank" rel="noopener" class="software-tile bitpaint-tile spotlight reveal">
-            <div>
-              <span class="eyebrow">02 / BROWSER EXPERIMENT</span>
-              <h3>BitPaint <span>↗</span>
-              </h3>
-              <p>One bit. A blank canvas. An unreasonable number of possibilities.</p>
+            <div class="viewport">
+              <div class="selected-software" id="project-track">
+                <a href="/projects/deepbolt/" class="software-tile spotlight">
+                  <div>
+                    <span class="eyebrow">01 / ENGINEERING GAME</span>
+                    <h3><img class="project-icon" src="/img/projects/bolt.png" alt="" width="28" height="28" loading="lazy">Deepbolt <span>↗</span></h3>
+                    <p>Answer engineering questions to send Bolt underground. Rarer answers drill deeper.</p>
+                    <span class="study-link">Read the case study <span>↗</span></span>
+                  </div>
+                  <div class="frame"><div><img src="/img/projects/deepbolt.webp" data-shot="shot-deepbolt" alt="Deepbolt’s pixel skyline and drill at the start of a descent" loading="lazy" decoding="async" width="1040" height="650"></div></div>
+                </a>
+                <a href="/projects/cozy-dots/" class="software-tile spotlight">
+                  <div>
+                    <span class="eyebrow">02 / AMBIENT CLOCK</span>
+                    <h3><img class="project-icon" src="/dots/favicon.svg" alt="" width="28" height="28" loading="lazy">Cozy Dots <span>↗</span></h3>
+                    <p>A clock made of glowing dots. Swipe between five scenes, from a sunset bridge to a rainforest.</p>
+                    <span class="study-link">Read the case study <span>↗</span></span>
+                  </div>
+                  <div class="frame"><div><img src="/img/projects/dots.webp" data-shot="shot-cozy-dots" alt="Dot-matrix clock above the bridge at sunset" loading="lazy" decoding="async" width="1050" height="660"></div></div>
+                </a>
+                <a href="/projects/poets-calendar/" class="software-tile spotlight">
+                  <div>
+                    <span class="eyebrow">03 / VISION PROJECTS</span>
+                    <h3><svg class="project-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h5L21 7l-4-4L4 16v3Zm10-13 4 4M3 22h17"/></svg>The Poet’s Calendar <span>↗</span>
+                    </h3>
+                    <p>A quiet place for the things you cannot leave unwritten.</p>
+                    <span class="study-link">Read the case study <span>↗</span></span>
+                  </div>
+                  <div class="frame"><div><img src="/img/pro1.png" data-shot="shot-poets-calendar" alt="The Poet’s Calendar" loading="lazy"></div></div>
+                </a>
+                <a href="/projects/bitpaint/" class="software-tile bitpaint-tile spotlight">
+                  <div>
+                    <span class="eyebrow">04 / BROWSER EXPERIMENT</span>
+                    <h3><svg class="project-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h13v5h5v8h-5v5H3V3Zm4 4h4v4H7zM7 16h1m4 0h1"/></svg>BitPaint <span>↗</span>
+                    </h3>
+                    <p>One bit. A blank canvas. An unreasonable number of possibilities.</p>
+                    <span class="study-link">Read the case study <span>↗</span></span>
+                  </div>
+                  <div class="frame"><div><img src="/img/projects/bitpaint.webp" data-shot="shot-bitpaint" alt="BitPaint’s pen palette and a pixel mushroom on the canvas" loading="lazy" decoding="async" width="960" height="610"></div></div>
+                </a>
+              </div>
             </div>
-            <div class="pixel-art" aria-hidden="true">B<span>01—∞</span>
+            <div class="reel-controls" hidden>
+              <button type="button" class="reel-back" aria-label="Previous project" aria-controls="project-track">←</button>
+              <div class="reel-steps" role="group" aria-label="Go to project"></div>
+              <button type="button" class="reel-next" aria-label="Next project" aria-controls="project-track">→</button>
             </div>
-          </a>
+          </div>
         </div>
-        <a href="/work.html" class="archive-link">There’s more in the archive <span>11 PROJECTS / EXPLORE ↗</span>
+        <a href="/work.html" class="archive-link" id="all-projects">There’s more in the archive <span>13 PROJECTS / EXPLORE ↗</span>
         </a>
       </section>
       <section id="opensource" class="mission-section open-mission" data-chapter="04 / OPEN SOURCE">
@@ -403,21 +453,21 @@
           <p>Code shared. Lessons exchanged.<br>Better things, built together.</p>
         </div>
         <div class="transmission-list">
-          <a class="transmission spotlight reveal" href="https://github.com/nimsandu/spicetify-bloom" target="_blank" rel="noopener">
+          <a class="transmission spotlight reveal" href="/projects/bloom/">
             <span class="transmission-number">01</span>
             <div>
               <span class="eyebrow">CREATOR / OPEN SOURCE</span>
-              <h3>Spicetify Bloom</h3>
+              <h3><svg class="project-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h3l3-9 4 16 4-13 2 6h4"/></svg>Spicetify Bloom</h3>
               <p>A calmer Spotify, inspired by Fluent Design. A theme shaped with an international community.</p>
             </div>
             <span class="transmission-tag">CSS / MIT</span>
             <span class="big-arrow">↗</span>
           </a>
-          <a class="transmission spotlight reveal" href="https://fractalx.org" target="_blank" rel="noopener">
+          <a class="transmission spotlight reveal" href="/projects/fractalx/">
             <span class="transmission-number">02</span>
             <div>
               <span class="eyebrow">CONTRIBUTOR / DIGITAL DESIGN</span>
-              <h3>FractalX</h3>
+              <h3><svg class="project-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 19h20L12 2Zm0 17L7 10.5h10L12 19Z"/></svg>FractalX</h3>
               <p>Visual language and interface contributions for an open-source framework.</p>
             </div>
             <span class="transmission-tag">DESIGN / COMMUNITY</span>
@@ -502,7 +552,7 @@
         </div>
         <a id="fractalx-film" class="story-feature spotlight reveal" href="https://www.linkedin.com/posts/fractalx-org_it-is-a-great-pleasure-to-announce-that-fractalx-activity-7437115318335987712-YU72?utm_source=share&amp;utm_medium=member_desktop&amp;rcm=ACoAAC7fK3cBaDge7N1HRnyaZgXP6TU7iEHw-Xw" target="_blank" rel="noopener">
           <div class="story-image">
-            <img src="/img/vid1.png" alt="FractalX visual storytelling video preview" loading="lazy">
+            <img src="/img/vid1.webp" data-shot="shot-fractalx" alt="FractalX visual storytelling video preview" loading="lazy">
             <span class="story-play" aria-hidden="true">↗</span>
           </div>
           <div class="story-copy">
@@ -517,12 +567,12 @@
         </a>
         <div class="motion-links">
           <a href="https://youtu.be/vPuxunvZaWU" target="_blank" rel="noopener">
-            <img src="/img/vid2.png" alt="Motion graphics preview" loading="lazy">
+            <img src="/img/vid2.webp" alt="Motion graphics preview" loading="lazy">
             <span>MOTION GRAPHICS &amp; LOOPS <i>PLAY ↗</i>
             </span>
           </a>
           <a href="https://youtube.com/shorts/fvOSpTRKzzw" target="_blank" rel="noopener">
-            <img src="/img/vid3.png" alt="Edited reel preview" loading="lazy">
+            <img src="/img/vid3.webp" alt="Edited reel preview" loading="lazy">
             <span>EDITED REEL <i>PLAY ↗</i>
             </span>
           </a>
@@ -541,7 +591,10 @@
               <em>in mind?</em>
             </h2>
           </div>
-          <p>A useful idea. A difficult problem.<br>Or something you haven’t quite figured out yet.<br>Let’s see where it goes.</p>
+          <div class="signature">
+            <canvas aria-hidden="true" hidden></canvas>
+            <p>A useful idea. A difficult problem.<br>Or something you haven’t quite figured out yet.<br>Let’s see where it goes.</p>
+          </div>
         </div>
         <div class="contact-mail-panel">
           <a href="mailto:hello@nimaat.top" class="contact-email">
@@ -549,7 +602,7 @@
             <span class="email-address">hello@nimaat.top</span>
             <span class="email-arrow" aria-hidden="true">↗</span>
           </a>
-          <button class="copy-email-button" data-copy-email type="button" aria-label="Copy email address">Copy address <span aria-hidden="true">⧉</span>
+          <button class="copy-email-button" data-copy-email type="button">Copy address <span aria-hidden="true">⧉</span>
           </button>
           <span class="sr-only" data-copy-status aria-live="polite"></span>
         </div>
@@ -578,7 +631,7 @@
       </section>
     </main>
     <footer class="site-footer refined-footer">
-      <a href="/" class="wordmark" aria-label="Nimsandu Kottage home">NK.</a>
+      <a href="/" class="wordmark" aria-label="NK. Nimsandu Kottage home">NK.</a>
       <span>© 2026 Nimsandu Kottage <span class="footer-location">/ Sri Lanka</span>
       </span>
       <a href="#main-content">Back to the beginning ↑</a>
@@ -596,6 +649,7 @@
       <p></p>
     </dialog>
     <script src="/mission-config.js" defer></script>
+    <script src="/journey.js" defer></script>
     <script src="/mission.js" defer></script>
   </body>
 </html>

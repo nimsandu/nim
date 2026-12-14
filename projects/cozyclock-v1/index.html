@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <style>@view-transition { navigation:auto; }</style>
+    <meta charset="utf-8">
+    <script src="/theme.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0c0e">
+    <title>CozyClock V01 — Case study · Nimsandu Kottage</title>
+    <meta name="description" content="Leave a clock on the desk and bring in a timer only when there’s something to time.">
+    <link rel="canonical" href="https://nimaat.top/projects/cozyclock-v1/">
+    <meta property="og:title" content="CozyClock V01 — Nimsandu Kottage">
+    <meta property="og:description" content="Leave a clock on the desk and bring in a timer only when there’s something to time.">
+    <meta property="og:image" content="https://nimaat.top/img/pro5.png">
+    <meta property="og:url" content="https://nimaat.top/projects/cozyclock-v1/">
+    <link rel="icon" href="/img/favicon.png">
+    <link rel="preload" href="/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/mission.css">
+    <link rel="stylesheet" href="/theme.css">
+    <link rel="stylesheet" href="/study.css">
+  </head>
+  <body class="mission-site">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <canvas id="starfield" aria-hidden="true"></canvas>
+    <div class="reading-progress" aria-hidden="true"></div>
+    <header class="site-nav">
+      <a class="wordmark" href="/" aria-label="NK. Nimsandu Kottage home">NK<span>.</span>
+      </a>
+      <a class="nav-coordinate" href="/#home">EARTH / SRI LANKA</a>
+      <nav aria-label="Main navigation">
+<a href="/#about">About</a><a href="/#engineering">Engineering</a><a href="/work.html" aria-current="location">Software</a><a href="/#opensource">Open source</a><a href="/#creative">Creative</a>
+</nav>
+      <a class="nav-contact" href="/#contact">Let’s talk <span>↗</span>
+      </a>
+      <a class="find-work" href="/work.html" aria-label="Find work" title="Find a project">
+        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <span>Find work</span><kbd aria-hidden="true">⌘ K</kbd>
+      </a>
+      <label class="theme-picker">
+        <span class="sr-only">Colour theme</span>
+        <select data-theme-select aria-label="Colour theme">
+          <option value="auto">◐ Auto</option>
+          <option value="light">☼ Light</option>
+          <option value="dark">◑ Dark</option>
+        </select>
+      </label>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+    <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation" hidden>
+<a href="/#about">About <span>01</span>
+      </a><a href="/#engineering">Engineering <span>02</span>
+      </a><a href="/work.html">Software <span>03</span>
+      </a><a href="/#opensource">Open source <span>04</span></a><a href="/#creative">Creative <span>05</span>
+      </a><a href="/#contact">Contact <span>06</span>
+      </a><a href="/rates.html">Rates &amp; policies ↗</a>
+</nav>
+    <main id="main-content" class="study" data-chapter="CASE STUDY / 12">
+      <div class="study-bar"><a class="text-link" href="/work.html">← Project archive</a><span class="eyebrow">CASE STUDY / 12</span></div>
+      <nav class="study-jumps" aria-label="In this case study">
+        <a href="#why">01 <span>Why</span></a>
+        <a href="#implementation">02 <span>How it works</span></a>
+        <a href="#try">03 <span>Try it</span></a>
+      </nav>
+      <section class="study-cover">
+        <div>
+          <p class="eyebrow">Ambient clock</p>
+          <h1>CozyClock V01<em>.</em></h1>
+          <p class="study-lead">Leave a clock on the desk and bring in a timer only when there’s something to time.</p>
+          <p class="study-stack">JavaScript · CSS · Embedded timer</p>
+          <div class="study-actions">
+            <a class="primary-link" href="/pro/clock.html" target="_blank" rel="noopener">Open project <span>↗</span></a>
+            <a class="text-link" target="_blank" rel="noopener" href="https://github.com/nimsandu/nim/blob/main/pro/clock.html">View source ↗</a>
+          </div>
+        </div>
+        <button class="study-shot" data-lightbox="/img/pro5.png" data-caption="The first CozyClock dot display" aria-haspopup="dialog">
+          <img src="/img/pro5.png" alt="The first CozyClock dot display" fetchpriority="high" data-shot="shot-cozyclock-v1">
+          <span>Expand ⤢</span>
+        </button>
+      </section>
+      <section class="study-section reveal" id="why">
+        <h2>Why it <em>exists.</em></h2>
+        <p>An always-visible study panel can make a quiet display feel busy. The first CozyClock keeps the digits central and tucks the background, timer and fullscreen controls around the edges.</p>
+      </section>
+      <section class="study-section reveal" id="implementation">
+        <h2>Start on the next minute<em>.</em></h2>
+        <div>
+          <p>The clock draws its digits from dot patterns. It calculates how much time is left before the next minute and waits for that boundary before starting its minute interval. The study timer lives in an iframe, so the clock can keep its own update rhythm.</p>
+          <figure class="study-code">
+            <figcaption>Illustrative JavaScript example</figcaption>
+            <pre><code>const delay = 60000 - Date.now() % 60000
+setTimeout(() =&gt; {
+  updateClock()
+  setInterval(updateClock, 60000)
+}, delay)</code></pre>
+          </figure>
+        </div>
+      </section>
+      <section class="study-section reveal" id="try">
+        <h2>Try <em>it.</em></h2>
+        <div>
+          <p>Open the timer, then hide it again. Compare the layout with V02, where the timer and the clock share a single document.</p>
+          <a class="text-link" href="/pro/clock.html" target="_blank" rel="noopener">Open project ↗</a>
+        </div>
+      </section>
+      <a class="next-study" href="/projects/countries/">
+        <img src="/img/pro7.png" alt="" width="192" height="120" loading="lazy" decoding="async">
+        <span><small>Next study / 13</small>Countries Explorer</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </main>
+    <footer class="site-footer refined-footer">
+      <a href="/" class="wordmark" aria-label="NK. Nimsandu Kottage home">NK.</a>
+      <span>© 2026 Nimsandu Kottage <span class="footer-location">/ Sri Lanka</span>
+      </span>
+      <a href="#main-content">Back to the beginning ↑</a>
+    </footer>
+    <div class="mission-status">
+      <span>
+        <i></i> ALL SYSTEMS CURIOUS</span>
+      <span id="chapterStatus">PROJECT / CASE STUDY</span>
+      <span class="status-time" data-local-time>COLOMBO / UTC +05:30</span>
+      <button id="motionToggle" aria-pressed="false" type="button">Pause motion</button>
+    </div>
+    <dialog id="galleryDialog" class="gallery-dialog" aria-label="Project preview">
+      <button type="button" class="dialog-close" aria-label="Close image">Close ×</button>
+      <img alt="">
+      <p></p>
+    </dialog>
+    <script src="/mission-config.js" defer></script>
+    <script src="/mission.js" defer></script>
+  </body>
+</html>
