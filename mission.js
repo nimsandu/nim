@@ -15,13 +15,11 @@
     if (placeholder) { const image = document.createElement('img'); image.src = assets.illuminatingTeamImage; image.alt = 'Illuminating the Margins project team'; image.loading = 'lazy'; placeholder.replaceChildren(image); }
   }
   if (assets.semAppImage) {
-    $$('.semapp-display img').forEach(image => { image.src = assets.semAppImage; image.alt = 'FoE-SemApp application screenshot'; });
-    $$('.placeholder-note').forEach(el => { el.hidden = true; });
+    $$('.phone img').forEach(image => { image.src = assets.semAppImage; image.alt = 'FoE-SemApp application screenshot'; });
   }
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(hover:hover) and (pointer:fine)');
   let paused = reduced.matches;
-  try { paused = paused || sessionStorage.getItem('mission-paused') === 'true'; } catch {}
   const nav = $('.site-nav');
   const menu = $('#mobile-menu');
   const menuButton = $('.menu-toggle');
@@ -36,6 +34,7 @@
     menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
     main.inert = open;
     footer.inert = open;
+    $('.mission-status').inert = open;
     document.body.style.overflow = open ? 'hidden' : '';
     if (open) menu.querySelector('a')?.focus();
     else if (restore) menuButton.focus();
@@ -52,11 +51,13 @@
       else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
     }
   });
+  let journey;
   let scrollQueued = false;
   function updateScroll() {
     const available = document.documentElement.scrollHeight - innerHeight;
     progress.style.transform = `scaleX(${available ? scrollY / available : 0})`;
     nav.classList.toggle('scrolled', scrollY > 25);
+    journey?.scroll();
     scrollQueued = false;
   }
   addEventListener('scroll', () => {
@@ -66,14 +67,26 @@
   updateScroll();
   // Readable first; motion is a progressive enhancement.
   if ('IntersectionObserver' in window) {
-    if (!reduced.matches) document.documentElement.classList.add('js-motion');
+    // Keep the initial viewport readable. Only animate elements arriving from offscreen.
     const reveal = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('visible'); reveal.unobserve(e.target); }
-    }), { threshold: .04 });
+      if (!e.isIntersecting) {
+        e.target.classList.add('offscreen');
+        return;
+      }
+      e.target.classList.add('visible');
+      reveal.unobserve(e.target);
+    }), { rootMargin:'0px 0px 48px' });
     $$('.reveal').forEach(el => reveal.observe(el));
+    const sectionLinks = $$('.site-nav nav a, .mobile-menu a, .nav-contact');
     const chapters = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting && chapter) chapter.textContent = e.target.dataset.chapter;
-    }), { rootMargin: '-5% 0px -60% 0px' });
+      if (!e.isIntersecting || !chapter) return;
+      chapter.textContent = e.target.dataset.chapter;
+      if (!journey || !e.target.id) return;
+      for (const link of sectionLinks) {
+        if (link.hash === '#' + e.target.id) link.setAttribute('aria-current','location');
+        else link.removeAttribute('aria-current');
+      }
+    }), { rootMargin: '-27% 0px -71% 0px' });
     $$('[data-chapter]').forEach(el => chapters.observe(el));
   }
   function localTime() {
@@ -81,21 +94,44 @@
     $$('[data-local-time]').forEach(el => { el.textContent = `COLOMBO / ${time} SLT`; });
   }
   localTime(); setInterval(localTime, 60000);
-  $$('.spotlight').forEach(el => el.addEventListener('pointermove', e => {
-    if (!fine.matches || paused) return;
-    const r = el.getBoundingClientRect();
-    el.style.setProperty('--mx', `${e.clientX - r.left}px`);
-    el.style.setProperty('--my', `${e.clientY - r.top}px`);
-  }));
-  $$('.tilt-surface').forEach(el => {
-    el.addEventListener('pointermove', e => {
-      if (!fine.matches || paused) return;
-      const r = el.getBoundingClientRect();
-      el.style.setProperty('--rx', `${(.5 - (e.clientY - r.top) / r.height) * 5}deg`);
-      el.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - .5) * 7}deg`);
+  // Limit pointer work to one read/write per frame, even with high-polling mice.
+  $$('.spotlight, .tilt-surface').forEach(el => {
+    let frame = 0;
+    const tilt = el.classList.contains('tilt-surface');
+    el.addEventListener('pointermove', event => {
+      if (!fine.matches || paused || tier === 0 || frame) return;
+      frame = requestAnimationFrame(() => {
+        frame = 0;
+        if (paused || tier === 0) return;
+        const r = el.getBoundingClientRect(), x = event.clientX - r.left, y = event.clientY - r.top;
+        if (tilt) {
+          el.style.setProperty('--rx', (.5 - y / r.height) * 7 + 'deg');
+          el.style.setProperty('--ry', (x / r.width - .5) * 10 + 'deg');
+        } else {
+          el.style.setProperty('--mx', x + 'px');
+          el.style.setProperty('--my', y + 'px');
+        }
+      });
     });
-    el.addEventListener('pointerleave', () => { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); });
+    el.addEventListener('pointerleave', () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      for (const prop of ['--rx','--ry','--mx','--my']) el.style.removeProperty(prop);
+    });
   });
+  const ease = 'cubic-bezier(.18,.84,.22,1)';
+  // Replace an interrupted animation on the same element instead of queuing it.
+  const running = new Map();
+  function animate(el, frames, duration = 450, delay = 0) {
+    if (paused || !el?.animate) return;
+    running.get(el)?.cancel();
+    const effect = el.animate(frames, { duration: tier ? duration : 180, easing: ease, delay, fill: 'backwards' });
+    running.set(el, effect);
+    effect.onfinish = effect.oncancel = () => { if (running.get(el) === effect) running.delete(el); };
+  }
+  function arrive(el, distance = 12, delay = 0) {
+    animate(el, [{ opacity: .14, transform: 'translateY(' + distance + 'px)' }, { opacity: 1, transform: 'none' }], 510, delay);
+  }
   // Hands-on engineering previews, also operable by keyboard.
   $$('[data-solar-toggle]').forEach(button => button.addEventListener('click', () => {
     const stage = button.closest('.solar-visual');
@@ -130,7 +166,7 @@
       if(paused||reduced.matches) {state.angle=target;drawMiniChair(stage,target);return;}
       const from=state.angle,start=performance.now();
       function step(now) {
-        const fraction=Math.min(1,(now-start)/850),ease=1-Math.pow(1-fraction,3);
+        const fraction=paused ? 1 : Math.min(1,(now-start)/850),ease=1-Math.pow(1-fraction,3);
         state.angle=from+(target-from)*ease;drawMiniChair(stage,state.angle);
         if(fraction<1)state.frame=requestAnimationFrame(step);else state.frame=0;
       }
@@ -150,28 +186,124 @@
     $('#disciplineCopy').textContent = d.copy;
     $('#disciplineLink').href = d.href;
     $('#disciplineLink').textContent = d.link;
+    arrive($('.discipline-detail'));
   }));
-  $$('.work-filters button').forEach(button => button.addEventListener('click', () => {
-    $$('.work-filters button').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-    let count = 0;
-    $$('.index-card').forEach(card => {
+  const cards = $$('.index-card');
+  const filters = $$('.work-filters button');
+  function applyFilter(button, initial = false) {
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    filters.forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+    const before = initial ? [] : cards.map(card => card.hidden ? null : card.getBoundingClientRect());
+    const shown = cards.filter(card => {
       card.hidden = button.dataset.filter !== 'all' && card.dataset.category !== button.dataset.filter;
-      if (!card.hidden) { card.classList.add('visible'); count++; }
+      if (!card.hidden && !initial) card.classList.add('visible');
+      return !card.hidden;
     });
-    $('#filterStatus').textContent = `${count} projects shown`;
+    const after = initial ? [] : shown.map(card => card.getBoundingClientRect());
+    if (!initial) shown.forEach((card, i) => {
+      const a = before[cards.indexOf(card)], b = after[i];
+      if (b.top > innerHeight || b.bottom < 0) return;
+      if (!a || tier === 0) return arrive(card, 16, i * 24);
+      animate(card, [{ transform: 'translate(' + (a.left-b.left) + 'px,' + (a.top-b.top) + 'px)' }, { transform: 'none' }]);
+    });
+    $('#filterStatus').textContent = shown.length + ' projects shown';
     updateScroll();
+  }
+  filters.forEach(button => button.addEventListener('click', () => {
+    applyFilter(button);
+    const url = new URL(location.href);
+    if (button.dataset.filter === 'all') url.searchParams.delete('category');
+    else url.searchParams.set('category',button.dataset.filter);
+    history.replaceState(history.state,'',url);
   }));
+  const category = new URLSearchParams(location.search).get('category');
+  const selectedFilter = filters.find(b => b.dataset.filter === category);
+  if (selectedFilter) applyFilter(selectedFilter,true);
+
+  // Carry an archive filter back to the index without changing shareable study URLs.
+  const archiveLink = $('.study-bar a[href="/work.html"]');
+  if (archiveLink && document.referrer) {
+    const from = new URL(document.referrer);
+    if (from.origin === location.origin && from.pathname === '/work.html' && from.searchParams.has('category')) {
+      const back = new URL(archiveLink.href);
+      back.searchParams.set('category', from.searchParams.get('category'));
+      back.hash = 'project-index';
+      archiveLink.href = back.href;
+    }
+  }
+
+  // One native dialog for both galleries. Project links still work without JavaScript.
   const gallery = $('#galleryDialog');
-  $$('[data-lightbox]').forEach(button => button.addEventListener('click', () => {
-    gallery.querySelector('img').src = button.dataset.lightbox;
-    gallery.querySelector('img').alt = button.dataset.caption;
-    gallery.querySelector('p').textContent = button.dataset.caption;
-    gallery.showModal();
-    document.body.style.overflow = 'hidden';
-  }));
-  gallery.querySelector('.dialog-close').addEventListener('click', () => gallery.close());
-  gallery.addEventListener('click', e => { if (e.target === gallery) { const r = gallery.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) gallery.close(); } });
-  gallery.addEventListener('close', () => { document.body.style.overflow = ''; });
+  if (cards.length || $('[data-lightbox]')) {
+    const image = gallery.querySelector('img'), caption = gallery.querySelector('p');
+    const controls = document.createElement('div');
+    controls.className = 'gallery-controls';
+    controls.innerHTML = '<button aria-label="Previous preview">←</button><span></span><button aria-label="Next preview">→</button><a href="/work.html">Case study →</a>';
+    gallery.append(controls);
+    const [prev, counter, next, openLink] = controls.children;
+    if (!cards.length) openLink.remove();
+    caption.setAttribute('aria-live','polite');
+    if (cards.length) gallery.setAttribute('aria-label','Software preview');
+    cards.forEach(card => {
+      const button = document.createElement('button');
+      button.className = 'quick-look';
+      button.textContent = 'Preview';
+      button.setAttribute('aria-label', 'Preview ' + card.querySelector('h3').textContent.replace('↗','').trim());
+      button.setAttribute('aria-haspopup', 'dialog');
+      card.append(button);
+      button.addEventListener('click', () => openGallery(card, cards.filter(c => !c.hidden)));
+    });
+    const creative = $$('[data-lightbox]');
+    creative.forEach(button => button.addEventListener('click', () => openGallery(button, creative)));
+    let group, index, origin, touch;
+    function display(direction) {
+      index = (index + direction + group.length) % group.length;
+      const item = group[index], source = item.querySelector('img');
+      image.src = item.dataset.lightbox || source.src;
+      image.alt = source.alt;
+      caption.textContent = item.dataset.caption || item.querySelector('h3').textContent.replace('↗','').trim();
+      counter.textContent = (index+1) + ' / ' + group.length;
+      prev.disabled = next.disabled = group.length === 1;
+      openLink.hidden = !cards.length;
+      if (cards.length) openLink.href = item.querySelector('a').href;
+      if (direction) animate(image, [{opacity: .3, transform:'translateX(' + direction*28 + 'px)'}, {opacity:1, transform:'none'}], 330);
+    }
+    function openGallery(item, items) {
+      group = items;
+      index = items.indexOf(item);
+      origin = item.querySelector('img').getBoundingClientRect();
+      display(0);
+      gallery.showModal();
+      document.body.style.overflow = 'hidden';
+      const dest = gallery.getBoundingClientRect();
+      const dx = origin.x + origin.width / 2 - dest.x - dest.width / 2;
+      const dy = origin.y + origin.height / 2 - dest.y - dest.height / 2;
+      animate(gallery, [{opacity:.15,transform:'translate(' + dx + 'px,' + dy + 'px) scale(' + origin.width/dest.width + ')'}, {opacity:1,transform:'none'}], 410);
+    }
+    if (creative.length === 1) controls.hidden = true;
+    prev.onclick = () => display(-1);
+    next.onclick = () => display(1);
+    gallery.addEventListener('keydown', e => {
+      if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        e.preventDefault();
+        display(e.key === 'ArrowLeft' ? -1 : 1);
+      }
+    });
+    image.addEventListener('touchstart', e => { touch = e.touches.length === 1 ? e.touches[0] : null; }, {passive:true});
+    image.addEventListener('touchend', e => {
+      if (!touch) return;
+      const dx = e.changedTouches[0].clientX-touch.clientX, dy = e.changedTouches[0].clientY-touch.clientY;
+      if (Math.abs(dx) > Math.max(44, Math.abs(dy)*1.5)) display(dx < 0 ? 1 : -1);
+      touch = null;
+    });
+    gallery.querySelector('.dialog-close').onclick = () => gallery.close();
+    gallery.addEventListener('click', e => {
+      if (e.target !== gallery) return;
+      const r = gallery.getBoundingClientRect();
+      if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) gallery.close();
+    });
+    gallery.addEventListener('close', () => { document.body.style.overflow = ''; });
+  }
   $('[data-copy-email]')?.addEventListener('click', async e => {
     const button = e.currentTarget;
     try { await navigator.clipboard.writeText('hello@nimaat.top'); button.textContent = 'Copied ✓'; $('[data-copy-status]').textContent = 'Email address copied'; }
@@ -182,140 +314,293 @@
     e.currentTarget.setAttribute('aria-pressed', String(expanded));
     e.currentTarget.textContent = expanded ? 'Collapse view ⤡' : 'Expand view ⤢';
   });
-  // Shared animation scheduler. Paused and background documents consume no frames.
-  const stars = $('#starfield'), starContext = stars?.getContext('2d');
+  const root = document.documentElement;
   const sculpture = $('#sculpture'), context = sculpture?.getContext('2d');
-  let sw = innerWidth, sh = innerHeight, width = 0, height = 0;
-  let raf = 0, last = 0, elapsed = 0, sculptureVisible = true;
-  const pointer = { x: -1000, y: -1000 };
-  let seed = 42;
-  function random() { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; }
-  const starPoints = Array.from({ length: 140 }, () => ({ x: random(), y: random(), z: .2 + random() * .8, phase: random() * 6.28 }));
-  const forms = [], gridU = 124, gridV = 40;
-  for (let u = 0; u < gridU; u++) for (let v = 0; v < gridV; v++) {
-    const a = u / gridU * Math.PI * 2, b = v / gridV * Math.PI * 2;
-    const index = u * gridV + v, face = index % 6;
-    const q = u / (gridU - 1) * 2 - 1, t = v / (gridV - 1) * 2 - 1;
-    const cube = [[1,q,t],[-1,q,t],[q,1,t],[q,-1,t],[q,t,1],[q,t,-1]][face];
-    const teeth = .13 * Math.tanh(Math.cos(a * 12) * 5);
-    const gearRadius = .88 + teeth + .25 * Math.cos(b);
-    const ribbonRadius = .8 + .3 * Math.cos(a * 3) + .14 * Math.cos(b);
-    forms.push({
-      u: a, v: b,
-      engineering: [gearRadius * Math.cos(a), gearRadius * Math.sin(a), .22 * Math.sin(b)],
-      development: cube.map(value => value * .82),
-      design: [ribbonRadius * Math.cos(a), ribbonRadius * Math.sin(a), .5 * Math.sin(a * 3) + .14 * Math.sin(b)]
-    });
-  }
-  let from = 'engineering', current = 'engineering', blend = 1;
-  let positions = forms.map(p => [...p.engineering]), origins = positions;
-  let rx = .65, ry = .2, targetRx = .65, targetRy = .2, burst = 0, dragging = false, moved = false, dragX = 0, dragY = 0;
-  const turn = (x, y, z, a, b) => {
-    const yy = y * Math.cos(a) - z * Math.sin(a), zz = y * Math.sin(a) + z * Math.cos(a);
-    return [x * Math.cos(b) + zz * Math.sin(b), yy, -x * Math.sin(b) + zz * Math.cos(b)];
-  };
-  function resize() {
-    const dpr = Math.min(devicePixelRatio || 1, 1.6);
-    sw = innerWidth; sh = innerHeight;
-    if (stars && starContext) { stars.width = sw * dpr; stars.height = sh * dpr; starContext.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    if (sculpture && context) { const r = sculpture.getBoundingClientRect(); width = r.width; height = r.height; sculpture.width = width * dpr; sculpture.height = height * dpr; context.setTransform(dpr, 0, 0, dpr, 0, 0); }
-    draw();
-  }
-  const isLight = () => document.documentElement.dataset.theme === 'light';
-  const canvasInk = () => isLight() ? '35,39,43' : '230,232,232';
-  function drawStars() {
-    if (!starContext) return;
-    starContext.clearRect(0, 0, sw, sh);
-    const count = sw < 700 ? 65 : starPoints.length;
-    for (let i = 0; i < count; i++) {
-      const p = starPoints[i];
-      const x = (p.x * sw + Math.sin(elapsed * .02 + p.phase) * 7 * p.z + sw) % sw;
-      const y = (p.y * sh - scrollY * .015 * p.z + sh * 100) % sh;
-      const alpha = .15 + p.z * .3 + Math.sin(elapsed * .4 + p.phase) * .07;
-      starContext.fillStyle = `rgba(${canvasInk()},${alpha})`;
-      starContext.fillRect(x, y, p.z > .8 ? 1.2 : .65, p.z > .8 ? 1.2 : .65);
-      const distance = Math.hypot(pointer.x - x, pointer.y - y);
-      if (distance < 120 && !paused && fine.matches) { starContext.strokeStyle = `rgba(${canvasInk()},${(1 - distance / 120) * .12})`; starContext.beginPath(); starContext.moveTo(x, y); starContext.lineTo(pointer.x, pointer.y); starContext.stroke(); }
+  const stars = $('#starfield'), sky = stars?.getContext('2d');
+  const levels = [
+    { name: 'Eco', count: 1296, fps: 24, dpr: 1 },
+    { name: 'Balanced', count: 2688, fps: 40, dpr: 1.4 },
+    { name: 'Fluid', count: 4608, fps: 60, dpr: 1.8 }
+  ];
+  const quality = document.createElement('select');
+  quality.setAttribute('aria-label', 'Animation quality');
+  quality.className = 'quality';
+  quality.add(new Option('Auto','auto'));
+  levels.forEach((level,i) => quality.add(new Option(level.name, i)));
+  toggleMotion.before(quality);
+  const connection = navigator.connection;
+  const cores = navigator.hardwareConcurrency || 6, ram = navigator.deviceMemory || 8;
+  const ceiling = () => connection?.saveData || ram <= 2 || cores <= 2 ? 0 : 2;
+  const initialTier = () => Math.min(ceiling(), cores <= 4 || ram <= 4 || !fine.matches ? 1 : 2);
+  let manualPause = false;
+  try {
+    const saved = localStorage.getItem('mission-quality');
+    if (['0','1','2'].includes(saved)) quality.value = saved;
+    manualPause = sessionStorage.getItem('mission-paused') === 'true';
+  } catch {}
+  let tier, width, height, visible = Boolean(context) && !('IntersectionObserver' in window), raf = 0, last = 0, due = 0;
+  let elapsed = 0, blend = 1, current = 'engineering', pulse = 1;
+  let rx = .55, ry = .12, targetX = rx, targetY = ry;
+  let pointerId = null, lastX, lastY, travel, cursorX = 0, cursorY = 0, hover = 0, inside = false;
+  const ink = () => root.dataset.theme === 'light' ? '#23272b' : '#edeff0';
+
+  // The sparse background needs one paint per resize or theme, not a full-screen canvas every frame.
+  function paintSky() {
+    if (!sky) return;
+    stars.width = innerWidth;
+    stars.height = innerHeight;
+    sky.fillStyle = ink();
+    let seed = 42;
+    function random() { seed = (1664525 * seed + 1013904223) >>> 0; return seed / 4294967296; }
+    for (let i = 0; i < Math.min(180, innerWidth / 8); i++) {
+      const size = random() > .7 ? 1.5 : 1;
+      sky.globalAlpha = .12 + random() * .36;
+      sky.fillRect(random() * stars.width, random() * stars.height, size, size);
     }
+  }
+  function resize() {
+    // Window and element observers often report the same change in one frame.
+    if (stars.width !== innerWidth || stars.height !== innerHeight) paintSky();
+    if (!context) return;
+    measureLinks();
+    width = sculpture.clientWidth; height = sculpture.clientHeight;
+    const dpr = Math.min(devicePixelRatio || 1, levels[tier].dpr);
+    const w = Math.round(width * dpr), h = Math.round(height * dpr);
+    if (sculpture.width !== w) sculpture.width = w;
+    if (sculpture.height !== h) sculpture.height = h;
+    context.setTransform(dpr,0,0,dpr,0,0);
+    drawSculpture();
+  }
+  // Measure consecutive rendering windows. Recovery needs more evidence than a downgrade.
+  let frames = 0, slow = 0, cost = 0, good = 0, bad = 0;
+  function resetStats() { frames = slow = cost = good = bad = 0; }
+  function applyTier(value) {
+    tier = value;
+    root.dataset.quality = levels[tier].name.toLowerCase();
+    quality.options[0].textContent = 'Auto · ' + levels[tier].name;
+    resetStats();
+    due = last = 0;
+    resize();
+    journey?.mode(tier,paused);
+  }
+  function sample(delta, work, budget = 1000 / levels[tier].fps) {
+    if (quality.value !== 'auto' || !delta) return;
+
+    if (delta > budget * 1.55) slow++;
+    cost += work/budget;
+    if (++frames < 2000/budget) return;
+    const strained = slow > frames * .18 || cost / frames > .62;
+    const spare = slow < frames * .04 && cost / frames < .26;
+    bad = strained ? bad + 1 : 0;
+    good = spare ? good + 1 : 0;
+    frames = slow = cost = 0;
+    if (bad >= 2 && tier > 0) applyTier(tier - 1);
+    else if (good >= 5 && tier < ceiling()) applyTier(tier + 1);
+  }
+  function chooseQuality() { applyTier(quality.value === 'auto' ? initialTier() : Number(quality.value)); }
+  quality.onchange = () => {
+    try { localStorage.setItem('mission-quality', quality.value); } catch {}
+    chooseQuality();
+  };
+  connection?.addEventListener('change', () => { if (quality.value === 'auto') chooseQuality(); });
+
+  // Precompute the three surfaces only on the landing page. The coprime stride
+  // distributes every quality level across the whole mesh, including all six faces.
+  const points = [], tau = Math.PI * 2;
+  function activeCount() {
+    return Math.round(levels[tier].count * (width < 460 ? .72 : 1));
+  }
+  function buildMesh() {
+    for (let i = points.length; i < activeCount(); i++) {
+      const index = (i * 1789) % levels[2].count;
+      const a = Math.floor(index / 32) * tau / 144, b = (index % 32) * tau / 32;
+      const ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
+      const gear = .865 + .13 * Math.tanh(Math.cos(a * 12) * 3) + .23 * cb;
+      const ribbon = .79 + .26 * Math.cos(a * 3) + .145 * cb;
+      const face = index % 6, offset = Math.floor(index / 6);
+      const u = (offset % 32) / 31 * 2 - 1, v = Math.floor(offset / 32) / 23 * 2 - 1;
+      const cube = [[1,u,v],[-1,u,v],[v,1,u],[v,-1,u],[u,v,1],[u,v,-1]][face];
+      const engineering = [gear * ca, gear * sa, .22 * sb];
+      points.push({
+        engineering, development: cube.map(n => n * .74),
+        design: [ribbon * ca, ribbon * sa, .52 * Math.sin(3*a) + .145 * sb],
+        start: engineering.slice(), pos: engineering.slice(), phase: a*3 + b,
+        lum: .58 + .4 * Math.sin(a + b), size: .82 + .27 * cb, delay: .085 * (1 + ca)
+      });
+    }
+  }
+
+  const links = $$('.scene-project');
+  const anchors = [[-.68,-.08,0],[.61,.42,.12]];
+  let endpoints;
+  function measureLinks() {
+    endpoints = links.map((link,i) => [link.offsetLeft + (i ? 0 : link.offsetWidth), link.offsetTop + link.offsetHeight/2]);
   }
   function drawSculpture() {
-    if (!context || !width || !sculptureVisible) return;
-    context.clearRect(0, 0, width, height);
-    const scale = Math.min(width / 4.1, height / 3.9), ax = rx, ay = ry + elapsed * .13;
-    const e = 1 - Math.pow(1 - blend, 3), rendered = [];
-    const stride = width < 450 ? 2 : 1;
-    for (let i = 0; i < forms.length; i += stride) {
-      const point = forms[i], dest = point[current], origin = origins[i];
-      const p = origin.map((value, index) => value + (dest[index] - value) * e);
-      positions[i] = p;
-      const wave = (Math.sin(point.u * 4 + elapsed * .65) + Math.cos(point.v * 3 + elapsed * .5)) * .018 + burst * Math.sin(point.u * 7 + elapsed * 3) * .1;
-      const [x, y, z] = turn(p[0] * (1 + wave), p[1] * (1 + wave), p[2] * (1 + wave), ax, ay);
-      const perspective = 4.4 / (4.4 + z);
-      rendered.push({ x: width * .52 + x * scale * perspective, y: height * .45 + y * scale * perspective, z, size: perspective * (.72 + .3 * Math.cos(point.v)), lum: .2 + .8 * Math.max(0, Math.sin(point.v + point.u) * .5 + .5) });
-    }
-    rendered.sort((a, b) => b.z - a.z);
-    for (const p of rendered) {
-      const alpha = Math.max(.06, Math.min(.95, (.54 + (1.3 - p.z) * .27) * p.lum));
-      context.fillStyle = `rgba(${canvasInk()},${alpha})`;
-      context.beginPath(); context.arc(p.x, p.y, Math.max(.45, p.size * 1.2), 0, Math.PI * 2); context.fill();
-    }
-    const anchors = [[.18,.32,.66,.12,0], [.78,.62,-.4,-.55,.25]];
-    for (const [nx,ny,px,py,pz] of anchors) {
-      const [x,y,z] = turn(px,py,pz,ax,ay), perspective = 4.4 / (4.4 + z);
-      const sx = width*.52+x*scale*perspective, sy = height*.45+y*scale*perspective;
-      context.strokeStyle = `rgba(${canvasInk()},.22)`; context.lineWidth = .7;
-      context.beginPath(); context.moveTo(sx,sy); context.lineTo(width*nx,height*ny); context.stroke();
-      context.fillStyle = `rgba(${canvasInk()},.65)`;context.fillRect(sx-1.5,sy-1.5,3,3);
-    }
-    // Three fine orbital paths and tracked satellites give the form a frame of reference.
-    for (let ring = 0; ring < 2; ring++) {
-      context.strokeStyle = `rgba(${canvasInk()},${ring ? .06 : .12})`; context.lineWidth = .7; context.beginPath();
-      for (let s = 0; s <= 150; s++) {
-        const theta = s / 150 * Math.PI * 2, r = 1.55 + ring * .12;
-        const [x, y, z] = turn(Math.cos(theta) * r, Math.sin(theta) * r, 0, .9 + ring * .65, -.2 + ring * .8 + elapsed * .02);
-        const perspective = 4.4 / (4.4 + z), px = width * .52 + x * scale * perspective, py = height * .45 + y * scale * perspective;
-        if (!s) context.moveTo(px, py); else context.lineTo(px, py);
+    if (!context || !width || !visible) return;
+    if (points.length < activeCount()) buildMesh();
+    const c = context, color = ink();
+    c.clearRect(0,0,width,height);
+    const scale = Math.min(width / 3.85, height / 3.95);
+    const cx = width * .52, cy = height * .45;
+    const spread = journey?.dissolve || 0;
+    const ax = Math.cos(rx + spread), bx = Math.sin(rx + spread);
+    const ay = Math.cos(ry + spread*2), by = Math.sin(ry + spread*2);
+    const lift = Math.sin(blend * Math.PI), strength = Math.sin(pulse * Math.PI);
+    c.fillStyle = c.strokeStyle = color;
+    // Same-colour dots composite in any order. Reuse positions and avoid sorting or allocating per frame.
+    const count = activeCount();
+    const dot = (width < 460 ? 1.65 : 2.12) * (tier === 0 ? 1.3 : tier === 1 ? 1.12 : 1);
+    const reach = Math.min(90, width * .21);
+    for (let i = 0; i < count; i++) {
+      const p = points[i], dest = p[current], pos = p.pos;
+      const t = Math.max(0, Math.min(1, (blend - p.delay) / .83));
+      const f = t*t*(3-2*t);
+      for (let j=0; j<3; j++) pos[j] = p.start[j] + (dest[j]-p.start[j])*f;
+      const wave = 1 + .018 * Math.sin(p.phase + elapsed) + lift * .24 * Math.cos(p.phase)
+        + strength * (.1 + .14 * Math.sin(p.phase - pulse * 9));
+      const x = pos[0] * wave, y = pos[1] * wave, z = pos[2] * wave;
+      const dy = y*ax - z*bx, dz = y*bx + z*ax, depth = dz*ay - x*by;
+      const k = 4.4 / (4.4 + depth);
+      let sx = cx + (x*ay + dz*by) * k * scale, sy = cy + dy * k * scale;
+      if (hover > .01) {
+        const dx = sx-cursorX, dy = sy-cursorY;
+        const falloff = Math.max(0, 1 - (dx*dx+dy*dy)/(reach*reach));
+        const force = falloff * falloff * hover * .86;
+        sx += dx * force; sy += dy * force;
       }
-      context.stroke();
-      const theta = elapsed * .2 + ring * 2.1, r = 1.55 + ring * .12;
-      const [x, y, z] = turn(Math.cos(theta) * r, Math.sin(theta) * r, 0, .9 + ring * .65, -.2 + ring * .8 + elapsed * .02);
-      const perspective = 4.4 / (4.4 + z), px = width * .52 + x * scale * perspective, py = height * .45 + y * scale * perspective;
-      context.fillStyle = isLight() ? '#333' : '#ddd'; context.fillRect(px - 1.5, py - 1.5, 3, 3);
-      if (!ring) { context.fillStyle = '#777'; context.font = '7px monospace'; context.fillText(current === 'engineering' ? 'ME—001' : current === 'development' ? 'DEV—002' : 'VIS—003', px + 9, py + 3); }
+      c.globalAlpha = Math.min(.97, (.8 - depth*.27) * p.lum);
+      if (spread) {
+        const disperse = spread*spread*scale;
+        sx += Math.cos(p.phase)*disperse*1.4;
+        sy += Math.sin(p.phase*2.3)*disperse + spread*scale*.4;
+      }
+      const size = p.size * dot * k;
+      c.fillRect(sx-size/2,sy-size/2,size,size);
     }
+    c.lineWidth = .8;
+    for (let ring = 0; ring < 2; ring++) {
+      const r = scale * (1.5 + ring*.13), angle = (ring ? -.36 : .24) + Math.sin(elapsed*.15)*.1;
+      c.save();
+      c.translate(cx, cy); c.rotate(angle);
+      c.globalAlpha = ring ? .095 : .17;
+      c.beginPath(); c.ellipse(0,0,r,r*(ring ? .32 : .64),0,0,tau); c.stroke();
+      const a = elapsed * (ring ? -.36 : .23) + ring*2;
+      c.globalAlpha = .85;
+      c.fillRect(r*Math.cos(a)-1.6,r*(ring ? .32 : .64)*Math.sin(a)-1.6,3.2,3.2);
+      c.restore();
+    }
+    anchors.forEach(([x,y,z],i) => {
+      const dz = y*bx + z*ax, k = scale * 4.4 / (4.4 + dz*ay - x*by);
+      const sx = cx + (x*ay + dz*by)*k, sy = cy + (y*ax - z*bx)*k;
+      const [tx,anchorY] = endpoints[i];
+      const ty = anchorY + (i ? 42 : -42)*spread;
+      c.globalAlpha = .26;
+      c.beginPath(); c.moveTo(sx,sy); c.lineTo(tx,ty); c.stroke();
+      c.globalAlpha = .8; c.fillRect(sx-1.7,sy-1.7,3.4,3.4);
+    });
+    c.globalAlpha = 1;
   }
-  function draw() { drawStars(); drawSculpture(); }
   function loop(now) {
-    raf = 0;
-    if (paused || document.hidden) { last = 0; return; }
-    if (last && now - last < 33) { raf = requestAnimationFrame(loop); return; }
-    const dt = last ? Math.min((now - last) / 1000, .06) : .033;
-    last = now; elapsed += dt; blend = Math.min(1, blend + dt * .85);
-    rx += (targetRx - rx) * .08; ry += (targetRy - ry) * .08; burst *= .95;
-    draw(); raf = requestAnimationFrame(loop);
+    raf = requestAnimationFrame(loop);
+    if (now + .75 < due) return;
+    const interval = 1000 / levels[tier].fps;
+    due = !due || now - due >= interval ? now + interval : due + interval;
+    const delta = last ? now - last : 0, dt = Math.min(delta, 70) / 1000;
+    last = now;
+    elapsed += dt;
+    blend = Math.min(1, blend + dt / .92);
+    pulse = Math.min(1, pulse + dt / .82);
+    const catchUp = 1 - Math.exp(-dt * (pointerId === null ? 9 : 19));
+    if (pointerId === null) targetY += dt * .125;
+    rx += (targetX-rx) * catchUp;
+    ry += (targetY-ry) * catchUp;
+    hover += ((inside && tier > 0 ? 1 : 0) - hover) * catchUp;
+    const started = performance.now();
+    drawSculpture();
+    sample(delta, performance.now() - started);
   }
-  function start() { if (!raf && !paused && !document.hidden) raf = requestAnimationFrame(loop); }
-  function stop() { cancelAnimationFrame(raf); raf = 0; last = 0; }
-  function setPaused(value) {
-    paused = value;
+  let finder;
+  function syncLoop() {
+    const blocked = !menu.hidden || gallery.open || !!finder?.dialog.open;
+    journey?.block(blocked);
+    if (paused || !visible || document.hidden || blocked) {
+      cancelAnimationFrame(raf);
+      raf = last = due = 0;
+      resetStats();
+    } else if (!raf) raf = requestAnimationFrame(loop);
+  }
+  function syncMotion() {
+    paused = manualPause || reduced.matches;
     document.body.classList.toggle('motion-paused', paused);
+    root.classList.toggle('js-motion', !paused && 'IntersectionObserver' in window);
     toggleMotion.setAttribute('aria-pressed', String(paused));
-    toggleMotion.textContent = paused ? 'Resume motion' : 'Pause motion';
-    try { sessionStorage.setItem('mission-paused', String(paused)); } catch {}
-    if (paused) { blend = 1; stop(); draw(); } else start();
+    toggleMotion.disabled = reduced.matches;
+    toggleMotion.textContent = reduced.matches ? 'Reduced motion' : paused ? 'Resume motion' : 'Pause motion';
+    journey?.mode(tier,paused);
+    if (paused) {
+      for (const effect of running.values()) effect.cancel();
+      blend = pulse = 1;
+      hover = 0;
+      inside = false;
+      pointerId = null;
+      drawSculpture();
+    }
+    syncLoop();
   }
-  toggleMotion.addEventListener('click', () => setPaused(!paused));
-  reduced.addEventListener('change', e => setPaused(e.matches));
-  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
-  document.addEventListener('pointermove', e => { pointer.x = e.clientX; pointer.y = e.clientY; }, { passive: true });
+  toggleMotion.onclick = () => {
+    manualPause = !manualPause;
+    try { sessionStorage.setItem('mission-paused', String(manualPause)); } catch {}
+    syncMotion();
+  };
+  reduced.addEventListener('change', syncMotion);
+  document.addEventListener('visibilitychange', syncLoop);
+  const overlays = new MutationObserver(syncLoop);
+  overlays.observe(menu, {attributes:true,attributeFilter:['hidden']});
+  overlays.observe(gallery, {attributes:true,attributeFilter:['open']});
+  const findLink = $('.find-work');
+  const shortcut = findLink.querySelector('kbd');
+  if (!/Mac|iPhone|iPad/.test(navigator.platform)) shortcut.textContent = 'Ctrl K';
+  findLink.setAttribute('aria-haspopup','dialog');
+  findLink.setAttribute('aria-keyshortcuts','Control+k Meta+k');
+  async function openFinder() {
+    if (gallery.open || finder?.dialog.open || findLink.hasAttribute('aria-busy')) return;
+    if (!menu.hidden) setMenu(false);
+    if (!finder) {
+      findLink.setAttribute('aria-busy','true');
+      try {
+        const module = await import('./finder.js');
+        finder = module.createFinder(animate);
+        overlays.observe(finder.dialog, {attributes:true,attributeFilter:['open']});
+      } catch {
+        location.assign(findLink.href);
+        return;
+      } finally {
+        findLink.removeAttribute('aria-busy');
+      }
+    }
+    finder.open();
+  }
+  findLink.addEventListener('click',e => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    openFinder();
+  });
+  document.addEventListener('keydown', e => {
+    if ((!e.metaKey && !e.ctrlKey) || e.key.toLowerCase() !== 'k' || e.altKey || gallery.open) return;
+    e.preventDefault();
+    if (e.repeat) return;
+    if (finder?.dialog.open) finder.dialog.close();
+    else openFinder();
+  });
   const sceneContent = {
     engineering: { descriptor: 'ENGINEERING / FORM, FORCE & FUNCTION', skills: ['CAD', 'Mechanisms', 'Prototyping'], hint: 'A GEAR / IDEAS THAT MOVE THE PHYSICAL WORLD', projects: [
       { title: 'MonoLyft', meta: 'MECHANICAL DESIGN / GRADE A', href: '/pro/monolyft/' },
       { title: 'Illuminating the Margins', meta: 'SUSTAINABILITY / GRADE A+', href: '/engineering/illuminating-margins.html' }
     ] },
     development: { descriptor: 'DEVELOPMENT / STRUCTURE, LOGIC & CONNECTION', skills: ['React / Vite', 'Firebase', 'Web & Android'], hint: 'A SYSTEM / COMPLEXITY, CONNECTED', projects: [
-      { title: 'FoE-SemApp', meta: 'NATIVE AND CROSS-PLATFORM', href: 'https://semapp.nimaat.top' },
-      { title: 'The Poet’s Calendar', meta: 'REACT / FIREBASE', href: 'https://tpcalen.vercel.app' }
+      { title: 'FoE-SemApp', meta: 'NATIVE AND CROSS-PLATFORM', href: '/projects/semapp/' },
+      { title: 'The Poet’s Calendar', meta: 'REACT / FIREBASE', href: '/projects/poets-calendar/' }
     ] },
     design: { descriptor: 'DESIGN / IDENTITY, PRINT & MOTION', skills: ['Brand identity', 'Editorial', 'Video'], hint: 'A RIBBON / IDEAS GIVEN A VISUAL LIFE', projects: [
       { title: 'FractalX film', meta: 'VISUAL STORYTELLING', href: '#fractalx-film' },
@@ -337,27 +622,67 @@
     $('#shapeStatus').textContent = `${key[0].toUpperCase()+key.slice(1)} selected. Explore ${data.projects.map(p=>p.title).join(' and ')}.`;
   }
   $$('[data-shape]').forEach(button => button.addEventListener('click', () => {
-    from = current; origins = forms.map((p, i) => positions[i] || p[from]); current = button.dataset.shape; blend = paused ? 1 : 0;
+    if (current === button.dataset.shape) { if (!paused) pulse = 0; return; }
+    for (const p of points) for (let j = 0; j < 3; j++) p.start[j] = p.pos[j];
+    current = button.dataset.shape;
+    blend = paused ? 1 : 0;
     $$('[data-shape]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
     updateSceneContent(current);
+    measureLinks();
+    if (!paused) targetY += .45;
+    arrive($('.scene-skillset'), 8);
+    links.forEach((link, i) => arrive(link, 15, i*55 + 50));
     drawSculpture();
   }));
-  if (sculpture) {
+  if (context) {
     sculpture.addEventListener('pointerdown', e => {
-      if (e.pointerType !== 'mouse' || paused) return;
-      dragging = true; moved = false; dragX = e.clientX; dragY = e.clientY; sculpture.setPointerCapture(e.pointerId);
+      if (paused || !e.isPrimary || e.button !== 0) return;
+      pointerId = e.pointerId;
+      travel = 0; lastX = e.clientX; lastY = e.clientY;
+      inside = false;
+      sculpture.setPointerCapture(pointerId);
     });
     sculpture.addEventListener('pointermove', e => {
-      if (!dragging || paused) return;
-      const dx = e.clientX - dragX, dy = e.clientY - dragY;
-      if (Math.abs(dx) + Math.abs(dy) > 2) moved = true;
-      targetRy += dx * .007; targetRx += dy * .007; dragX = e.clientX; dragY = e.clientY;
+      if (paused) return;
+      if (pointerId === null) {
+        inside = e.pointerType === 'mouse';
+        cursorX = e.offsetX; cursorY = e.offsetY;
+      } else if (pointerId === e.pointerId) {
+        const dx = e.clientX-lastX, dy = e.clientY-lastY;
+        travel += Math.abs(dx) + Math.abs(dy);
+        targetY += dx*.009;
+        targetX += dy*.009;
+        lastX = e.clientX; lastY = e.clientY;
+      }
     });
-    sculpture.addEventListener('pointerup', e => { if (!paused && !moved) burst = 1; dragging = false; if (sculpture.hasPointerCapture(e.pointerId)) sculpture.releasePointerCapture(e.pointerId); });
-    sculpture.addEventListener('pointercancel', () => { dragging = false; });
-    if ('IntersectionObserver' in window) new IntersectionObserver(entries => { sculptureVisible = entries[0].isIntersecting; if (sculptureVisible) drawSculpture(); }).observe(sculpture);
-    new ResizeObserver(resize).observe(sculpture);
+    sculpture.addEventListener('pointerleave', () => { inside = false; });
+    sculpture.addEventListener('pointerup', e => {
+      if (pointerId === e.pointerId && travel < 6 && !paused) pulse = 0;
+    });
+    sculpture.addEventListener('lostpointercapture', e => {
+      if (pointerId === e.pointerId) pointerId = null;
+    });
+    if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting && entry.intersectionRatio >= .14;
+      if (visible) drawSculpture();
+      syncLoop();
+    }, { threshold: [0, .14] }).observe(sculpture);
+    if ('ResizeObserver' in window) {
+      const observer = new ResizeObserver(resize);
+      observer.observe(sculpture);
+      links.forEach(link => observer.observe(link));
+    }
   }
-  document.addEventListener('mission:theme', draw);
-  addEventListener('resize', resize); resize(); setPaused(paused); start();
+  document.addEventListener('mission:theme', () => { paintSky(); drawSculpture(); });
+  addEventListener('resize', resize);
+  chooseQuality();
+  if (sculpture && window.createJourney) journey = window.createJourney({ink, reportLoad:sample});
+  syncMotion();
+  updateScroll();
+  if (!paused && scrollY < 100 && tier > 0) {
+    arrive($('.hero-identity h1 > span'), 15);
+    arrive($('.hero-identity h1 > em'), 19, 65);
+    arrive($('.archive-heading h1'), 16);
+    links.forEach((link,i) => arrive(link, 14, 130 + i*85));
+  }
 })();

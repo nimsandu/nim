@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <style>@view-transition { navigation:auto; }</style>
     <script src="/theme.js"></script>
     <meta name="theme-color" content="#0b0c0e">
     <meta charset="UTF-8">
@@ -63,8 +64,7 @@
     <!-- ── FAVICON ────────────────────────────────────────────── -->
     <link rel="icon" href="/img/favicon.png" type="image/png">
     <!-- ── FONTS ──────────────────────────────────────────────── -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" href="/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/mission.css">
     <link rel="canonical" href="https://nimaat.top/work.html">
     <meta property="og:title" content="Software &amp; Experiments — Nimsandu Kottage">
@@ -77,13 +77,17 @@
     <canvas id="starfield" aria-hidden="true"></canvas>
     <div class="reading-progress" aria-hidden="true"></div>
     <header class="site-nav">
-      <a class="wordmark" href="/" aria-label="Nimsandu Kottage home">NK<span>.</span>
+      <a class="wordmark" href="/" aria-label="NK. Nimsandu Kottage home">NK<span>.</span>
       </a>
       <a class="nav-coordinate" href="/#home">EARTH / SRI LANKA</a>
       <nav aria-label="Main navigation">
-<a href="/#about">About</a><a href="/#engineering">Engineering</a><a href="/work.html" aria-current="page">Software</a><a href="/#creative">Creative</a>
+<a href="/#about">About</a><a href="/#engineering">Engineering</a><a href="/work.html" aria-current="page">Software</a><a href="/#opensource">Open source</a><a href="/#creative">Creative</a>
 </nav>
       <a class="nav-contact" href="/#contact">Let’s talk <span>↗</span>
+      </a>
+      <a class="find-work" href="/work.html" aria-label="Find work" title="Find a project">
+        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <span>Find work</span><kbd aria-hidden="true">⌘ K</kbd>
       </a>
       <label class="theme-picker">
         <span class="sr-only">Colour theme</span>
@@ -102,8 +106,8 @@
 <a href="/#about">About <span>01</span>
       </a><a href="/#engineering">Engineering <span>02</span>
       </a><a href="/work.html">Software <span>03</span>
-      </a><a href="/#creative">Creative <span>05</span>
-      </a><a href="/#contact">Contact <span>↗</span>
+      </a><a href="/#opensource">Open source <span>04</span></a><a href="/#creative">Creative <span>05</span>
+      </a><a href="/#contact">Contact <span>06</span>
       </a><a href="/rates.html">Rates &amp; policies ↗</a>
 </nav>
     <main id="main-content" class="mission-main archive-main">
@@ -117,34 +121,70 @@
           <h1>Built to be<br>
             <em>used. And explored.</em>
           </h1>
-          <p>From fully connected apps to tiny browser experiments.<br>Every project starts with a reason to make it exist.</p>
+          <p>A campus timetable and twelve more projects, from a pixel art tool to a clock drawn in dots.</p>
         </div>
-        <a href="https://semapp.nimaat.top" class="archive-feature spotlight">
+        <a href="/projects/semapp/" class="archive-feature spotlight">
+          <div>
           <span class="eyebrow">FEATURED / REACT · VITE · FIREBASE</span>
-          <h2>FoE-SemApp <span>↗</span>
+          <h2><img class="project-icon" src="/img/projects/semapp.png" alt="" width="28" height="28" loading="lazy">FoE-SemApp <span>↗</span>
           </h2>
-          <p>Native Android capabilities. Cross-platform PWA. Real-time sync.</p>
+          <p>A timetable, course materials and live updates for engineering students.</p>
+          </div>
+          <div class="phone"><img src="/img/projects/sem.webp" data-shot="shot-semapp" alt="FoE-SemApp mobile welcome screen" loading="lazy" decoding="async" width="780" height="1688"></div>
         </a>
-        <div class="work-toolbar">
-          <span class="eyebrow">THE PROJECT INDEX</span>
+        <div class="work-toolbar" id="project-index">
+          <span class="eyebrow">PROJECT INDEX <span id="filterStatus" aria-live="polite">12 projects shown</span></span>
           <div class="work-filters" role="group" aria-label="Filter projects">
             <button data-filter="all" aria-pressed="true">All work</button>
             <button data-filter="apps" aria-pressed="false">Apps</button>
             <button data-filter="tools" aria-pressed="false">Tools</button>
             <button data-filter="experiments" aria-pressed="false">Experiments</button>
           </div>
-          <span class="sr-only" id="filterStatus" aria-live="polite"></span>
         </div>
         <div class="project-index">
-          <article class="index-card reveal spotlight" data-category="apps">
-            <a class="index-visual" href="https://tpcalen.vercel.app" target="_blank" rel="noopener">
-              <img src="/img/pro1.png" alt="VisionTPC preview" loading="lazy">
+          <article class="index-card reveal spotlight" data-category="experiments">
+            <a class="index-visual" href="/projects/deepbolt/">
+              <img src="/img/projects/deepbolt.webp" data-shot="shot-deepbolt" alt="Deepbolt’s pixel skyline and drill at the start of a descent" loading="lazy" decoding="async" width="1040" height="650">
               <span class="index-number">01</span>
-              <span class="index-visit">OPEN PROJECT ↗</span>
+              <span class="index-visit">CASE STUDY →</span>
             </a>
             <div class="index-meta">
-              <a href="https://tpcalen.vercel.app" target="_blank" rel="noopener">
-                <h3>VisionTPC <span>↗</span>
+              <a href="/projects/deepbolt/">
+                <h3><img class="project-icon" src="/img/projects/bolt.png" alt="" width="28" height="28" loading="lazy">Deepbolt <span>↗</span></h3>
+              </a>
+              <p>Answer engineering questions to send Bolt underground. Rarer answers drill deeper.</p>
+              <div class="index-bottom">
+                <span>Canvas · JavaScript</span>
+                <span>Web game</span>
+              </div>
+            </div>
+          </article>
+          <article class="index-card reveal spotlight" data-category="tools">
+            <a class="index-visual" href="/projects/cozy-dots/">
+              <img src="/img/projects/dots.webp" data-shot="shot-cozy-dots" alt="Dot-matrix clock above the bridge at sunset" loading="lazy" decoding="async" width="1050" height="660">
+              <span class="index-number">02</span>
+              <span class="index-visit">CASE STUDY →</span>
+            </a>
+            <div class="index-meta">
+              <a href="/projects/cozy-dots/">
+                <h3><img class="project-icon" src="/dots/favicon.svg" alt="" width="28" height="28" loading="lazy">Cozy Dots <span>↗</span></h3>
+              </a>
+              <p>A clock made of glowing dots. Swipe between five scenes, from a sunset bridge to a rainforest.</p>
+              <div class="index-bottom">
+                <span>Wallpaper · Clock</span>
+                <a href="https://github.com/nimsandu/nim/tree/main/dots" target="_blank" rel="noopener" aria-label="View source for Cozy Dots">Source ↗</a>
+              </div>
+            </div>
+          </article>
+          <article class="index-card reveal spotlight" data-category="apps">
+            <a class="index-visual" href="/projects/poets-calendar/">
+              <img src="/img/pro1.png" data-shot="shot-poets-calendar" alt="The Poet’s Calendar preview" loading="lazy">
+              <span class="index-number">03</span>
+              <span class="index-visit">CASE STUDY →</span>
+            </a>
+            <div class="index-meta">
+              <a href="/projects/poets-calendar/">
+                <h3><svg class="project-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19h5L21 7l-4-4L4 16v3Zm10-13 4 4M3 22h17"/></svg>The Poet’s Calendar <span>↗</span>
                 </h3>
               </a>
               <p>A quiet home for poetry, thoughts, and the things worth keeping.</p>
@@ -155,14 +195,14 @@
             </div>
           </article>
           <article class="index-card reveal spotlight" data-category="tools">
-            <a class="index-visual" href="/pro/clk-t.html" target="_blank" rel="noopener">
-              <img src="/img/pro2.png" alt="CozyClock V02 preview" loading="lazy">
-              <span class="index-number">02</span>
-              <span class="index-visit">OPEN PROJECT ↗</span>
+            <a class="index-visual" href="/projects/cozyclock-v2/">
+              <img src="/img/pro2.png" data-shot="shot-cozyclock-v2" alt="CozyClock V02 preview" loading="lazy">
+              <span class="index-number">04</span>
+              <span class="index-visit">CASE STUDY →</span>
             </a>
             <div class="index-meta">
-              <a href="/pro/clk-t.html" target="_blank" rel="noopener">
-                <h3>CozyClock V02 <span>↗</span>
+              <a href="/projects/cozyclock-v2/">
+                <h3><svg class="project-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14H5a4 4 0 0 1 0-8 6 6 0 0 1 11 0 4 4 0 0 1 2 8h-1M7 17l-1 3m6-3-1 4m6-4-1 3"/></svg>CozyClock V02 <span>↗</span>
                 </h3>
               </a>
               <p>A rainy, ambient workspace with a clock and focus tools.</p>
@@ -173,17 +213,14 @@
             </div>
           </article>
           <article class="index-card reveal spotlight" data-category="experiments">
-            <a class="index-visual" href="/pro/BitPaint.html" target="_blank" rel="noopener">
-              <div class="project-art art-3" aria-hidden="true">
-                <span>01</span>
-                <small>ONE BIT. ENDLESS IDEAS.</small>
-              </div>
-              <span class="index-number">03</span>
-              <span class="index-visit">OPEN PROJECT ↗</span>
+            <a class="index-visual" href="/projects/bitpaint/">
+              <img src="/img/projects/bitpaint.webp" data-shot="shot-bitpaint" alt="BitPaint’s pen palette and a pixel mushroom on the canvas" loading="lazy" decoding="async" width="960" height="610">
+              <span class="index-number">05</span>
+              <span class="index-visit">CASE STUDY →</span>
             </a>
             <div class="index-meta">
-              <a href="/pro/BitPaint.html" target="_blank" rel="noopener">
-                <h3>BitPaint <span>↗</span>
+              <a href="/projects/bitpaint/">
+                <h3><svg class="project-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h13v5h5v8h-5v5H3V3Zm4 4h4v4H7zM7 16h1m4 0h1"/></svg>BitPaint <span>↗</span>
                 </h3>
               </a>
               <p>A tiny 1-bit sketchpad. Draw, fill, and make something with less.  <i>Concept courtesy of Chalanya Ranaweera</i></p>
@@ -194,17 +231,14 @@
             </div>
           </article>
           <article class="index-card reveal spotlight" data-category="experiments">
-            <a class="index-visual" href="/pro/scrap-cut.html" target="_blank" rel="noopener">
-              <div class="project-art art-4" aria-hidden="true">
-                <span>✂</span>
-                <small>CUT / COMPOSE / CREATE</small>
-              </div>
-              <span class="index-number">04</span>
-              <span class="index-visit">OPEN PROJECT ↗</span>
+            <a class="index-visual" href="/projects/scrapbook/">
+              <img src="/img/projects/scrap.webp" data-shot="shot-scrapbook" alt="Pastel paper letters spelling Daydream with stars and tape" loading="lazy" decoding="async" width="1040" height="650">
+              <span class="index-number">06</span>
+              <span class="index-visit">CASE STUDY →</span>
             </a>
             <div class="index-meta">
-              <a href="/pro/scrap-cut.html" target="_blank" rel="noopener">
-                <h3>Scrapbook Cutout Shop <span>↗</span>
+              <a href="/projects/scrapbook/">
+                <h3><svg class="project-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm0 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM8 9l13 11M8 15 21 4"/></svg>Scrapbook Cutout Shop <span>↗</span>
                 </h3>
               </a>
               <p>Turn words into pastel paper cutouts, with stickers, tape, and doodles. <i>Concept courtesy of Chalanya Ranaweera</i></p>
@@ -215,17 +249,14 @@
             </div>
           </article>
           <article class="index-card reveal spotlight" data-category="experiments">
-            <a class="index-visual" href="/pro/ran-mizer.html" target="_blank" rel="noopener">
-              <div class="project-art art-5" aria-hidden="true">
-                <span>Aa</span>
-                <small>LETTERS, REIMAGINED.</small>
-              </div>
-              <span class="index-number">05</span>
-              <span class="index-visit">OPEN PROJECT ↗</span>
+            <a class="index-visual" href="/projects/cutout-randomizer/">
+              <img src="/img/projects/cutout.webp" data-shot="shot-cutout-randomizer" alt="Magazine lettering spelling Cut it out" loading="lazy" decoding="async" width="1040" height="650">
+              <span class="index-number">07</span>
+              <span class="index-visit">CASE STUDY →</span>
             </a>
             <div class="index-meta">
-              <a href="/pro/ran-mizer.html" target="_blank" rel="noopener">
-                <h3>Cutout Word Randomizer <span>↗</span>
+              <a href="/projects/cutout-randomizer/">
+                <h3><svg class="project-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V4h18v3M12 4v16M8 20h8"/></svg>Cutout Word Randomizer <span>↗</span>
                 </h3>
               </a>
               <p>Words snipped from imaginary newspapers and magazines. <i>Concept courtesy of Chalanya Ranaweera</i></p>
@@ -236,14 +267,14 @@
             </div>
           </article>
           <article class="index-card reveal spotlight" data-category="tools">
-            <a class="index-visual" href="/pro/pt.html" target="_blank" rel="noopener">
-              <img src="/img/pro3.png" alt="Study Timer preview" loading="lazy">
-              <span class="index-number">06</span>
-              <span class="index-visit">OPEN PROJECT ↗</span>
+            <a class="index-visual" href="/projects/study-timer/">
+              <img src="/img/pro3.png" data-shot="shot-study-timer" alt="Study Timer preview" loading="lazy">
+              <span class="index-number">08</span>
+              <span class="index-visit">CASE STUDY →</span>
             </a>
             <div class="index-meta">
-              <a href="/pro/pt.html" target="_blank" rel="noopener">
-                <h3>Study Timer <span>↗</span>
+              <a href="/projects/study-timer/">
+                <h3><svg class="project-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h14v16H5zM8 8h8m-8 4h6m-6 4h4"/></svg>Study Timer <span>↗</span>
                 </h3>
               </a>
               <p>An individual timer for each page. Small steps, steady progress.</p>
@@ -254,14 +285,14 @@
             </div>
           </article>
           <article class="index-card reveal spotlight" data-category="tools">
-            <a class="index-visual" href="/pro/pgt.html" target="_blank" rel="noopener">
-              <img src="/img/pro6.png" alt="Page Goal Timer preview" loading="lazy">
-              <span class="index-number">07</span>
-              <span class="index-visit">OPEN PROJECT ↗</span>
+            <a class="index-visual" href="/projects/page-goal/">
+              <img src="/img/pro6.png" data-shot="shot-page-goal" alt="Page Goal Timer preview" loading="lazy">
+              <span class="index-number">09</span>
+              <span class="index-visit">CASE STUDY →</span>
             </a>
             <div class="index-meta">
-              <a href="/pro/pgt.html" target="_blank" rel="noopener">
-                <h3>Page Goal Timer <span>↗</span>
+              <a href="/projects/page-goal/">
+                <h3><svg class="project-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6a9 9 0 1 0 13 0M9 2h6m-3 0v3m0 3v5l4 2"/></svg>Page Goal Timer <span>↗</span>
                 </h3>
               </a>
               <p>Break a study session into pages and keep your goal in sight.</p>
@@ -272,14 +303,14 @@
             </div>
           </article>
           <article class="index-card reveal spotlight" data-category="tools">
-            <a class="index-visual" href="/pro/cal2.html" target="_blank" rel="noopener">
-              <img src="/img/pro4.png" alt="CalendarClock preview" loading="lazy">
-              <span class="index-number">08</span>
-              <span class="index-visit">OPEN PROJECT ↗</span>
+            <a class="index-visual" href="/projects/calendarclock/">
+              <img src="/img/pro4.png" data-shot="shot-calendarclock" alt="CalendarClock preview" loading="lazy">
+              <span class="index-number">10</span>
+              <span class="index-visit">CASE STUDY →</span>
             </a>
             <div class="index-meta">
-              <a href="/pro/cal2.html" target="_blank" rel="noopener">
-                <h3>CalendarClock <span>↗</span>
+              <a href="/projects/calendarclock/">
+                <h3><svg class="project-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18v15H3V6Zm4-3v5m10-5v5M3 11h18m-13 5h3"/></svg>CalendarClock <span>↗</span>
                 </h3>
               </a>
               <p>Your calendar, a clock, and a background that feels like you.</p>
@@ -290,14 +321,14 @@
             </div>
           </article>
           <article class="index-card reveal spotlight" data-category="tools">
-            <a class="index-visual" href="/pro/clock.html" target="_blank" rel="noopener">
-              <img src="/img/pro5.png" alt="CozyClock V01 preview" loading="lazy">
-              <span class="index-number">09</span>
-              <span class="index-visit">OPEN PROJECT ↗</span>
+            <a class="index-visual" href="/projects/cozyclock-v1/">
+              <img src="/img/pro5.png" data-shot="shot-cozyclock-v1" alt="CozyClock V01 preview" loading="lazy">
+              <span class="index-number">11</span>
+              <span class="index-visit">CASE STUDY →</span>
             </a>
             <div class="index-meta">
-              <a href="/pro/clock.html" target="_blank" rel="noopener">
-                <h3>CozyClock V01 <span>↗</span>
+              <a href="/projects/cozyclock-v1/">
+                <h3><svg class="project-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Zm-9-5v5l4 2"/></svg>CozyClock V01 <span>↗</span>
                 </h3>
               </a>
               <p>An understated clock and page timer for a quieter desktop.</p>
@@ -308,14 +339,14 @@
             </div>
           </article>
           <article class="index-card reveal spotlight" data-category="apps">
-            <a class="index-visual" href="https://countexp-sk.vercel.app" target="_blank" rel="noopener">
-              <img src="/img/pro7.png" alt="Countries Explorer preview" loading="lazy">
-              <span class="index-number">10</span>
-              <span class="index-visit">OPEN PROJECT ↗</span>
+            <a class="index-visual" href="/projects/countries/">
+              <img src="/img/pro7.png" data-shot="shot-countries" alt="Countries Explorer preview" loading="lazy">
+              <span class="index-number">12</span>
+              <span class="index-visit">CASE STUDY →</span>
             </a>
             <div class="index-meta">
-              <a href="https://countexp-sk.vercel.app" target="_blank" rel="noopener">
-                <h3>Countries Explorer <span>↗</span>
+              <a href="/projects/countries/">
+                <h3><svg class="project-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0ZM3 12h18M12 3q8 9 0 18-8-9 0-18Z"/></svg>Countries Explorer <span>↗</span>
                 </h3>
               </a>
               <p>Explore country data through a React web application.</p>
@@ -331,7 +362,7 @@
       </section>
     </main>
     <footer class="site-footer refined-footer">
-      <a href="/" class="wordmark" aria-label="Nimsandu Kottage home">NK.</a>
+      <a href="/" class="wordmark" aria-label="NK. Nimsandu Kottage home">NK.</a>
       <span>© 2026 Nimsandu Kottage <span class="footer-location">/ Sri Lanka</span>
       </span>
       <a href="#main-content">Back to the beginning ↑</a>

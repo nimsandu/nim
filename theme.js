@@ -2,6 +2,32 @@
 (() => {
   'use strict';
   const root = document.documentElement;
+
+  // Capture only the selected project. Rapid navigation can skip the transition.
+  function prepareShot(event) {
+    const transition = event.viewTransition;
+    if (!transition) return;
+    // Both promises can reject on a superseded navigation. The browser then paints the destination normally.
+    transition.ready.catch(() => {});
+    transition.updateCallbackDone.catch(() => {});
+    if (root.dataset.quality === 'eco' || document.body?.classList.contains('motion-paused')
+      || matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      transition.skipTransition();
+      return;
+    }
+    const destination = event.activation?.entry?.url || location.href;
+    const previous = window.navigation?.activation?.from?.url;
+    const project = [destination, location.href, previous].find(url => url?.includes('/projects/'));
+    if (!project) return;
+    const slug = new URL(project).pathname.split('/')[2];
+    const img = [...document.querySelectorAll('[data-shot]')].find(el => el.dataset.shot === 'shot-' + slug);
+    if (!img || img.closest('[hidden]') || document.querySelector('dialog[open]')) return;
+    img.style.viewTransitionName = img.dataset.shot;
+    const releaseShot = () => img.style.removeProperty('view-transition-name');
+    transition.finished.then(releaseShot, releaseShot);
+  }
+  addEventListener('pageswap', prepareShot);
+  addEventListener('pagereveal', prepareShot);
   const modes = ['auto', 'light', 'dark'];
   const storageKey = 'mission-theme';
   function resolve(mode, date = new Date()) {
@@ -16,13 +42,14 @@
   function apply(next = mode, persist = false) {
     mode = modes.includes(next) ? next : 'auto';
     const theme = resolve(mode);
+    const changed = root.dataset.theme !== theme;
     root.dataset.theme = theme;
     root.dataset.themeMode = mode;
     root.style.colorScheme = theme;
     document.querySelectorAll('[data-theme-select]').forEach(select => { select.value = mode; });
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#f1f1ec' : '#0b0c0e');
     if (persist) { try { localStorage.setItem(storageKey, mode); } catch {} }
-    document.dispatchEvent(new CustomEvent('mission:theme', { detail: { theme, mode } }));
+    if (changed) document.dispatchEvent(new CustomEvent('mission:theme', { detail: { theme, mode } }));
   }
   window.MissionTheme = Object.freeze({ resolve, apply, get mode() { return mode; } });
   apply();
