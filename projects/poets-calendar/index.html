@@ -7,17 +7,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0c0e">
     <title>The Poet’s Calendar — Case study · Nimsandu Kottage</title>
-    <meta name="description" content="Give a line of poetry somewhere to land, even if it never becomes a finished poem.">
+    <meta name="description" content="A private poetry studio where you can revise a poem, keep its backstory and choose what to share.">
     <link rel="canonical" href="https://nimaat.top/projects/poets-calendar/">
     <meta property="og:title" content="The Poet’s Calendar — Nimsandu Kottage">
-    <meta property="og:description" content="Give a line of poetry somewhere to land, even if it never becomes a finished poem.">
-    <meta property="og:image" content="https://nimaat.top/img/pro1.png">
+    <meta property="og:description" content="A private poetry studio where you can revise a poem, keep its backstory and choose what to share.">
+    <meta property="og:image" content="https://nimaat.top/img/projects/poetry-calendar.webp">
     <meta property="og:url" content="https://nimaat.top/projects/poets-calendar/">
     <link rel="icon" href="/img/favicon.png">
     <link rel="preload" href="/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/mission.css">
     <link rel="stylesheet" href="/theme.css">
     <link rel="stylesheet" href="/study.css">
+    <link rel="stylesheet" href="/stories.css">
+    <script defer src="/stories.js"></script>
+    <script defer src="/verse.js"></script>
   </head>
   <body class="mission-site">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -57,51 +60,162 @@
       </a><a href="/#contact">Contact <span>06</span>
       </a><a href="/rates.html">Rates &amp; policies ↗</a>
 </nav>
-    <main id="main-content" class="study" data-chapter="CASE STUDY / 04">
+    <main id="main-content" class="study long-study" data-chapter="CASE STUDY / 04">
       <div class="study-bar"><a class="text-link" href="/work.html">← Project archive</a><span class="eyebrow">CASE STUDY / 04</span></div>
       <nav class="study-jumps" aria-label="In this case study">
         <a href="#why">01 <span>Why</span></a>
-        <a href="#implementation">02 <span>How it works</span></a>
+        <a href="#implementation">02 <span>The vault</span></a>
         <a href="#try">03 <span>Try it</span></a>
       </nav>
       <section class="study-cover">
         <div>
-          <p class="eyebrow">VisionTPC · Writing app</p>
-          <h1>The Poet’s Calendar<em>.</em></h1>
-          <p class="study-lead">Give a line of poetry somewhere to land, even if it never becomes a finished poem.</p>
-          <p class="study-stack">React · Firebase · Workbox</p>
+          <p class="eyebrow">Flagship / Poetry studio · 29 March 2025</p>
+          <h1>The Poet’s <em>Calendar.</em></h1>
+          <p class="study-lead">A private poetry studio where you can revise a poem, keep its backstory and choose what to share.</p>
+          <p class="study-stack">React · Firestore · Workbox</p>
           <div class="study-actions">
-            <a class="primary-link" href="https://tpcalen.vercel.app" target="_blank" rel="noopener">Open project <span>↗</span></a>
+            <a class="primary-link" href="https://tpc.nimaat.top/" target="_blank" rel="noopener">Explore the app <span>↗</span></a>
+            <a class="text-link" href="#try">Make a poem card ↓</a>
           </div>
         </div>
-        <button class="study-shot" data-lightbox="/img/pro1.png" data-caption="The calendar and writing surface in VisionTPC" aria-haspopup="dialog">
-          <img src="/img/pro1.png" alt="The calendar and writing surface in VisionTPC" fetchpriority="high" data-shot="shot-poets-calendar">
+        <button class="study-shot" data-lightbox="/img/projects/poetry-calendar.webp" data-caption="The illustrated calendar on launch day, 29 March 2025, framed by orange flowers" aria-haspopup="dialog">
+          <img src="/img/projects/poetry-calendar.webp" alt="The illustrated calendar on launch day, 29 March 2025, framed by orange flowers" width="1540" height="962" fetchpriority="high" data-shot="shot-poets-calendar">
           <span>Expand ⤢</span>
         </button>
       </section>
       <section class="study-section reveal" id="why">
-        <h2>Why it <em>exists.</em></h2>
-        <p>A date is often easier to remember than a title. Putting a calendar beside the writing surface gives a fragment a place in time, without asking the writer to organise it into a folder first.</p>
-      </section>
-      <section class="study-section reveal" id="implementation">
-        <h2>Keep the writing surface close<em>.</em></h2>
+        <h2>A promise to <em>keep writing.</em></h2>
         <div>
-          <p>The React app splits secondary screens into separate modules. Account, help and backup views can load independently of the writing experience. Workbox manages the service worker, and the app prompts for a reload when a new version is ready.</p>
-          <figure class="study-code">
-            <figcaption>Illustrative JSX example</figcaption>
-            <pre><code>const Backup = lazy(() =&gt; import(&#x27;./Backup&#x27;))
-
-&lt;Suspense fallback={&lt;Loading /&gt;}&gt;
-  {showBackup &amp;&amp; &lt;Backup /&gt;}
-&lt;/Suspense&gt;</code></pre>
-          </figure>
+          <p>Someone once asked me to keep writing for myself. I released The Poet’s Calendar on 29 March 2025 as a tribute to that person. That advice shaped the most important decision in the app. A poem can have a home here even if nobody else ever reads it.</p>
+          <p>Sometimes the story of a poem matters as much to its writer as the lines themselves. I gave the backstory its own place alongside the poem. You can keep the memory of a late train, a conversation or a name without having to put it in the verse.</p>
+          <a class="text-link" href="https://tpcalen.nimaat.top/creator" target="_blank" rel="noopener">Read my original dedication ↗</a>
         </div>
       </section>
-      <section class="study-section reveal" id="try">
-        <h2>Try <em>it.</em></h2>
+      <section class="study-section reveal" id="implementation">
+        <h2>Inside the <em>poem vault.</em></h2>
         <div>
-          <p>Start with a date you remember. Use it as the prompt for a single line, then revisit that date from the calendar.</p>
-          <a class="text-link" href="https://tpcalen.vercel.app" target="_blank" rel="noopener">Open project ↗</a>
+          <p>Write a first draft on your phone. Later, open the same poem on a larger screen and move a line break. Cloud sync keeps that work together across devices. You can browse by collection, theme or date when you remember the moment more clearly than the title.</p>
+          <p>Each card has a colour, a timestamp and controls to read, edit or delete the piece. When a poem feels finished, you can format it and share it as an image. The rest of the collection stays in your account.</p>
+          <button class="study-shot" data-lightbox="/img/projects/poetry-vault.webp" data-caption="Three poems in the private library, each with its own colour, date and editing controls" aria-haspopup="dialog">
+            <img src="/img/projects/poetry-vault.webp" srcset="/img/projects/poetry-vault-small.webp 830w, /img/projects/poetry-vault.webp 1540w" sizes="(max-width:760px) 90vw, 54vw" alt="Three poems in the private library, each with its own colour, date and editing controls" width="1540" height="962" loading="lazy" decoding="async">
+            <span>Expand ⤢</span>
+          </button>
+          <p>In Firestore, each writer has a poems collection. A document holds the title and verse alongside the backstory, colour and timestamp. Those fields serve different readers. The writer needs context when returning to a draft. Someone reading a shared image needs the words and their spacing.</p>
+        </div>
+      </section>
+      <div id="try">
+        <noscript><p>Enable JavaScript for the poem card demo or <a href="https://tpc.nimaat.top/">visit the app ↗</a>.</p></noscript>
+      <section class="lab verse-studio" data-verse aria-label="Poem image example" hidden>
+        <div class="lab-intro">
+          <span class="eyebrow">INTERACTIVE EXAMPLE / IMAGE EXPORT</span>
+          <h2>Give a line <em>its space.</em></h2>
+          <p>Move a line break or change the paper. Download the result to see what a reader gets. This portfolio demo keeps your text in this tab and leaves the backstory out of the image.</p>
+          <label>Title<input type="text" maxlength="40" autocomplete="off" spellcheck="false" value="The Platform"></label>
+          <label>Poem<textarea rows="4" maxlength="240" spellcheck="false">Rain on the last train home.
+For one stop
+the window keeps
+both our reflections.</textarea></label>
+          <label>Backstory · private<input type="text" maxlength="120" autocomplete="off" spellcheck="false" value="A late train in March."></label>
+          <div class="lab-buttons" role="group" aria-label="Paper colour">
+            <button type="button" aria-pressed="true">Dusk</button>
+            <button type="button" aria-pressed="false">Sage</button>
+            <button type="button" aria-pressed="false">Paper</button>
+          </div>
+        </div>
+        <div class="lab-surface">
+          <canvas width="1080" height="1350" role="img" aria-label="Poem image preview"></canvas>
+          <button type="button" data-download>Download PNG ↓</button>
+          <output role="status"></output>
+        </div>
+      </section>
+      </div>
+      <section class="study-section reveal">
+        <h2>Two ways to <em>keep a poem.</em></h2>
+        <div>
+          <p>An image preserves one reading of the poem. A backup preserves the material you can still edit. For the example above, the export draws the title and verse on a canvas. It honours the breaks you type, wraps long lines and measures the result before choosing a type size.</p>
+          <figure class="study-code">
+            <figcaption>From draft to image · portfolio demo</figcaption>
+            <pre><code>const lines = verse.split('\n')
+const rows = lines.flatMap(line =&gt; wrap(line, width))
+rows.forEach((row, i) =&gt; {
+  ctx.fillText(row, left, top + i * lineHeight)
+})</code></pre>
+          </figure>
+          <p>A JSON backup carries the backstory, colour and timestamp too. Account and backup screens load separately from the main view, keeping an occasional restore out of the everyday writing flow.</p>
+        </div>
+      </section>
+      <section class="study-section reveal">
+        <h2>What makes a poem <em>the same poem?</em></h2>
+        <div>
+          <p>Suppose you change one word in a poem, then restore last month’s backup. Matching on the title alone would throw away one of those drafts. Importing everything would leave you with two copies of every untouched poem.</p>
+          <p>Before restoring a backup, the app reads the poems already in the writer’s Firestore collection and builds a set of keys from their titles and text. It skips matches and writes the remaining poems together in a batch. A revised line gets a separate entry, so the version you wrote yesterday stays intact.</p>
+          <figure class="study-code">
+            <figcaption>Restore preview · simplified JavaScript</figcaption>
+            <pre><code>const key = poem =&gt; poem.title + "__" + poem.content
+const saved = new Set(library.map(key))
+const additions = backup.poems.filter(poem =&gt;
+  !saved.has(key(poem))
+)</code></pre>
+          </figure>
+          <p class="tradeoff">There’s a limit to that rule. A change to the backstory or colour alone won’t create another copy, because neither field is part of the key.</p>
+        </div>
+      </section>
+      <section class="lab" data-lab="restore" hidden>
+        <div class="lab-intro">
+          <span class="eyebrow">RESTORE PREVIEW / SAMPLE POEM</span>
+          <h2>Change <em>one word.</em></h2>
+          <p>The library holds “Rain on the last train home.” Choose a version from a sample backup and see what the app would keep. This example uses no account or personal files.</p>
+        </div>
+        <div class="lab-surface">
+          <div class="draft-page">
+            <small>01 / THE PLATFORM</small>
+            <p>Rain on the <em>last</em> train home.</p>
+            <output aria-live="polite"></output>
+          </div>
+          <div class="lab-buttons" role="group" aria-label="Sample backup">
+            <button type="button" aria-pressed="true">Original</button>
+            <button type="button" aria-pressed="false">Revised line</button>
+            <button type="button" aria-pressed="false">New colour</button>
+          </div>
+        </div>
+      </section>
+      <section class="study-section reveal">
+        <h2>A way back <em>tomorrow.</em></h2>
+        <div>
+          <p>The <a href="https://tpcalen.nimaat.top/" target="_blank" rel="noopener">illustrated calendar ↗</a> is the front door. It gives you a reason to visit on a day when you have nothing to write. The month grid can look ahead while the card beside it stays on today. In React, the selected month controls the backdrop and the day card reads the device date independently.</p>
+          <p>On a phone the two views take turns. Switching back to today also returns the calendar to the current month. Each illustration loads before it replaces the previous backdrop, with a default image if loading fails.</p>
+          <p>Calendar illustrations by <a href="https://www.instagram.com/pacoyao/" target="_blank" rel="noopener">Paco Yao ↗</a>, with July and August by <a href="https://www.oamul.com/" target="_blank" rel="noopener">Oamul Lu ↗</a>.</p>
+        </div>
+      </section>
+      <section class="lab" data-lab="calendar" hidden>
+        <div class="lab-intro">
+          <span class="eyebrow">INTERACTIVE EXAMPLE</span>
+          <h2>Turn the <em>page.</em></h2>
+          <p>This example holds today at the launch date. Browse another month and watch the grid change while the day card stays put. Try February 2024 to see the extra day.</p>
+        </div>
+        <div class="lab-surface">
+          <div class="calendar-example">
+            <div class="month-panel">
+              <div class="month-controls">
+                <button type="button" data-step="-1" aria-label="Previous month">←</button>
+                <strong aria-live="polite"></strong>
+                <button type="button" data-step="1" aria-label="Next month">→</button>
+              </div>
+              <div class="month-days" aria-hidden="true"></div>
+            </div>
+            <div class="date-card"><span>March</span><b>29</b><span>Saturday · 2025</span></div>
+          </div>
+          <button type="button" data-reset>Back to launch day ↺</button>
+        </div>
+      </section>
+      <section class="study-section reveal">
+        <h2>Keep a line <em>for yourself.</em></h2>
+        <div>
+          <p>Visit the project to explore the editor and the vault. Sign in to keep your own poems and return to them on another device.</p>
+          <div class="study-actions">
+            <a class="primary-link" href="https://tpc.nimaat.top/" target="_blank" rel="noopener">The Poet’s Calendar ↗</a>
+            <a class="text-link" href="https://tpcalen.nimaat.top/signin" target="_blank" rel="noopener">Sign in to write ↗</a>
+          </div>
         </div>
       </section>
       <a class="next-study" href="/projects/cozyclock-v2/">

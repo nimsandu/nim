@@ -600,10 +600,10 @@
     ] },
     development: { descriptor: 'DEVELOPMENT / STRUCTURE, LOGIC & CONNECTION', skills: ['React / Vite', 'Firebase', 'Web & Android'], hint: 'A SYSTEM / COMPLEXITY, CONNECTED', projects: [
       { title: 'FoE-SemApp', meta: 'NATIVE AND CROSS-PLATFORM', href: '/projects/semapp/' },
-      { title: 'The Poet’s Calendar', meta: 'REACT / FIREBASE', href: '/projects/poets-calendar/' }
+      { title: 'The Poet’s Calendar', meta: 'POETRY STUDIO / REACT', href: '/projects/poets-calendar/' }
     ] },
     design: { descriptor: 'DESIGN / IDENTITY, PRINT & MOTION', skills: ['Brand identity', 'Editorial', 'Video'], hint: 'A RIBBON / IDEAS GIVEN A VISUAL LIFE', projects: [
-      { title: 'FractalX film', meta: 'VISUAL STORYTELLING', href: '#fractalx-film' },
+      { title: 'Fractal.X film', meta: 'VISUAL STORYTELLING', href: '#fractalx-film' },
       { title: 'Visual explorations', meta: 'BRAND / PRINT / DIGITAL', href: '#creative' }
     ] }
   };

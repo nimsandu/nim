@@ -1,22 +1,22 @@
 // Loaded only on first use. Keep links usable with the browser's normal tab and history controls.
 const entries = [
-  ['Deepbolt', 'Engineering game', 'deepbolt', 'projects/deepbolt.webp', 'canvas js javascript pixel art quiz'],
+  ['The Poet’s Calendar', 'Flagship · Poetry studio', 'poets-calendar', 'projects/poetry-calendar-small.webp', 'react firebase workbox poetry vision tpc writing app private poem vault library collections drafts editor backup restore share image export cloud sync'],
+  ['Deepbolt', 'Engineering game', 'deepbolt', 'projects/deepbolt.webp', 'canvas js javascript pixel art quiz Chalanya Ranaweera'],
   ['Cozy Dots', 'Ambient clock', 'cozy-dots', 'projects/dots.webp', 'canvas js javascript dot matrix wallpaper'],
   ['MonoLyft', 'Mechanical engineering', '/pro/monolyft/', '/pro/monolyft/assets/chair.webp', 'chair spring cad prototype'],
-  ['FoE-SemApp', 'Campus app', 'semapp', 'projects/sem.webp', 'react vite firebase capacitor timetable android'],
-  ['The Poet’s Calendar', 'Writing app', 'poets-calendar', 'pro1.png', 'react firebase workbox poetry vision'],
+  ['FoE-SemApp', 'Flagship · Campus app', 'semapp', 'projects/sem.webp', 'react vite firebase capacitor timetable android'],
   ['Illuminating the Margins', 'Solar engineering', '/engineering/illuminating-margins.html', '', 'sustainability energy lighting'],
-  ['BitPaint', 'Pixel art', 'bitpaint', 'projects/bitpaint.webp', 'canvas js javascript paint drawing'],
+  ['BitPaint', 'Pixel art', 'bitpaint', 'projects/bitpaint.webp', 'canvas js javascript paint drawing Chalanya Ranaweera'],
   ['CozyClock V02', 'Clock', 'cozyclock-v2', 'pro2.png', 'css html javascript js timer'],
-  ['Scrapbook Cutout Shop', 'Typography', 'scrapbook', 'projects/scrap.webp', 'canvas js javascript png export'],
-  ['Cutout Word Randomizer', 'Typography', 'cutout-randomizer', 'projects/cutout.webp', 'canvas js javascript'],
+  ['Scrapbook Cutout Shop', 'Typography', 'scrapbook', 'projects/scrap.webp', 'canvas js javascript png export scrapcut Chalanya Ranaweera'],
+  ['Cutout Word Randomizer', 'Typography', 'cutout-randomizer', 'projects/cutout.webp', 'canvas js javascript ransomizer ranzomizer Chalanya Ranaweera'],
   ['Study Timer', 'Reading tool', 'study-timer', 'pro3.png', 'js javascript countdown'],
   ['Page Goal Timer', 'Reading tool', 'page-goal', 'pro6.png', 'css js javascript countdown'],
   ['CalendarClock', 'Clock', 'calendarclock', 'pro4.png', 'google calendar html javascript js'],
   ['CozyClock V01', 'Clock', 'cozyclock-v1', 'pro5.png', 'css javascript js timer'],
   ['Countries Explorer', 'Geography', 'countries', 'pro7.png', 'next.js react rest api'],
-  ['Spicetify Bloom', 'Open source', 'bloom', 'projects/bloom.webp', 'spotify css theme fluent design'],
-  ['FractalX', 'Open source', 'fractalx', 'vid1.webp', 'design visual identity motion interface film']
+  ['Spicetify Bloom', 'Creator · 680 GitHub stars', 'bloom', 'projects/bloom.webp', 'spotify css theme fluent design javascript developer github 680 stars open source lyrics'],
+  ['Fractal.X', 'Open source', 'fractalx', 'vid1.webp', 'fractalx.org design visual identity motion interface film']
 ];
 
 const normalize = text => text.toLowerCase().replace(/[^a-z0-9]/g, '');
