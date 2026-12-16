@@ -221,12 +221,13 @@
   if (selectedFilter) applyFilter(selectedFilter,true);
 
   // Carry an archive filter back to the index without changing shareable study URLs.
-  const archiveLink = $('.study-bar a[href="/work.html"]');
+  const archiveLink = $('.study-bar a');
   if (archiveLink && document.referrer) {
     const from = new URL(document.referrer);
-    if (from.origin === location.origin && from.pathname === '/work.html' && from.searchParams.has('category')) {
-      const back = new URL(archiveLink.href);
-      back.searchParams.set('category', from.searchParams.get('category'));
+    if (from.origin === location.origin && from.pathname === '/work.html') {
+      const back = new URL('/work.html', location.origin);
+      if (from.searchParams.has('category')) back.searchParams.set('category', from.searchParams.get('category'));
+      archiveLink.textContent = '← Project archive';
       back.hash = 'project-index';
       archiveLink.href = back.href;
     }
@@ -250,7 +251,7 @@
       button.textContent = 'Preview';
       button.setAttribute('aria-label', 'Preview ' + card.querySelector('h3').textContent.replace('↗','').trim());
       button.setAttribute('aria-haspopup', 'dialog');
-      card.append(button);
+      card.querySelector('.index-visual').after(button);
       button.addEventListener('click', () => openGallery(card, cards.filter(c => !c.hidden)));
     });
     const creative = $$('[data-lightbox]');

@@ -101,10 +101,12 @@ window.createJourney = function createJourney({ ink, reportLoad }) {
   },true);
 
   let lastDrawn = -1;
+  const offsets = [];
   function moveTrack(y) {
     if (!pinned || !distance) return;
     position = clamp((y-start)/distance)*last;
     if (position === lastDrawn) return;
+    const previous = lastDrawn === -1 ? -1 : index;
     lastDrawn=position;
     // Slow down through each reading position without trapping or snapping the wheel.
     const x = position - Math.sin(position*tau)*.81/tau;
@@ -112,6 +114,9 @@ window.createJourney = function createJourney({ ink, reportLoad }) {
     track.style.transform='translate3d(' + -span*x + 'px,0,0)';
     slides.forEach((slide,i) => {
       const d=clamp(i-x,-1,1), edge=Math.abs(d);
+      // Only the two slides crossing the viewport need fresh transforms.
+      if (offsets[i] === d) return;
+      offsets[i] = d;
       const layer=tier ? d : 0;
       const style=slide.style;
       style.setProperty('--art-x', -layer*span*.075+'px');
@@ -127,6 +132,7 @@ window.createJourney = function createJourney({ ink, reportLoad }) {
         chapters[i].setAttribute('aria-current',String(index===i));
       }
     });
+    if (previous === index) return;
     prev.setAttribute('aria-disabled',String(index===0));
     next.setAttribute('aria-disabled',String(index===last));
   }
@@ -144,6 +150,7 @@ window.createJourney = function createJourney({ ink, reportLoad }) {
       span=track.getBoundingClientRect().width;
       start=reel.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(stage).top);
       distance=reel.offsetHeight-stage.offsetHeight-parseFloat(getComputedStyle(reel).paddingBottom);
+      offsets.length=0;
       lastDrawn=-1;
     } else {
       track.style.removeProperty('transform');

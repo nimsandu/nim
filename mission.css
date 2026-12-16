@@ -2425,10 +2425,13 @@ img.project-icon {
 .index-meta p { min-height:0; font-size:12px; }
 .index-visual { height:auto; aspect-ratio:1.6; }
 .index-visual img { object-position:center; }
+/* Place Preview over the lower edge of the screenshot, clear of project titles. */
 .quick-look {
-  position:absolute;
+  position:relative;
+  align-self:flex-end;
+  height:40px;
+  margin:-50px 0 10px;
   z-index:4;
-  top:10px;
   right:10px;
   padding:10px 12px;
   color:#f8f8f8;

@@ -3,6 +3,21 @@
   'use strict';
   document.querySelectorAll('[data-lab]').forEach(setup);
 
+  // All screens remain readable in document order without JavaScript.
+  document.querySelectorAll('.mode-options').forEach(options => {
+    const buttons = [...options.querySelectorAll('button')];
+    function show(selected) {
+      buttons.forEach(button => {
+        const active = button === selected;
+        button.setAttribute('aria-pressed', String(active));
+        document.getElementById(button.getAttribute('aria-controls')).hidden = !active;
+      });
+    }
+    buttons.forEach(button => button.addEventListener('click', () => show(button)));
+    show(buttons[0]);
+    options.hidden = false;
+  });
+
   function setup(lab) {
     const get = selector => lab.querySelector(selector);
     const all = selector => [...lab.querySelectorAll(selector)];

@@ -11,7 +11,7 @@ A complete redesign of the portfolio around a monochrome mission-through-space a
 ## Pages
 
 - `/`: portrait-led landing, interactive orbital sculpture, engineering projects, featured software, interactive discipline console, open source, creative gallery and contact.
-- `/work.html`: software archive. The Poet’s Calendar and FoE-SemApp lead the archive. The twelve filterable projects include The Poet’s Calendar, bringing the total to thirteen unique projects. Category filters operate on two apps, six tools and four experiments.
+- `/work.html`: software archive. The Poet’s Calendar and FoE-SemApp lead the archive. The final showcase card jumps to the full 15-project index. Filter by Apps (3), Tools (6), Experiments (4) or Open source (2).
 - `/engineering/illuminating-margins.html`: a simple case study with the A+ result, project summary, Group 19 credit, report area, and the original interactive overview in an expandable iframe. A separate link opens the overview in a new tab.
 - `/pro/monolyft/`: the user's complete case study, reframed in the shared mission shell. Its text, prototype photographs, results and working spring demo are retained. The homepage records its Y1S1 grade A.
 - `/pro/asg-sus.html`: the original interactive overview, retained unchanged.
@@ -88,7 +88,7 @@ Use the magnifier or ⌘ K / Ctrl K on any portfolio page. The finder searches p
 
 Archive filters use the `category` query parameter so browser Back and reload preserve the selection. The return link on a study uses a same-origin archive referrer when available. Every software and open-source study includes direct links to `#why`, `#implementation` and `#try`, followed by a preview of the next project.
 
-For a local review, run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root. Check the following in light and dark themes.
+Run `python3 tests/portfolio.py` to check local references, archive coverage, counts and filters. For a local review, run `python3 -m http.server 8000 --bind 127.0.0.1` from the repository root. Check the following in light and dark themes.
 
 - Open the finder, search for “canvas dots”, press Enter and jump to How it works. Change the brightness slider and follow the next project.
 - From the archive, select Tools, open a preview and navigate between results. Open a study and return to the filtered archive.
@@ -111,7 +111,9 @@ The poem card at `/projects/poets-calendar/#try` is a standalone portfolio demo.
 
 ![Flagship cover on mobile](poetry-mobile.jpg)
 
-The Deepbolt exercise caps a run at seven turns and assumes the highest possible rarity on each question.
+The [Deepbolt](https://deepbolt.nimaat.top/) study uses public screens captured on 16 December 2026. Visit `/projects/deepbolt/#modes` to compare Practice Lab, Worlds, Challenges and Multiplayer. The score exercise at `#try` caps a run at seven turns and assumes the highest possible rarity on each question. Choose 25% and drill, then time out. The score should stay at 300 m and efficiency should fall to 13%.
+
+![Deepbolt Practice Lab and recall rules](deepbolt-tour.jpg)
 
 The scrapbook example uses four layers from one render of `pro/scrap-cut.html`. The randomizer uses a sheet with five columns and four print variations from `pro/ran-mizer.html`. Only the corresponding study loads these images. Concept links belong beside each project, separate from its case study link, so visitors can open the creator’s profile directly.
 

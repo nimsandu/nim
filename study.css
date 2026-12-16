@@ -82,6 +82,7 @@
   font-size:clamp(16px,1.2vw,19px);
   text-wrap:pretty;
 }
+.study-section .study-shot + p { margin-top:22px; }
 .study-section .text-link { margin-top:22px; font-size:14px; }
 .study-code {
   background:var(--panel);

@@ -1155,3 +1155,15 @@ html:has(.finder[open]) { overflow:hidden; }
   .archive-poet { padding-bottom:55%; }
   .archive-poet::after { inset:42% 0 0; mask-image:linear-gradient(transparent,#000 25%); }
 }
+
+/* The complete archive is reachable directly from the closing showcase card. */
+.archive-heading .index-jump { margin-top:18px; min-height:44px; }
+#project-index { scroll-margin-top:14px; }
+.index-card:has(.quick-look) .index-visit { display:none; }
+.index-visual.phone-preview { background:radial-gradient(ellipse at bottom,#474747,#141414); }
+.index-visual.phone-preview img { object-fit:contain; padding:8px; }
+@media(max-width:520px) {
+  .work-filters { display:grid; grid-template-columns:repeat(6,1fr); }
+  .work-filters button { grid-column:span 2; }
+  .work-filters button:nth-child(n+4) { grid-column:span 3; }
+}

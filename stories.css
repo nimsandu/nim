@@ -193,3 +193,21 @@
 .bloom-compare input { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:ew-resize; z-index:2; touch-action:pan-y; }
 .bloom-compare:focus-within { outline:2px solid var(--text); outline-offset:5px; }
 .bloom-labels { display:flex; justify-content:space-between; margin-top:14px; font:12px var(--mono); }
+
+.mode-tour { margin-bottom:clamp(32px,5vw,76px); border:1px solid var(--line); background:var(--panel); }
+.mode-options { display:grid; grid-template-columns:repeat(4,1fr); border-bottom:1px solid var(--line); }
+.mode-options button { min-height:52px; font:13px var(--mono); color:var(--text); }
+.mode-options button[aria-pressed=true] { color:var(--space); background:var(--text); }
+.mode-options button:focus-visible { outline:2px solid currentColor; outline-offset:-6px; }
+.mode-panel { display:grid; grid-template-columns:1fr 1.45fr; gap:4%; padding:clamp(20px,3vw,46px); align-items:center; }
+.mode-panel h2 { margin-block:20px; text-wrap:balance; }
+.mode-panel p { font:clamp(15px,1.12vw,18px)/1.65 var(--sans); color:var(--muted); }
+.mode-panel p+p { margin-top:1em; }
+@media(max-width:1020px) {
+  .mode-panel { grid-template-columns:minmax(0,1fr); gap:24px; }
+  .mode-panel .study-shot { grid-row:1; }
+}
+@media(max-width:620px) {
+  .mode-options { grid-template-columns:1fr 1fr; }
+  .mode-options button { font-size:12px; min-height:46px; }
+}

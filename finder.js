@@ -1,7 +1,7 @@
 // Loaded only on first use. Keep links usable with the browser's normal tab and history controls.
 const entries = [
   ['The Poet’s Calendar', 'Flagship · Poetry studio', 'poets-calendar', 'projects/poetry-calendar-small.webp', 'react firebase workbox poetry vision tpc writing app private poem vault library collections drafts editor backup restore share image export cloud sync'],
-  ['Deepbolt', 'Engineering game', 'deepbolt', 'projects/deepbolt.webp', 'canvas js javascript pixel art quiz Chalanya Ranaweera'],
+  ['Deepbolt', 'Engineering game', 'deepbolt', 'projects/deepbolt.webp', 'canvas js javascript pixel art engineering quiz corebreaker six worlds adaptive practice lab crew multiplayer survival exam challenge blitz spaced recall Chalanya Ranaweera'],
   ['Cozy Dots', 'Ambient clock', 'cozy-dots', 'projects/dots.webp', 'canvas js javascript dot matrix wallpaper'],
   ['MonoLyft', 'Mechanical engineering', '/pro/monolyft/', '/pro/monolyft/assets/chair.webp', 'chair spring cad prototype'],
   ['FoE-SemApp', 'Flagship · Campus app', 'semapp', 'projects/sem.webp', 'react vite firebase capacitor timetable android'],
@@ -15,8 +15,8 @@ const entries = [
   ['CalendarClock', 'Clock', 'calendarclock', 'pro4.png', 'google calendar html javascript js'],
   ['CozyClock V01', 'Clock', 'cozyclock-v1', 'pro5.png', 'css javascript js timer'],
   ['Countries Explorer', 'Geography', 'countries', 'pro7.png', 'next.js react rest api'],
-  ['Spicetify Bloom', 'Creator · 680 GitHub stars', 'bloom', 'projects/bloom.webp', 'spotify css theme fluent design javascript developer github 680 stars open source lyrics'],
-  ['Fractal.X', 'Open source', 'fractalx', 'vid1.webp', 'fractalx.org design visual identity motion interface film']
+  ['Spicetify Bloom', 'Creator · 680 GitHub stars', 'bloom', 'projects/bloom-small.webp', 'spotify css theme fluent design javascript developer github 680 stars open source lyrics'],
+  ['Fractal.X', 'Open source', 'fractalx', 'projects/fractalx.webp', 'fractalx.org design visual identity motion interface film']
 ];
 
 const normalize = text => text.toLowerCase().replace(/[^a-z0-9]/g, '');
