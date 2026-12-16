@@ -6,7 +6,7 @@ const entries = [
   ['MonoLyft', 'Mechanical engineering', '/pro/monolyft/', '/pro/monolyft/assets/chair.webp', 'chair spring cad prototype'],
   ['FoE-SemApp', 'Flagship · Campus app', 'semapp', 'projects/sem.webp', 'react vite firebase capacitor timetable android'],
   ['Illuminating the Margins', 'Solar engineering', '/engineering/illuminating-margins.html', '', 'sustainability energy lighting'],
-  ['BitPaint', 'Pixel art', 'bitpaint', 'projects/bitpaint.webp', 'canvas js javascript paint drawing Chalanya Ranaweera'],
+  ['BitPaint', 'Pixel art', 'bitpaint', 'projects/bitpaint.webp', 'canvas js javascript paint drawing'],
   ['CozyClock V02', 'Clock', 'cozyclock-v2', 'pro2.png', 'css html javascript js timer'],
   ['Scrapbook Cutout Shop', 'Typography', 'scrapbook', 'projects/scrap.webp', 'canvas js javascript png export scrapcut Chalanya Ranaweera'],
   ['Cutout Word Randomizer', 'Typography', 'cutout-randomizer', 'projects/cutout.webp', 'canvas js javascript ransomizer ranzomizer Chalanya Ranaweera'],
