@@ -3,6 +3,37 @@
   'use strict';
   const root = document.documentElement;
 
+  // Leave the native image and its alt text in place. The preview is a paint layer.
+  document.addEventListener('DOMContentLoaded', () => {
+    for (const frame of document.querySelectorAll('.image-reveal')) {
+      const image = frame.querySelector('img');
+      if (image.complete) {
+        frame.dataset.imageState = 'ready';
+        continue;
+      }
+
+      function showImage(animate) {
+        image.removeEventListener('load', reveal);
+        image.removeEventListener('error', showFallback);
+        frame.dataset.imageState = animate ? 'revealing' : 'ready';
+      }
+
+      function reveal() {
+        const finish = () => showImage(true);
+        if (image.decode) image.decode().then(finish, showFallback);
+        else finish();
+      }
+
+      function showFallback() {
+        showImage(false);
+      }
+
+      image.addEventListener('load', reveal, { once: true });
+      image.addEventListener('error', showFallback, { once: true });
+    }
+  });
+  root.classList.add('image-reveals');
+
   // Capture only the selected project. Rapid navigation can skip the transition.
   function prepareShot(event) {
     const transition = event.viewTransition;
@@ -21,7 +52,7 @@
     if (!project) return;
     const slug = new URL(project).pathname.split('/')[2];
     const img = [...document.querySelectorAll('[data-shot]')].find(el => el.dataset.shot === 'shot-' + slug);
-    if (!img || img.closest('[hidden]') || document.querySelector('dialog[open]')) return;
+    if (!img?.naturalWidth || img.closest('[hidden]') || document.querySelector('dialog[open]')) return;
     img.style.viewTransitionName = img.dataset.shot;
     const releaseShot = () => img.style.removeProperty('view-transition-name');
     transition.finished.then(releaseShot, releaseShot);

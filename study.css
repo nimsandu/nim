@@ -56,10 +56,11 @@
   object-fit:contain;
   transition:transform .85s var(--ease);
 }
+.study-shot:not(.study-mobile) > .image-reveal { width:100%; }
 .study-mobile { background:radial-gradient(ellipse,#37393c,#151619); padding:20px; }
 .study-mobile img { width:auto; max-height:min(55svh,500px); border:2px solid #626262; border-radius:28px; }
 .study-shot:hover img { transform:scale(1.025); }
-.study-shot span {
+.study-shot > span:not(.image-reveal) {
   position:absolute;
   bottom:14px;
   right:14px;
@@ -128,7 +129,7 @@ body:has(.study-mobile) .gallery-dialog img { height:68svh; }
   .study-stack { margin:18px 0; }
   .study pre,.study-code figcaption,.study-demo { padding:15px; }
   .study code { font-size:11px; }
-  .study-shot span { bottom:8px; right:8px; }
+  .study-shot > span:not(.image-reveal) { bottom:8px; right:8px; }
   .study-section p { font-size:15px; }
 }
 
