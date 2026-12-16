@@ -3,6 +3,23 @@
   'use strict';
   const root = document.documentElement;
 
+  // Set the entrance state before styles can paint the landing page.
+  if (root.hasAttribute('data-landing') && (!location.hash || location.hash === '#home')
+    && performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+    let paused = false;
+    let savedQuality;
+    try {
+      paused = sessionStorage.getItem('mission-paused') === 'true';
+      savedQuality = localStorage.getItem('mission-quality');
+    } catch {}
+    if (!paused) {
+      const constrained = navigator.connection?.saveData || navigator.deviceMemory <= 2 || navigator.hardwareConcurrency <= 2;
+      root.dataset.landingIntro = savedQuality === '0' || (savedQuality !== '1' && savedQuality !== '2' && constrained)
+        ? 'gentle' : 'full';
+      addEventListener('pagehide', () => { delete root.dataset.landingIntro; }, { once: true });
+    }
+  }
+
   // Leave the native image and its alt text in place. The preview is a paint layer.
   document.addEventListener('DOMContentLoaded', () => {
     for (const frame of document.querySelectorAll('.image-reveal')) {
