@@ -540,6 +540,7 @@
     toggleMotion.textContent = reduced.matches ? 'Reduced motion' : paused ? 'Resume motion' : 'Pause motion';
     journey?.mode(tier,paused);
     if (paused) {
+      delete root.dataset.landingIntro;
       for (const effect of running.values()) effect.cancel();
       blend = pulse = 1;
       hover = 0;
@@ -680,10 +681,5 @@
   if (sculpture && window.createJourney) journey = window.createJourney({ink, reportLoad:sample});
   syncMotion();
   updateScroll();
-  if (!paused && scrollY < 100 && tier > 0) {
-    arrive($('.hero-identity h1 > span'), 15);
-    arrive($('.hero-identity h1 > em'), 19, 65);
-    arrive($('.archive-heading h1'), 16);
-    links.forEach((link,i) => arrive(link, 14, 130 + i*85));
-  }
+  if (!paused && scrollY < 100 && tier > 0) arrive($('.archive-heading h1'), 16);
 })();

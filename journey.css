@@ -8,6 +8,35 @@
   pointer-events:none;
 }
 .landing-top { position:relative; }
+/* Start on the first styled frame, before the main scripts initialise. */
+@media (prefers-reduced-motion:no-preference) {
+  [data-landing-intro] #home :is(.landing-top > span,.hero-identity > .eyebrow,.hero-identity h1 > *, .hero-statement > *) {
+    animation:landing-arrival var(--intro-duration,680ms) cubic-bezier(.2,.72,.3,1)
+      var(--intro-delay,0ms) backwards;
+  }
+  #home .hero-identity > .eyebrow { --intro-delay:30ms; }
+  #home .hero-identity h1 > span { --intro-delay:62ms; --intro-rise:12px; }
+  #home .hero-identity h1 > em { --intro-delay:130ms; --intro-rise:16px; }
+  #home .hero-statement > p { --intro-delay:185ms; }
+  #home .hero-statement > span { --intro-delay:235ms; }
+  [data-landing-intro="gentle"] #home {
+    --intro-duration:240ms;
+  }
+  [data-landing-intro="gentle"] #home :is(.landing-top > span,.hero-identity > .eyebrow,.hero-identity h1 > *, .hero-statement > *) {
+    animation-name:landing-fade;
+    animation-delay:0ms;
+  }
+}
+
+@keyframes landing-arrival {
+  from { opacity:.42; transform:translateY(var(--intro-rise,7px)); }
+  to { opacity:1; transform:none; }
+}
+@keyframes landing-fade {
+  from { opacity:.72; }
+  to { opacity:1; }
+}
+
 #home .hero-portrait { translate:var(--look-x,0px) calc(var(--depth-y,0px) + var(--look-y,0px)); }
 #home .hero-identity h1 { translate:0 var(--name-y,0px); }
 #home .hero-statement { translate:0 var(--copy-y,0px); }
