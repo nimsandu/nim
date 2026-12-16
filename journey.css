@@ -334,7 +334,7 @@
   transition:scale 1s var(--ease);
 }
 .poet-feature:hover img { scale:1.04; }
-.poet-window span {
+.poet-window > span:not(.image-reveal) {
   position:absolute;
   bottom:10px;
   right:5%;
@@ -388,7 +388,7 @@
   .poet-copy h3 { font-size:clamp(42px,12vw,72px); margin:20px 0; }
   .poet-copy p { font-size:15px; }
   .poet-action { margin-top:14px; }
-  .poet-window span { bottom:10px; right:10px; font-size:8px; }
+  .poet-window > span:not(.image-reveal) { bottom:10px; right:10px; font-size:8px; }
   .pinned .software-tile { gap:clamp(10px,2svh,24px); }
   .pinned .software-tile.long-title h3 { font-size:clamp(27px,min(8.2vw,4.6svh),39px); }
   .pinned .software-tile p { min-height:0; }
