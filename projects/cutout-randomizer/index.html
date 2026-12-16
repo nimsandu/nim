@@ -18,6 +18,8 @@
     <link rel="stylesheet" href="/mission.css">
     <link rel="stylesheet" href="/theme.css">
     <link rel="stylesheet" href="/study.css">
+    <link rel="stylesheet" href="/stories.css">
+    <script defer src="/stories.js"></script>
   </head>
   <body class="mission-site">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -57,7 +59,7 @@
       </a><a href="/#contact">Contact <span>06</span>
       </a><a href="/rates.html">Rates &amp; policies ↗</a>
 </nav>
-    <main id="main-content" class="study" data-chapter="CASE STUDY / 08">
+    <main id="main-content" class="study long-study" data-chapter="CASE STUDY / 08">
       <div class="study-bar"><a class="text-link" href="/work.html">← Project archive</a><span class="eyebrow">CASE STUDY / 08</span></div>
       <nav class="study-jumps" aria-label="In this case study">
         <a href="#why">01 <span>Why</span></a>
@@ -70,6 +72,7 @@
           <h1>Cutout Word Randomizer<em>.</em></h1>
           <p class="study-lead">Build a headline from letters that look like they came from different magazines.</p>
           <p class="study-stack">Canvas 2D · JavaScript · Typography</p>
+          <p class="concept">Concept by <a href="https://www.linkedin.com/in/chalanya-ranaweera-47502a32b/" target="_blank" rel="noopener noreferrer">Chalanya Ranaweera ↗</a></p>
           <div class="study-actions">
             <a class="primary-link" href="/pro/ran-mizer.html" target="_blank" rel="noopener">Open project <span>↗</span></a>
             <a class="text-link" target="_blank" rel="noopener" href="https://github.com/nimsandu/nim/blob/main/pro/ran-mizer.html">View source ↗</a>
@@ -81,29 +84,61 @@
         </button>
       </section>
       <section class="study-section reveal" id="why">
-        <h2>Why it <em>exists.</em></h2>
-        <p>Randomness is useful until it ruins the one letter you wanted to keep. The cutout shop gives each character its own appearance, so a single awkward piece can be replaced without losing the rest of the word.</p>
+        <h2>Two S’s, <em>two stories.</em></h2>
+        <div>
+          <p>Type PRESS in a single font and both S’s come from the same drawing. Cut the letters from a stack of old magazines and one might be a narrow headline while the other still has a strip of newsprint along its edge.</p>
+          <p>Chalanya Ranaweera’s concept became a tool with two scales of control. Shuffle makes a new composition. Tapping a clipping keeps the parts you like and gives that piece another chance.</p>
+        </div>
       </section>
       <section class="study-section reveal" id="implementation">
-        <h2>Give every letter its own state<em>.</em></h2>
+        <h2>Which piece did <em>you touch?</em></h2>
         <div>
-          <p>The generator builds a tile for each character, then assigns it an angle, a vertical offset and a gap. The layout step uses those values when composing the word. A click can rebuild one tile and reuse its neighbours. A full shuffle rebuilds the set.</p>
+          <p>A piece can hold one character or a pair. During a shuffle, neighbouring characters have an 18% chance of sharing a clipping when another letter is available. Each piece keeps its text, size, centre and angle.</p>
+          <p>The canvas may be displayed smaller than its drawing area. A tap first passes into the layout’s coordinate system. Subtracting the centre of a clipping and undoing its rotation puts the tap in the clipping’s own frame. A tilted rectangle becomes a simple width and height check.</p>
           <figure class="study-code">
-            <figcaption>Illustrative JavaScript example</figcaption>
-            <pre><code>const tile = {
-  ...build(character),
-  angle: random(-0.14, 0.14),
-  offsetY: random(-8, 8),
-  gap: random(-4, 4)
+            <figcaption>Hit testing a rotated clipping · simplified JavaScript</figcaption>
+            <pre><code>function contains(tile, x, y) {
+  const dx = x - tile.x
+  const dy = y - tile.y
+  const c = Math.cos(-tile.angle)
+  const s = Math.sin(-tile.angle)
+
+  return Math.abs(dx * c - dy * s) &lt; tile.width / 2
+      &amp;&amp; Math.abs(dx * s + dy * c) &lt; tile.height / 2
 }</code></pre>
           </figure>
         </div>
       </section>
-      <section class="study-section reveal" id="try">
-        <h2>Try <em>it.</em></h2>
+      <section class="lab" data-lab="press" hidden>
+        <div class="lab-intro">
+          <span class="eyebrow">INTERACTIVE EXAMPLE</span>
+          <h2>Make it <em>yours.</em></h2>
+          <p>Tap either S to change just that clipping. This sample cycles through four prints per letter from the original generator. Shuffle replaces all five.</p>
+        </div>
+        <div class="lab-surface">
+          <div class="press-strip" role="group" aria-label="Recut a letter in PRESS">
+            <button type="button" aria-label="Recut P"></button>
+            <button type="button" aria-label="Recut R"></button>
+            <button type="button" aria-label="Recut E"></button>
+            <button type="button" aria-label="Recut first S"></button>
+            <button type="button" aria-label="Recut second S"></button>
+          </div>
+          <button type="button" data-shuffle>Shuffle all ↻</button>
+          <span class="sr-only" role="status"></span>
+        </div>
+      </section>
+      <section class="study-section reveal">
+        <h2>The price of <em>a clean edit.</em></h2>
         <div>
-          <p>Try a word with repeated letters. Click one of the pair, then compare the change with a full shuffle. Concept courtesy of Chalanya Ranaweera.</p>
-          <a class="text-link" href="/pro/ran-mizer.html" target="_blank" rel="noopener">Open project ↗</a>
+          <p>The hit test walks the pieces backwards, starting with the last one painted. A tap on an overlap reaches the top piece first. Checking a rectangle is cheap, though it means the transparent corner of a torn edge can still count as a hit.</p>
+          <p>The replacement keeps the same characters and gets a new print treatment. Its width can change, so the layout measures the line again. That keeps a wider clipping from swallowing its neighbour.</p>
+        </div>
+      </section>
+      <section class="study-section reveal" id="try">
+        <h2>Print a <em>headline.</em></h2>
+        <div>
+          <p>Try a word with a repeated letter. Keep the strongest clipping and re-cut its neighbours. A single tap can change two letters if they share a piece. For softer edges, stickers and tape, try the <a href="/projects/scrapbook/">scrapbook version</a>.</p>
+          <a class="text-link" href="/pro/ran-mizer.html" target="_blank" rel="noopener">Open the randomizer ↗</a>
         </div>
       </section>
       <a class="next-study" href="/projects/study-timer/">

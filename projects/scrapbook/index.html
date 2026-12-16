@@ -18,6 +18,8 @@
     <link rel="stylesheet" href="/mission.css">
     <link rel="stylesheet" href="/theme.css">
     <link rel="stylesheet" href="/study.css">
+    <link rel="stylesheet" href="/stories.css">
+    <script defer src="/stories.js"></script>
   </head>
   <body class="mission-site">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -57,7 +59,7 @@
       </a><a href="/#contact">Contact <span>06</span>
       </a><a href="/rates.html">Rates &amp; policies ↗</a>
 </nav>
-    <main id="main-content" class="study" data-chapter="CASE STUDY / 07">
+    <main id="main-content" class="study long-study" data-chapter="CASE STUDY / 07">
       <div class="study-bar"><a class="text-link" href="/work.html">← Project archive</a><span class="eyebrow">CASE STUDY / 07</span></div>
       <nav class="study-jumps" aria-label="In this case study">
         <a href="#why">01 <span>Why</span></a>
@@ -70,6 +72,7 @@
           <h1>Scrapbook Cutout Shop<em>.</em></h1>
           <p class="study-lead">Make a word look like it spent the afternoon on a craft table.</p>
           <p class="study-stack">Canvas 2D · JavaScript · PNG export</p>
+          <p class="concept">Concept by <a href="https://www.linkedin.com/in/chalanya-ranaweera-47502a32b/" target="_blank" rel="noopener noreferrer">Chalanya Ranaweera ↗</a></p>
           <div class="study-actions">
             <a class="primary-link" href="/pro/scrap-cut.html" target="_blank" rel="noopener">Open project <span>↗</span></a>
             <a class="text-link" target="_blank" rel="noopener" href="https://github.com/nimsandu/nim/blob/main/pro/scrap-cut.html">View source ↗</a>
@@ -81,28 +84,65 @@
         </button>
       </section>
       <section class="study-section reveal" id="why">
-        <h2>Why it <em>exists.</em></h2>
-        <p>Real paper has a grain, a slightly rough edge and a shadow where it lifts off the page. The challenge was to keep those little differences while making the result as easy to edit as typed text.</p>
+        <h2>Why does paper <em>look like paper?</em></h2>
+        <div>
+          <p>The edge of a real clipping casts a tiny shadow. A strip of tape crosses two pieces and makes them feel attached. Those small overlaps are what sell the illusion of a scrapbook page.</p>
+          <p>The brief I took from Chalanya Ranaweera’s idea was to keep the pleasure of composing a page while making revisions as easy as tapping a letter. If the second “o” looks wrong, the first one should survive the edit.</p>
+        </div>
       </section>
       <section class="study-section reveal" id="implementation">
-        <h2>Build the paper in layers<em>.</em></h2>
+        <h2>A collage in <em>four passes.</em></h2>
         <div>
-          <p>Each letter is built on its own canvas. Texture, irregular edges and shading give it thickness. The layout arranges those pieces before adding stickers and tape. Pointer coordinates are converted from the displayed canvas size to the drawing resolution so a tap can replace one piece.</p>
+          <p>Each cutout starts on its own canvas. The browser measures the printed shape, including the parts of a letter above and below the baseline. The generator adds a paper rim, roughens its outline and clips grain and shading to the piece.</p>
+          <p>The final canvas draws the page first, then the doodles, then the letters. Tape comes last so it crosses the edges. Transparent export skips just the page. The shadows and decorations still travel with the word.</p>
           <figure class="study-code">
-            <figcaption>Illustrative JavaScript example</figcaption>
-            <pre><code>const box = canvas.getBoundingClientRect()
-const x = (event.clientX - box.left)
-  * canvas.width / box.width
-const y = (event.clientY - box.top)
-  * canvas.height / box.height</code></pre>
+            <figcaption>Paint order · simplified JavaScript</figcaption>
+            <pre><code>function paint(ctx, transparent) {
+  if (!transparent) drawPaper(ctx)
+  for (const d of decorations) {
+    if (!d.tape) stamp(ctx, d)
+  }
+  for (const tile of drawOrder) stamp(ctx, tile)
+  for (const d of decorations) {
+    if (d.tape) stamp(ctx, d)
+  }
+}</code></pre>
           </figure>
         </div>
       </section>
-      <section class="study-section reveal" id="try">
-        <h2>Try <em>it.</em></h2>
+      <section class="lab" data-lab="collage" hidden>
+        <div class="lab-intro">
+          <span class="eyebrow">INTERACTIVE EXAMPLE</span>
+          <h2>Peel back <em>the layers.</em></h2>
+          <p>These four layers come from one render of “Sunday”. Switch off the paper to see what survives a transparent export. Remove the type to see where the tape would land.</p>
+        </div>
+        <div class="lab-surface">
+          <div class="paper-layers" role="img" aria-label="Sunday scrapbook collage">
+            <img src="/img/projects/sunday-paper.webp" alt="" loading="lazy">
+            <img src="/img/projects/sunday-doodles.webp" alt="" loading="lazy">
+            <img src="/img/projects/sunday-type.webp" alt="" loading="lazy">
+            <img src="/img/projects/sunday-tape.webp" alt="" loading="lazy">
+          </div>
+          <div class="lab-buttons" role="group" aria-label="Visible layers">
+            <button type="button" aria-pressed="true">Paper</button>
+            <button type="button" aria-pressed="true">Doodles</button>
+            <button type="button" aria-pressed="true">Type</button>
+            <button type="button" aria-pressed="true">Tape</button>
+          </div>
+        </div>
+      </section>
+      <section class="study-section reveal">
+        <h2>A little <em>out of line.</em></h2>
         <div>
-          <p>Type a short word, tap a single cutout and change the paper behind it. Try a transparent PNG to reuse the lettering. Concept courtesy of Chalanya Ranaweera.</p>
-          <a class="text-link" href="/pro/scrap-cut.html" target="_blank" rel="noopener">Open project ↗</a>
+          <p>A row of tiles with perfectly aligned centres makes the letters jump around. A lowercase “y” needs room beneath the line. An uppercase “S” needs more space above it. The layout finds the tallest ascent and deepest descent on each row, then adds a small wave to the shared baseline.</p>
+          <p>The page also needs breathing room. Each sticker gets up to 70 candidate positions. If they all land too near type or another decoration, the renderer leaves that sticker out. A crowded page gets fewer doodles.</p>
+        </div>
+      </section>
+      <section class="study-section reveal" id="try">
+        <h2>Take a word <em>off the page.</em></h2>
+        <div>
+          <p>Type a name and change the background from notebook to kraft paper. Tap an awkward cutout to redraw that piece. The other pieces keep their artwork, although a wider replacement can move the row. Turn on Transparent PNG and download the result to place it on a photo.</p>
+          <a class="text-link" href="/pro/scrap-cut.html" target="_blank" rel="noopener">Make a scrapbook cutout ↗</a>
         </div>
       </section>
       <a class="next-study" href="/projects/cutout-randomizer/">

@@ -7,17 +7,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0c0e">
     <title>Spicetify Bloom — Case study · Nimsandu Kottage</title>
-    <meta name="description" content="Bring the quieter surfaces of Fluent Design to the Spotify desktop player.">
+    <meta name="description" content="I designed and developed Bloom, a Fluent Design theme for Spotify Desktop with eight colour schemes and a lyrics backdrop that adapts to the music.">
     <link rel="canonical" href="https://nimaat.top/projects/bloom/">
     <meta property="og:title" content="Spicetify Bloom — Nimsandu Kottage">
-    <meta property="og:description" content="Bring the quieter surfaces of Fluent Design to the Spotify desktop player.">
-    <meta property="og:image" content="https://nimaat.top/img/projects/bloom.webp">
+    <meta property="og:description" content="I designed and developed Bloom, a Fluent Design theme for Spotify Desktop with eight colour schemes and a lyrics backdrop that adapts to the music.">
+    <meta property="og:image" content="https://nimaat.top/img/projects/bloom-dark.webp">
     <meta property="og:url" content="https://nimaat.top/projects/bloom/">
     <link rel="icon" href="/img/favicon.png">
     <link rel="preload" href="/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/mission.css">
     <link rel="stylesheet" href="/theme.css">
     <link rel="stylesheet" href="/study.css">
+    <link rel="stylesheet" href="/stories.css">
+    <script defer src="/stories.js"></script>
   </head>
   <body class="mission-site">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -57,56 +59,94 @@
       </a><a href="/#contact">Contact <span>06</span>
       </a><a href="/rates.html">Rates &amp; policies ↗</a>
 </nav>
-    <main id="main-content" class="study" data-chapter="CASE STUDY / 14">
+    <main id="main-content" class="study long-study" data-chapter="CASE STUDY / 14">
       <div class="study-bar"><a class="text-link" href="/#opensource">← Open source</a><span class="eyebrow">CASE STUDY / 14</span></div>
       <nav class="study-jumps" aria-label="In this case study">
         <a href="#why">01 <span>Why</span></a>
         <a href="#implementation">02 <span>How it works</span></a>
-        <a href="#try">03 <span>Try it</span></a>
+        <a href="#try">03 <span>Compare</span></a>
       </nav>
       <section class="study-cover">
         <div>
-          <p class="eyebrow">Open source · Creator</p>
-          <h1>Spicetify Bloom<em>.</em></h1>
-          <p class="study-lead">Bring the quieter surfaces of Fluent Design to the Spotify desktop player.</p>
-          <p class="study-stack">CSS · Spicetify · Fluent Design</p>
+          <p class="eyebrow">Open source flagship · Creator &amp; developer</p>
+          <h1>Spicetify <em>Bloom.</em></h1>
+          <p class="study-lead">I designed and developed Bloom, a Fluent Design theme for Spotify Desktop with eight colour schemes and a lyrics backdrop that adapts to the music.</p>
+          <p class="study-stack">CSS · JavaScript · Spicetify</p>
           <div class="study-actions">
-            <a class="primary-link" href="https://github.com/nimsandu/spicetify-bloom" target="_blank" rel="noopener">View repository <span>↗</span></a>
+            <a class="primary-link" href="https://github.com/nimsandu/spicetify-bloom" target="_blank" rel="noopener">★ 680 GitHub stars <span>↗</span></a>
+            <a class="text-link" href="#try">Compare themes ↓</a>
           </div>
         </div>
-        <button class="study-shot" data-lightbox="/img/projects/bloom.webp" data-caption="Bloom theme artwork from the project repository" aria-haspopup="dialog">
-          <img src="/img/projects/bloom.webp" alt="Bloom theme artwork from the project repository" fetchpriority="high" data-shot="shot-bloom">
+        <button class="study-shot" data-lightbox="/img/projects/bloom-dark.webp" data-caption="Bloom in Dark, with a floating playback bar below the album grid" aria-haspopup="dialog">
+          <img src="/img/projects/bloom-dark.webp" alt="Bloom in Dark, with a floating playback bar below the album grid" fetchpriority="high" data-shot="shot-bloom">
           <span>Expand ⤢</span>
         </button>
       </section>
       <section class="study-section reveal" id="why">
-        <h2>Why it <em>exists.</em></h2>
-        <p>Music, album art and controls compete for attention in a dense player. Bloom uses familiar type, softened surfaces and a consistent hierarchy to give the artwork room while keeping playback controls easy to recognise.</p>
-      </section>
-      <section class="study-section reveal" id="implementation">
-        <h2>Separate colour from layout<em>.</em></h2>
+        <h2>Room for the <em>music.</em></h2>
         <div>
-          <p>Spicetify exposes theme colours as CSS variables. Referring to those values from reusable rules lets a palette change without rebuilding the interface. Community variants such as Dark Mono, Coffee and Violet give the same layout very different moods.</p>
-          <figure class="study-code">
-            <figcaption>Illustrative CSS example</figcaption>
-            <pre><code>.player-panel {
-  background: var(--spice-player);
-  color: var(--spice-text);
-  border-radius: 12px;
-}</code></pre>
-          </figure>
+          <p>Open Spotify and look at the bottom of the window. The player has to stay within reach as you move between albums, playlists and lyrics. But a solid strip across the whole window competes with every cover above it.</p>
+          <p>I wanted the player to feel at home on Windows. I borrowed the translucent surfaces and familiar typography of Microsoft’s Fluent Design, then gave the playback bar a little space around its edges. You can still see the page moving behind it.</p>
         </div>
       </section>
-      <section class="study-section reveal" id="try">
-        <h2>Try <em>it.</em></h2>
+      <section class="study-section reveal" id="implementation">
+        <h2>One bar, <em>three measurements.</em></h2>
         <div>
-          <p>Compare the Dark and Coffee previews in the repository. Look at how the album artwork stands out as the surrounding colours change.</p>
-          <a class="text-link" href="https://github.com/nimsandu/spicetify-bloom" target="_blank" rel="noopener">View repository ↗</a>
+          <p>Floating the controls introduced a practical problem. At the bottom of a long playlist, the last track still needs to clear the player. A popover above the bar needs the same information. I put the bar’s height in one CSS variable and use it to position nearby elements.</p>
+          <figure class="study-code">
+            <figcaption>Layout rules, simplified from user.css</figcaption>
+            <pre><code>:root {
+  --now-playing-bar-height: 5.625rem;
+  --card-gap: 0.5rem;
+}
+
+.player { height: var(--now-playing-bar-height); }
+.popover {
+  bottom: calc(var(--now-playing-bar-height) + var(--card-gap));
+}</code></pre>
+          </figure>
+          <a class="text-link" href="https://github.com/nimsandu/spicetify-bloom/blob/main/src/user.css" target="_blank" rel="noopener">Read the stylesheet ↗</a>
+        </div>
+      </section>
+      <section class="study-section reveal">
+        <h2>When the <em>album changes.</em></h2>
+        <div>
+          <p>A pale album cover can wash out the lyrics. Bloom samples the backdrop, checks its brightness and dims it when the value rises above 0.5. A sample of 0.8 gives a brightness multiplier of 0.7. A darker sample of 0.4 stays untouched.</p>
+          <p>The script also compares the saturation of the original artwork with the image on the canvas. It applies both adjustments together. If the next track belongs to the same album, it updates the lyrics and skips the backdrop animation.</p>
+          <a class="text-link" href="https://github.com/nimsandu/spicetify-bloom/blob/main/src/theme.js" target="_blank" rel="noopener">See the backdrop logic ↗</a>
+        </div>
+      </section>
+      <section class="lab bloom-lab" data-lab="bloom" id="try" aria-label="Compare Bloom colour schemes" hidden>
+        <div class="lab-intro">
+          <span class="eyebrow">Interactive comparison / Spotify Desktop</span>
+          <h2>Same playlist, <em>different light.</em></h2>
+          <p>Slide the divider across the player to compare Dark with Light or Coffee. Watch the bottom bar and the edges of the album cards.</p>
+          <div class="lab-buttons" role="group" aria-label="Right side theme">
+            <button type="button" aria-pressed="true">Light</button>
+            <button type="button" aria-pressed="false">Coffee</button>
+          </div>
+        </div>
+        <div class="lab-surface">
+          <div class="bloom-compare">
+            <img src="/img/projects/bloom-dark.webp" alt="Bloom in Dark" width="1440" height="810" loading="lazy">
+            <img src="/img/projects/bloom-light.webp" alt="Bloom in Light" width="1440" height="810" loading="lazy">
+            <span aria-hidden="true">↔</span>
+            <input type="range" min="0" max="100" value="50" aria-label="Theme divider">
+          </div>
+          <div class="bloom-labels"><span>Dark</span><span>Light</span></div>
+        </div>
+      </section>
+      <section class="study-section reveal">
+        <h2>Beyond <em>my palette.</em></h2>
+        <div>
+          <p>Bloom reached <a href="https://github.com/nimsandu/spicetify-bloom/stargazers" target="_blank" rel="noopener">680 stars on GitHub</a>. Some of the most visible contributions fit in a single file. Each colour scheme maps the same names to different values, so a contributor can change the feel of the player without rewriting its layout.</p>
+          <p>In the eight schemes shipped with Bloom, Coffee comes from <a href="https://github.com/yumegenso">yumegenso</a>, Dark Mono from <a href="https://github.com/SunsetTechuila">SunsetTechuila</a>, Dark Green from <a href="https://github.com/stpnwf">stpnwf</a> and Violet from <a href="https://github.com/bugreportion">bugreportion</a>.</p>
+          <a class="text-link" href="https://github.com/nimsandu/spicetify-bloom#installation" target="_blank" rel="noopener">Install Bloom ↗</a>
         </div>
       </section>
       <a class="next-study" href="/projects/fractalx/">
-        <img src="/img/vid1.webp" alt="" width="192" height="120" loading="lazy" decoding="async">
-        <span><small>Next study / 15</small>FractalX</span>
+        <img src="/img/projects/fractalx.webp" alt="" width="192" height="120" loading="lazy" decoding="async">
+        <span><small>Next study / 15</small>Fractal.X</span>
         <span aria-hidden="true">→</span>
       </a>
     </main>

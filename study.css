@@ -82,6 +82,7 @@
   font-size:clamp(16px,1.2vw,19px);
   text-wrap:pretty;
 }
+.study-section .study-shot + p { margin-top:22px; }
 .study-section .text-link { margin-top:22px; font-size:14px; }
 .study-code {
   background:var(--panel);
@@ -174,3 +175,6 @@ body:has(.study-mobile) .gallery-dialog img { height:68svh; }
   .next-study { gap:14px; font-size:clamp(18px,5.4vw,28px); }
   .next-study small { font-size:9px; }
 }
+
+.study-cover:has(.concept) .study-stack { margin-bottom:2px; }
+.study-cover .concept { margin-bottom:20px; font-size:15px; }

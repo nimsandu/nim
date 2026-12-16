@@ -7,10 +7,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#0b0c0e">
     <title>Deepbolt — Case study · Nimsandu Kottage</title>
-    <meta name="description" content="How deep can you drill with an answer nobody else thought of?">
+    <meta name="description" content="An engineering game with over 5,000 questions, six worlds and a choice between solo dives, adaptive practice and multiplayer missions.">
     <link rel="canonical" href="https://nimaat.top/projects/deepbolt/">
     <meta property="og:title" content="Deepbolt — Nimsandu Kottage">
-    <meta property="og:description" content="How deep can you drill with an answer nobody else thought of?">
+    <meta property="og:description" content="An engineering game with over 5,000 questions, six worlds and a choice between solo dives, adaptive practice and multiplayer missions.">
     <meta property="og:image" content="https://nimaat.top/img/projects/deepbolt.webp">
     <meta property="og:url" content="https://nimaat.top/projects/deepbolt/">
     <link rel="icon" href="/img/favicon.png">
@@ -18,7 +18,8 @@
     <link rel="stylesheet" href="/mission.css">
     <link rel="stylesheet" href="/theme.css">
     <link rel="stylesheet" href="/study.css">
-    <script defer src="/study.js"></script>
+    <link rel="stylesheet" href="/stories.css">
+    <script defer src="/stories.js"></script>
   </head>
   <body class="mission-site">
     <a class="skip-link" href="#main-content">Skip to content</a>
@@ -58,7 +59,7 @@
       </a><a href="/#contact">Contact <span>06</span>
       </a><a href="/rates.html">Rates &amp; policies ↗</a>
 </nav>
-    <main id="main-content" class="study" data-chapter="CASE STUDY / 02">
+    <main id="main-content" class="study long-study" data-chapter="CASE STUDY / 02">
       <div class="study-bar"><a class="text-link" href="/work.html">← Project archive</a><span class="eyebrow">CASE STUDY / 02</span></div>
       <nav class="study-jumps" aria-label="In this case study">
         <a href="#why">01 <span>Why</span></a>
@@ -69,43 +70,132 @@
         <div>
           <p class="eyebrow">Engineering game</p>
           <h1>Deepbolt<em>.</em></h1>
-          <p class="study-lead">How deep can you drill with an answer nobody else thought of?</p>
-          <p class="study-stack">JavaScript · Canvas 2D · Pixel art</p>
+          <p class="study-lead">An engineering game with over 5,000 questions, six worlds and a choice between solo dives, adaptive practice and multiplayer missions.</p>
+          <p class="study-stack">JavaScript · Canvas 2D · Multiplayer</p>
+          <p class="concept">Concept by <a href="https://www.linkedin.com/in/chalanya-ranaweera-47502a32b/" target="_blank" rel="noopener noreferrer">Chalanya Ranaweera ↗</a></p>
           <div class="study-actions">
             <a class="primary-link" href="https://deepbolt.nimaat.top/" target="_blank" rel="noopener">Play Deepbolt <span>↗</span></a>
+            <a class="text-link" href="#modes">Explore the modes ↓</a>
           </div>
         </div>
-        <button class="study-shot" data-lightbox="/img/projects/deepbolt.webp" data-caption="The surface, the drill and the first choice of discipline" aria-haspopup="dialog">
-          <img src="/img/projects/deepbolt.webp" alt="The surface, the drill and the first choice of discipline" fetchpriority="high" data-shot="shot-deepbolt">
+        <button class="study-shot" data-lightbox="/img/projects/deepbolt-cover.webp" data-caption="Corebreaker’s skyline above the world selector, Practice Lab and multiplayer controls" aria-haspopup="dialog">
+          <img src="/img/projects/deepbolt.webp" srcset="/img/projects/deepbolt.webp 1120w, /img/projects/deepbolt-cover.webp 1600w" sizes="(max-width:760px) 90vw, 50vw" width="1120" height="700" alt="Corebreaker’s skyline above the world selector, Practice Lab and multiplayer controls" fetchpriority="high" data-shot="shot-deepbolt">
           <span>Expand ⤢</span>
         </button>
       </section>
       <section class="study-section reveal" id="why">
-        <h2>Why it <em>exists.</em></h2>
-        <p>Several answers can fit the same engineering question. A conventional quiz would give each one the same tick. Deepbolt gives the less obvious answer a longer descent, so the player has a reason to think past the first idea.</p>
+        <h2>The second <em>right answer.</em></h2>
+        <div>
+          <p>An engineering question can have several valid answers. Give every correct answer one point and the safest move is to type the first thing you remember. Chalanya Ranaweera’s concept makes that moment of hesitation the game.</p>
+          <p>In a classic dive, you get seven turns. A recall question gives you 25 seconds, a calculation 35. On open questions, you can commit to a familiar answer or use those last few seconds to think of a rarer one. Let the clock run out and the drill stays put.</p>
+        </div>
+      </section>
+      <section class="mode-tour" id="modes" aria-label="Explore Deepbolt">
+        <div class="mode-options" role="group" aria-label="Choose a screen" hidden>
+          <button type="button" aria-controls="mode-practice" aria-pressed="true">Practice Lab</button>
+          <button type="button" aria-controls="mode-worlds" aria-pressed="false">Worlds</button>
+          <button type="button" aria-controls="mode-challenges" aria-pressed="false">Challenges</button>
+          <button type="button" aria-controls="mode-crew" aria-pressed="false">Multiplayer</button>
+        </div>
+        <div aria-live="polite">
+          <div class="mode-panel" id="mode-practice">
+            <div>
+              <span class="eyebrow">Practice Lab</span>
+              <h2>What counts as <em>remembered?</em></h2>
+              <p>In a dive, rarity buys distance. In Practice Lab, recalling a common answer independently counts just as much as recalling a rare one. A missed question comes back after ten minutes. Three spaced, independent recalls mark it as retained.</p>
+              <p>A session has up to seven untimed questions. Due reviews come first, followed by new questions from weaker areas. Progress stays in this browser for the current player, separate from dive records.</p>
+            </div>
+            <button class="study-shot" data-lightbox="/img/projects/deepbolt-practice.webp" data-caption="The training dashboard with due, needs work and retained counts" aria-haspopup="dialog">
+              <img src="/img/projects/deepbolt-practice.webp" alt="The training dashboard with due, needs work and retained counts" width="1440" height="900" loading="lazy" decoding="async">
+              <span>Expand ⤢</span>
+            </button>
+          </div>
+          <div class="mode-panel" id="mode-worlds">
+            <div>
+              <span class="eyebrow">Worlds</span>
+              <h2>Six ways to <em>travel.</em></h2>
+              <p>Switch from Corebreaker to Starlift and the same answer sends you up into the sky. In Abyssal, you descend into the sea. The other destinations are Event Horizon, Chronoshift and Lucid Architecture.</p>
+              <p>The world selector and the engineering field are separate controls. You can take the same subject somewhere new, or stay in a favourite world and change what you study.</p>
+            </div>
+            <button class="study-shot" data-lightbox="/img/projects/deepbolt-worlds.webp" data-caption="The six destinations in Deepbolt’s world selector" aria-haspopup="dialog">
+              <img src="/img/projects/deepbolt-worlds.webp" alt="The six destinations in Deepbolt’s world selector" width="1440" height="900" loading="lazy" decoding="async">
+              <span>Expand ⤢</span>
+            </button>
+          </div>
+          <div class="mode-panel" id="mode-challenges">
+            <div>
+              <span class="eyebrow">Challenges</span>
+              <h2>One clock or <em>three lives?</em></h2>
+              <p>In Survival, you have three lives for up to twenty questions. Blitz gives you one minute for the whole run. Exam saves the answers until the end of ten questions, with thirty seconds for each.</p>
+              <p>Daily Trial gives everyone the same seven questions each UTC day. Weekly Expedition mixes ten questions for the week. Challenge records stay separate from classic depth and streaks.</p>
+            </div>
+            <button class="study-shot" data-lightbox="/img/projects/deepbolt-challenges.webp" data-caption="The challenge terminal with Survival, Blitz, Exam, Daily Trial and Weekly Expedition" aria-haspopup="dialog">
+              <img src="/img/projects/deepbolt-challenges.webp" alt="The challenge terminal with Survival, Blitz, Exam, Daily Trial and Weekly Expedition" width="1440" height="900" loading="lazy" decoding="async">
+              <span>Expand ⤢</span>
+            </button>
+          </div>
+          <div class="mode-panel" id="mode-crew">
+            <div>
+              <span class="eyebrow">Multiplayer</span>
+              <h2>Keeping a <em>shared reactor</em> alive.</h2>
+              <p>In a solo dive, a missed answer costs you metres. In a multiplayer expedition, everyone shares a reactor and a ticking fuse. A teammate’s next answer matters to the whole crew.</p>
+              <p>Host a room and pass its private code to friends, or choose a same-device party when everyone is in the room. The crew terminal keeps those two ways of joining together.</p>
+            </div>
+            <button class="study-shot" data-lightbox="/img/projects/deepbolt-crew.webp" data-caption="Crew Terminal with private room controls and a same-device party option" aria-haspopup="dialog">
+              <img src="/img/projects/deepbolt-crew.webp" alt="Crew Terminal with private room controls and a same-device party option" width="1440" height="900" loading="lazy" decoding="async">
+              <span>Expand ⤢</span>
+            </button>
+          </div>
+        </div>
       </section>
       <section class="study-section reveal" id="implementation">
-        <h2>From rarity to metres<em>.</em></h2>
+        <h2>The number behind <em>the drill.</em></h2>
         <div>
-          <p>The game looks up the answer’s rarity, multiplies it by 1,200 and rounds to whole metres. A missed answer adds nothing. The round log keeps the answer, time and best available alternative. The canvas turns that running total into a journey below the surface.</p>
+          <p>Open questions give each listed answer a rarity value. It stays the same regardless of who else is playing. Calculations and single-concept questions use a fixed difficulty. The game multiplies it by 1,200 and rounds once per answer. A rarity of 0.25 adds 300 metres. A rarity of 0.70 adds 840.</p>
+          <p>A separate lookup turns the value into a label. At 0.45 the label changes from Uncommon to Rare, but the scoring formula stays the same. The label celebrates a find without adding a second bonus.</p>
           <figure class="study-code">
-            <figcaption>Illustrative JavaScript example</figcaption>
-            <pre><code>const metres = answer
+            <figcaption>One turn · simplified JavaScript</figcaption>
+            <pre><code>const metres = answer =&gt; answer
   ? Math.round(answer.rarity * 1200)
   : 0
-depth += metres</code></pre>
-            <div class="study-demo" data-demo="deepbolt" hidden>
-              <label for="parameter">Answer rarity</label><output for="parameter"></output>
-              <input type="range" id="parameter" min="0" max="100" value="25" step="1">
-              <canvas width="720" height="140" aria-hidden="true"></canvas>
-            </div>
+
+depth += metres(chosen)
+bestPossible += metres(rarest)
+const efficiency = bestPossible
+  ? Math.round(100 * depth / bestPossible)
+  : 0</code></pre>
           </figure>
         </div>
       </section>
-      <section class="study-section reveal" id="try">
-        <h2>Try <em>it.</em></h2>
+      <section class="lab" id="try" data-lab="drill" hidden>
+        <div class="lab-intro">
+          <span class="eyebrow">INTERACTIVE EXAMPLE</span>
+          <h2>How far would <em>you go?</em></h2>
+          <p>Build a short run with up to seven answers. Here, every question has a best possible answer worth 1,200 metres. Try a 25% answer, then a timeout. Your depth stays at 300 metres, but your efficiency falls to 13%.</p>
+        </div>
+        <div class="lab-surface">
+          <div class="score-line"><label for="parameter">Answer rarity</label><output for="parameter"></output></div>
+          <input type="range" id="parameter" min="0" max="100" value="25" step="1">
+          <div class="shaft" aria-hidden="true"><i></i></div>
+          <div class="lab-buttons">
+            <button type="button" data-add>Drill ↓</button>
+            <button type="button" data-miss>Time out</button>
+            <button type="button" data-reset>Reset ↺</button>
+          </div>
+          <div class="drill-log" role="status"></div>
+        </div>
+      </section>
+      <section class="study-section reveal">
+        <h2>When the screen <em>catches up.</em></h2>
         <div>
-          <p>Pick a speciality or mix all fields. After a round, compare your answer with the rarest one. A rarity of 0.25 moves Bolt 300 metres.</p>
+          <p>The game commits the new depth before the canvas starts to move. It animates the drill from the previous depth to that target, easing into the descent and slowing down before it lands. In Corebreaker, the distance controls the duration. A 300-metre dig takes just under two seconds. A full 1,200 metres takes 3.4 seconds.</p>
+          <p>That separation matters on a slower screen. Each frame uses elapsed time to place Bolt along the same path. Dropping a frame can change what you see on the way down. It can’t take metres off the score.</p>
+        </div>
+      </section>
+      <section class="study-section reveal">
+        <h2>Replay the <em>decision.</em></h2>
+        <div>
+          <p>Pick a field and finish a run. The results keep the time you spent, the depth you earned and the rarest answer available for each question. Compare the two answers on the turn where you left the most metres behind. That gap gives you something specific to remember on the next run.</p>
           <a class="text-link" href="https://deepbolt.nimaat.top/" target="_blank" rel="noopener">Play Deepbolt ↗</a>
         </div>
       </section>

@@ -35,22 +35,16 @@
       c.globalAlpha = 1;
       return;
     }
-    const drill = demo.dataset.demo === 'deepbolt';
     const timer = demo.dataset.demo === 'study-timer';
-    const value = drill ? n/100 : timer ? n/10 : (2 - n/60)/4;
-    output.value = drill ? n + '% · ' + Math.round(value*1200) + ' m'
-      : timer ? n + ' min · ' + Math.round(n*60) + ' s' : n + ' s · ' + +(100*value).toFixed(1) + '%';
+    const value = timer ? n/10 : (2 - n/60)/4;
+    output.value = timer ? n + ' min · ' + Math.round(n*60) + ' s' : n + ' s · ' + +(100*value).toFixed(1) + '%';
     c.fillStyle = '#34415a';
     c.fillRect(36, 52, 648, 36);
-    c.fillStyle = drill ? '#52dcff' : '#a5dac8';
+    c.fillStyle = '#a5dac8';
     c.fillRect(36, 52, 648*value, 36);
     c.fillStyle = '#0a1226';
-    const steps = drill ? 20 : timer ? 10 : 4;
+    const steps = timer ? 10 : 4;
     for (let i = 1; i < steps; i++) c.fillRect(36 + i*648/steps, 52, 4, 36);
-    if (drill) {
-      c.fillStyle = '#ffc541';
-      c.fillRect(32 + 648*value, 38, 8, 64);
-    }
   }
   input.addEventListener('input', render);
   demo.hidden = false;

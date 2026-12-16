@@ -8,6 +8,7 @@ window.createJourney = function createJourney({ ink, reportLoad }) {
   const hero = $('#home');
   const reel = $('#showcase'), stage = $('.showcase-stage'), track = $('#project-track');
   const slides = [...track.children], last = slides.length-1;
+  const destinations = slides.map(s => s.querySelector('.study-link'));
   const bar = $('.reel-bar'), controls = $('.reel-controls'), steps = $('.reel-steps');
   const prev = $('.reel-back'), next = $('.reel-next');
   const mobile = matchMedia('(max-width:760px)');
@@ -19,7 +20,7 @@ window.createJourney = function createJourney({ ink, reportLoad }) {
   let drag = null, ignoreClick = false;
   const chapters = slides.map((slide,i) => {
     const button = document.createElement('button');
-    const title = slide.querySelector('h3').textContent.replace('↗','').trim();
+    const title = slide.dataset.label;
     button.type = 'button';
     const number = String(i+1).padStart(2,'0');
     button.setAttribute('aria-label','Show ' + number + ' ' + title);
@@ -29,8 +30,8 @@ window.createJourney = function createJourney({ ink, reportLoad }) {
       Object.assign(document.createElement('span'),{textContent:title}));
     button.addEventListener('click', () => { button.focus({preventScroll:true}); seek(i); });
     steps.append(button);
-    slide.addEventListener('focus', () => {
-      if (pinned && slide.matches(':focus-visible')) seek(i,true);
+    slide.addEventListener('focusin', e => {
+      if (pinned && e.target.matches(':focus-visible') && Math.abs(position-i)>.05) seek(i,true);
     });
     return button;
   });
@@ -39,6 +40,12 @@ window.createJourney = function createJourney({ ink, reportLoad }) {
     const target = start + distance * clamp(i,0,last)/last;
     window.scrollTo({top:target,behavior:instant ? 'instant' : 'smooth'});
   }
+  bar.querySelector('a').addEventListener('click', e => {
+    if (!pinned || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    seek(last,true);
+    destinations[last].focus({preventScroll:true});
+  });
   prev.onclick = () => { prev.focus({preventScroll:true}); if (index>0) seek(index-1); };
   next.onclick = () => { next.focus({preventScroll:true}); if (index<last) seek(index+1); };
   reel.addEventListener('keydown', e => {
@@ -47,7 +54,10 @@ window.createJourney = function createJourney({ ink, reportLoad }) {
     if (move === undefined) return;
     e.preventDefault();
     const i = clamp(move,0,last);
-    if (slides.includes(e.target)) slides[i].focus({preventScroll:true});
+    if (track.contains(e.target)) {
+      seek(i,true);
+      destinations[i].focus({preventScroll:true});
+    }
     else {
       if (chapters.includes(e.target)) chapters[i].focus({preventScroll:true});
       seek(i);
@@ -91,10 +101,12 @@ window.createJourney = function createJourney({ ink, reportLoad }) {
   },true);
 
   let lastDrawn = -1;
+  const offsets = [];
   function moveTrack(y) {
     if (!pinned || !distance) return;
     position = clamp((y-start)/distance)*last;
     if (position === lastDrawn) return;
+    const previous = lastDrawn === -1 ? -1 : index;
     lastDrawn=position;
     // Slow down through each reading position without trapping or snapping the wheel.
     const x = position - Math.sin(position*tau)*.81/tau;
@@ -102,6 +114,9 @@ window.createJourney = function createJourney({ ink, reportLoad }) {
     track.style.transform='translate3d(' + -span*x + 'px,0,0)';
     slides.forEach((slide,i) => {
       const d=clamp(i-x,-1,1), edge=Math.abs(d);
+      // Only the two slides crossing the viewport need fresh transforms.
+      if (offsets[i] === d) return;
+      offsets[i] = d;
       const layer=tier ? d : 0;
       const style=slide.style;
       style.setProperty('--art-x', -layer*span*.075+'px');
@@ -117,6 +132,7 @@ window.createJourney = function createJourney({ ink, reportLoad }) {
         chapters[i].setAttribute('aria-current',String(index===i));
       }
     });
+    if (previous === index) return;
     prev.setAttribute('aria-disabled',String(index===0));
     next.setAttribute('aria-disabled',String(index===last));
   }
@@ -133,7 +149,8 @@ window.createJourney = function createJourney({ ink, reportLoad }) {
     if (pinned) {
       span=track.getBoundingClientRect().width;
       start=reel.getBoundingClientRect().top+scrollY-parseFloat(getComputedStyle(stage).top);
-      distance=reel.offsetHeight-stage.offsetHeight;
+      distance=reel.offsetHeight-stage.offsetHeight-parseFloat(getComputedStyle(reel).paddingBottom);
+      offsets.length=0;
       lastDrawn=-1;
     } else {
       track.style.removeProperty('transform');
@@ -470,7 +487,11 @@ window.createJourney = function createJourney({ ink, reportLoad }) {
   }
   function schedule() { if (!pending) pending=requestAnimationFrame(measure); }
   addEventListener('resize',schedule);
-  addEventListener('pageshow',schedule);
+  addEventListener('pageshow',e=>{
+    schedule();
+    if (!e.persisted && location.hash==='#all-projects') requestAnimationFrame(()=>seek(last,true));
+  });
+  addEventListener('hashchange',()=>{ if (location.hash==='#all-projects') seek(last,true); });
   document.fonts?.ready.then(schedule);
   document.addEventListener('mission:theme',refresh);
   document.addEventListener('visibilitychange',sync);

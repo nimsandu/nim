@@ -1109,3 +1109,61 @@ html:has(.finder[open]) { overflow:hidden; }
   .finder nav { height:45dvh; }
   .finder-bar { padding-block:2px; }
 }
+
+/* Credits stay independent of the larger project link. */
+.concept {
+  display:block;
+  font:13px/1.55 var(--sans);
+  color:var(--muted);
+}
+.concept a {
+  position:relative;
+  z-index:3;
+  display:inline-flex;
+  align-items:center;
+  min-height:36px;
+  color:var(--text);
+  text-decoration:underline;
+  text-underline-offset:4px;
+  text-decoration-color:var(--muted);
+}
+.concept a:hover { text-decoration-color:currentColor; }
+.index-meta .concept { margin:4px 0 14px; }
+.archive-poet {
+  display:block;
+  padding:clamp(24px,4vw,58px);
+  margin-bottom:18px;
+  border:1px solid var(--line);
+  background:var(--space);
+  overflow:hidden;
+  isolation:isolate;
+}
+.archive-poet::after {
+  content:"";
+  position:absolute;
+  inset:0 0 0 36%;
+  background:url(/img/projects/poetry-calendar-small.webp) center 32% / cover;
+  filter:grayscale(1);
+  mask-image:linear-gradient(90deg,transparent 8%,#000 58%);
+  z-index:-1;
+  transition:scale .75s var(--ease);
+}
+.archive-poet:hover::after { scale:1.04; }
+.archive-poet h2 { margin:20px 0; font-size:clamp(31px,4vw,64px); }
+.archive-poet>span:last-child { font:14px var(--sans); }
+@media(max-width:760px) {
+  .archive-poet { padding-bottom:55%; }
+  .archive-poet::after { inset:42% 0 0; mask-image:linear-gradient(transparent,#000 25%); }
+}
+
+/* The complete archive is reachable directly from the closing showcase card. */
+.archive-heading .index-jump { margin-top:18px; min-height:44px; }
+#project-index { scroll-margin-top:14px; }
+.index-card:has(.quick-look) .index-visit { display:none; }
+.index-visual.phone-preview { background:radial-gradient(ellipse at bottom,#474747,#141414); }
+.index-visual.phone-preview img { object-fit:contain; padding:8px; }
+@media(max-width:520px) {
+  .work-filters { display:grid; grid-template-columns:repeat(6,1fr); }
+  .work-filters button { grid-column:span 2; }
+  .work-filters button:nth-child(n+4) { grid-column:span 3; }
+}

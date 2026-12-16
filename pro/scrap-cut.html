@@ -23,6 +23,7 @@ button.alt{background:transparent;color:var(--acc)}
 label{display:flex;gap:8px;align-items:center;font-size:14px}
 #cv{display:block;width:100%;height:auto;margin-top:20px;border-radius:14px;cursor:pointer;min-height:220px;box-shadow:0 8px 28px rgba(90,47,62,.22)}
 .note{margin-top:14px;font-size:13px;opacity:.65}
+.byline{font-size:14px;margin-top:18px}.byline a{color:inherit;text-underline-offset:3px}
 </style>
 </head>
 <body>
@@ -42,6 +43,7 @@ label{display:flex;gap:8px;align-items:center;font-size:14px}
 </div>
 <canvas id="cv"></canvas>
 <p class="note">Click any cutout to re-cut just that letter.</p>
+<p class="byline">Concept by <a href="https://www.linkedin.com/in/chalanya-ranaweera-47502a32b/" target="_blank" rel="noopener noreferrer">Chalanya Ranaweera ↗</a></p>
 </main>
 <script>
 const $=id=>document.getElementById(id),R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[(Math.random()*a.length)|0];
