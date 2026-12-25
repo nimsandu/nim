@@ -27,7 +27,6 @@
   const footer = $('.site-footer');
   const toggleMotion = $('#motionToggle');
   const progress = $('.reading-progress');
-  const chapter = $('#chapterStatus');
   function setMenu(open, restore = false) {
     menu.hidden = !open;
     menuButton.setAttribute('aria-expanded', String(open));
@@ -52,19 +51,26 @@
     }
   });
   let journey;
-  let scrollQueued = false;
-  function updateScroll() {
-    const available = document.documentElement.scrollHeight - innerHeight;
-    progress.style.transform = `scaleX(${available ? scrollY / available : 0})`;
-    nav.classList.toggle('scrolled', scrollY > 25);
-    journey?.scroll();
-    scrollQueued = false;
+  let scrollQueued = false, available = 0;
+  function updateScroll(y = scrollY) {
+    progress.style.transform = `scaleX(${available > 0 ? Math.min(1, y / available) : 0})`;
+    nav.classList.toggle('scrolled', y > 25);
+  }
+  // Page height is read when it changes, not on every scroll event.
+  function measurePage() {
+    available = document.documentElement.scrollHeight - innerHeight;
+    updateScroll();
   }
   addEventListener('scroll', () => {
-    if (!scrollQueued) { scrollQueued = true; requestAnimationFrame(updateScroll); }
+    if (journey) journey.wake();
+    else if (!scrollQueued) {
+      scrollQueued = true;
+      requestAnimationFrame(() => { scrollQueued = false; updateScroll(); });
+    }
   }, { passive: true });
-  addEventListener('resize', updateScroll);
-  updateScroll();
+  addEventListener('resize', measurePage);
+  if ('ResizeObserver' in window) new ResizeObserver(measurePage).observe(document.body);
+  measurePage();
   // Readable first; motion is a progressive enhancement.
   if ('IntersectionObserver' in window) {
     // Keep the initial viewport readable. Only animate elements arriving from offscreen.
@@ -79,15 +85,16 @@
     $$('.reveal').forEach(el => reveal.observe(el));
     const sectionLinks = $$('.site-nav nav a, .mobile-menu a, .nav-contact');
     const chapters = new IntersectionObserver(entries => entries.forEach(e => {
-      if (!e.isIntersecting || !chapter) return;
-      chapter.textContent = e.target.dataset.chapter;
-      if (!journey || !e.target.id) return;
+      if (!e.isIntersecting) return;
       for (const link of sectionLinks) {
         if (link.hash === '#' + e.target.id) link.setAttribute('aria-current','location');
         else link.removeAttribute('aria-current');
       }
     }), { rootMargin: '-27% 0px -71% 0px' });
     $$('[data-chapter]').forEach(el => chapters.observe(el));
+    // Looping decoration rests while it is out of sight.
+    const loops = new IntersectionObserver(entries => entries.forEach(e => e.target.classList.toggle('resting', !e.isIntersecting)));
+    $$('.solar-visual, .semapp-display, .contact-signal').forEach(el => loops.observe(el));
   }
   function localTime() {
     const time = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Colombo', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
@@ -174,14 +181,13 @@
     });
   });
   const disciplines = {
-    engineering: { label: 'MATTER / MOTION / CONSTRAINTS', title: 'Understand it.\nThen build it.', copy: 'Mechanical engineering brings the ideas into the physical world: CAD, materials, mechanisms, and prototypes that have to work beyond the screen.', href: '#engineering', link: 'Explore engineering ↗' },
-    development: { label: 'LOGIC / SYSTEMS / POSSIBILITY', title: 'Make the complex\nfeel simple.', copy: 'From native Android capabilities and real-time sync to small browser tools. I build systems around the way people actually use them.', href: '/work.html', link: 'Explore software ↗' },
-    design: { label: 'IDENTITY / PRINT / MOTION', title: 'Give an idea\na life of its own.', copy: 'Brand identities, publications, digital graphics, and motion. Design is where a system becomes something people recognise and connect with.', href: '#creative', link: 'Explore creative work ↗' }
+    engineering: { title: 'Understand it.\nThen build it.', copy: 'Mechanical engineering brings the ideas into the physical world: CAD, materials, mechanisms, and prototypes that have to work beyond the screen.', href: '#engineering', link: 'Explore engineering ↗' },
+    development: { title: 'Make the complex\nfeel simple.', copy: 'From native Android capabilities and real-time sync to small browser tools. I build systems around the way people actually use them.', href: '/work.html', link: 'Explore software ↗' },
+    design: { title: 'Give an idea\na life of its own.', copy: 'Brand identities, publications, digital graphics, and motion. Design is where a system becomes something people recognise and connect with.', href: '#creative', link: 'Explore creative work ↗' }
   };
   $$('[data-discipline]').forEach(button => button.addEventListener('click', () => {
     const d = disciplines[button.dataset.discipline];
     $$('[data-discipline]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-    $('#disciplineLabel').textContent = d.label;
     $('#disciplineTitle').textContent = d.title;
     $('#disciplineCopy').textContent = d.copy;
     $('#disciplineLink').href = d.href;
@@ -206,8 +212,8 @@
       if (!a || tier === 0) return arrive(card, 16, i * 24);
       animate(card, [{ transform: 'translate(' + (a.left-b.left) + 'px,' + (a.top-b.top) + 'px)' }, { transform: 'none' }]);
     });
-    $('#filterStatus').textContent = shown.length + ' projects shown';
-    updateScroll();
+    $('#filterStatus').textContent = shown.length + (shown.length === 1 ? ' project shown' : ' projects shown');
+    measurePage();
   }
   filters.forEach(button => button.addEventListener('click', () => {
     applyFilter(button);
@@ -245,14 +251,15 @@
     if (!cards.length) openLink.remove();
     caption.setAttribute('aria-live','polite');
     if (cards.length) gallery.setAttribute('aria-label','Software preview');
-    cards.forEach(card => {
+    const previews = cards.filter(card => card.querySelector('.index-visual img'));
+    previews.forEach(card => {
       const button = document.createElement('button');
       button.className = 'quick-look';
       button.textContent = 'Preview';
       button.setAttribute('aria-label', 'Preview ' + card.querySelector('h3').textContent.replace('↗','').trim());
       button.setAttribute('aria-haspopup', 'dialog');
       card.querySelector('.index-visual').after(button);
-      button.addEventListener('click', () => openGallery(card, cards.filter(c => !c.hidden)));
+      button.addEventListener('click', () => openGallery(card, previews.filter(c => !c.hidden)));
     });
     const creative = $$('[data-lightbox]');
     creative.forEach(button => button.addEventListener('click', () => openGallery(button, creative)));
@@ -316,33 +323,30 @@
     e.currentTarget.textContent = expanded ? 'Collapse view ⤡' : 'Expand view ⤢';
   });
   const root = document.documentElement;
-  const sculpture = $('#sculpture'), context = sculpture?.getContext('2d');
   const stars = $('#starfield'), sky = stars?.getContext('2d');
-  const levels = [
-    { name: 'Eco', count: 1296, fps: 24, dpr: 1 },
-    { name: 'Balanced', count: 2688, fps: 40, dpr: 1.4 },
-    { name: 'Fluid', count: 4608, fps: 60, dpr: 1.8 }
-  ];
+  const levels = ['Eco', 'Balanced', 'Fluid'];
   const quality = document.createElement('select');
   quality.setAttribute('aria-label', 'Animation quality');
   quality.className = 'quality';
   quality.add(new Option('Auto','auto'));
-  levels.forEach((level,i) => quality.add(new Option(level.name, i)));
+  levels.forEach((level,i) => quality.add(new Option(level, i)));
   toggleMotion.before(quality);
   const connection = navigator.connection;
   const cores = navigator.hardwareConcurrency || 6, ram = navigator.deviceMemory || 8;
   const ceiling = () => connection?.saveData || ram <= 2 || cores <= 2 ? 0 : 2;
-  const initialTier = () => Math.min(ceiling(), cores <= 4 || ram <= 4 || !fine.matches ? 1 : 2);
+  // Remember what this device managed, so the next page starts there instead of testing again.
+  function initialTier() {
+    let learned = null;
+    try { learned = sessionStorage.getItem('mission-tier'); } catch {}
+    return Math.min(ceiling(), learned !== null ? Number(learned) : cores <= 4 || ram <= 4 || !fine.matches ? 1 : 2);
+  }
   let manualPause = false;
   try {
     const saved = localStorage.getItem('mission-quality');
     if (['0','1','2'].includes(saved)) quality.value = saved;
     manualPause = sessionStorage.getItem('mission-paused') === 'true';
   } catch {}
-  let tier, width, height, visible = Boolean(context) && !('IntersectionObserver' in window), raf = 0, last = 0, due = 0;
-  let elapsed = 0, blend = 1, current = 'engineering', pulse = 1;
-  let rx = .55, ry = .12, targetX = rx, targetY = ry;
-  let pointerId = null, lastX, lastY, travel, cursorX = 0, cursorY = 0, hover = 0, inside = false;
+  let tier;
   const ink = () => root.dataset.theme === 'light' ? '#23272b' : '#edeff0';
 
   // The sparse background needs one paint per resize or theme, not a full-screen canvas every frame.
@@ -359,44 +363,30 @@
       sky.fillRect(random() * stars.width, random() * stars.height, size, size);
     }
   }
-  function resize() {
-    // Window and element observers often report the same change in one frame.
-    if (stars.width !== innerWidth || stars.height !== innerHeight) paintSky();
-    if (!context) return;
-    measureLinks();
-    width = sculpture.clientWidth; height = sculpture.clientHeight;
-    const dpr = Math.min(devicePixelRatio || 1, levels[tier].dpr);
-    const w = Math.round(width * dpr), h = Math.round(height * dpr);
-    if (sculpture.width !== w) sculpture.width = w;
-    if (sculpture.height !== h) sculpture.height = h;
-    context.setTransform(dpr,0,0,dpr,0,0);
-    drawSculpture();
-  }
-  // Measure consecutive rendering windows. Recovery needs more evidence than a downgrade.
-  let frames = 0, slow = 0, cost = 0, good = 0, bad = 0;
-  function resetStats() { frames = slow = cost = good = bad = 0; }
   function applyTier(value) {
     tier = value;
-    root.dataset.quality = levels[tier].name.toLowerCase();
-    quality.options[0].textContent = 'Auto · ' + levels[tier].name;
-    resetStats();
-    due = last = 0;
-    resize();
-    journey?.mode(tier,paused);
+    root.dataset.quality = levels[tier].toLowerCase();
+    quality.options[0].textContent = 'Auto · ' + levels[tier];
+    frames = slow = 0;
+    journey?.mode(tier, paused);
   }
-  function sample(delta, work, budget = 1000 / levels[tier].fps) {
-    if (quality.value !== 'auto' || !delta) return;
-
-    if (delta > budget * 1.55) slow++;
-    cost += work/budget;
-    if (++frames < 2000/budget) return;
-    const strained = slow > frames * .18 || cost / frames > .62;
-    const spare = slow < frames * .04 && cost / frames < .26;
-    bad = strained ? bad + 1 : 0;
-    good = spare ? good + 1 : 0;
-    frames = slow = cost = 0;
-    if (bad >= 2 && tier > 0) applyTier(tier - 1);
-    else if (good >= 5 && tier < ceiling()) applyTier(tier + 1);
+  // Judge two seconds of frames at a time. Each step down makes the next attempt to step up wait longer.
+  let frames = 0, slow = 0, good = 0, bad = 0, patience = 4;
+  function sample(delta) {
+    if (quality.value !== 'auto' || delta > 400) return;
+    if (delta > 25) slow++;
+    if (++frames < 120) return;
+    const share = slow / frames;
+    frames = slow = 0;
+    bad = share > .2 ? bad + 1 : 0;
+    good = share < .04 ? good + 1 : 0;
+    // Auto keeps Eco for data saving and very small devices. Visitors can still choose it.
+    const next = bad >= 2 && tier > 1 ? tier - 1 : good >= patience && tier < ceiling() ? tier + 1 : tier;
+    if (next === tier) return;
+    if (next < tier) patience *= 3;
+    good = bad = 0;
+    try { sessionStorage.setItem('mission-tier', next); } catch {}
+    applyTier(next);
   }
   function chooseQuality() { applyTier(quality.value === 'auto' ? initialTier() : Number(quality.value)); }
   quality.onchange = () => {
@@ -405,131 +395,9 @@
   };
   connection?.addEventListener('change', () => { if (quality.value === 'auto') chooseQuality(); });
 
-  // Precompute the three surfaces only on the landing page. The coprime stride
-  // distributes every quality level across the whole mesh, including all six faces.
-  const points = [], tau = Math.PI * 2;
-  function activeCount() {
-    return Math.round(levels[tier].count * (width < 460 ? .72 : 1));
-  }
-  function buildMesh() {
-    for (let i = points.length; i < activeCount(); i++) {
-      const index = (i * 1789) % levels[2].count;
-      const a = Math.floor(index / 32) * tau / 144, b = (index % 32) * tau / 32;
-      const ca = Math.cos(a), sa = Math.sin(a), cb = Math.cos(b), sb = Math.sin(b);
-      const gear = .865 + .13 * Math.tanh(Math.cos(a * 12) * 3) + .23 * cb;
-      const ribbon = .79 + .26 * Math.cos(a * 3) + .145 * cb;
-      const face = index % 6, offset = Math.floor(index / 6);
-      const u = (offset % 32) / 31 * 2 - 1, v = Math.floor(offset / 32) / 23 * 2 - 1;
-      const cube = [[1,u,v],[-1,u,v],[v,1,u],[v,-1,u],[u,v,1],[u,v,-1]][face];
-      const engineering = [gear * ca, gear * sa, .22 * sb];
-      points.push({
-        engineering, development: cube.map(n => n * .74),
-        design: [ribbon * ca, ribbon * sa, .52 * Math.sin(3*a) + .145 * sb],
-        start: engineering.slice(), pos: engineering.slice(), phase: a*3 + b,
-        lum: .58 + .4 * Math.sin(a + b), size: .82 + .27 * cb, delay: .085 * (1 + ca)
-      });
-    }
-  }
-
-  const links = $$('.scene-project');
-  const anchors = [[-.68,-.08,0],[.61,.42,.12]];
-  let endpoints;
-  function measureLinks() {
-    endpoints = links.map((link,i) => [link.offsetLeft + (i ? 0 : link.offsetWidth), link.offsetTop + link.offsetHeight/2]);
-  }
-  function drawSculpture() {
-    if (!context || !width || !visible) return;
-    if (points.length < activeCount()) buildMesh();
-    const c = context, color = ink();
-    c.clearRect(0,0,width,height);
-    const scale = Math.min(width / 3.85, height / 3.95);
-    const cx = width * .52, cy = height * .45;
-    const spread = journey?.dissolve || 0;
-    const ax = Math.cos(rx + spread), bx = Math.sin(rx + spread);
-    const ay = Math.cos(ry + spread*2), by = Math.sin(ry + spread*2);
-    const lift = Math.sin(blend * Math.PI), strength = Math.sin(pulse * Math.PI);
-    c.fillStyle = c.strokeStyle = color;
-    // Same-colour dots composite in any order. Reuse positions and avoid sorting or allocating per frame.
-    const count = activeCount();
-    const dot = (width < 460 ? 1.65 : 2.12) * (tier === 0 ? 1.3 : tier === 1 ? 1.12 : 1);
-    const reach = Math.min(90, width * .21);
-    for (let i = 0; i < count; i++) {
-      const p = points[i], dest = p[current], pos = p.pos;
-      const t = Math.max(0, Math.min(1, (blend - p.delay) / .83));
-      const f = t*t*(3-2*t);
-      for (let j=0; j<3; j++) pos[j] = p.start[j] + (dest[j]-p.start[j])*f;
-      const wave = 1 + .018 * Math.sin(p.phase + elapsed) + lift * .24 * Math.cos(p.phase)
-        + strength * (.1 + .14 * Math.sin(p.phase - pulse * 9));
-      const x = pos[0] * wave, y = pos[1] * wave, z = pos[2] * wave;
-      const dy = y*ax - z*bx, dz = y*bx + z*ax, depth = dz*ay - x*by;
-      const k = 4.4 / (4.4 + depth);
-      let sx = cx + (x*ay + dz*by) * k * scale, sy = cy + dy * k * scale;
-      if (hover > .01) {
-        const dx = sx-cursorX, dy = sy-cursorY;
-        const falloff = Math.max(0, 1 - (dx*dx+dy*dy)/(reach*reach));
-        const force = falloff * falloff * hover * .86;
-        sx += dx * force; sy += dy * force;
-      }
-      c.globalAlpha = Math.min(.97, (.8 - depth*.27) * p.lum);
-      if (spread) {
-        const disperse = spread*spread*scale;
-        sx += Math.cos(p.phase)*disperse*1.4;
-        sy += Math.sin(p.phase*2.3)*disperse + spread*scale*.4;
-      }
-      const size = p.size * dot * k;
-      c.fillRect(sx-size/2,sy-size/2,size,size);
-    }
-    c.lineWidth = .8;
-    for (let ring = 0; ring < 2; ring++) {
-      const r = scale * (1.5 + ring*.13), angle = (ring ? -.36 : .24) + Math.sin(elapsed*.15)*.1;
-      c.save();
-      c.translate(cx, cy); c.rotate(angle);
-      c.globalAlpha = ring ? .095 : .17;
-      c.beginPath(); c.ellipse(0,0,r,r*(ring ? .32 : .64),0,0,tau); c.stroke();
-      const a = elapsed * (ring ? -.36 : .23) + ring*2;
-      c.globalAlpha = .85;
-      c.fillRect(r*Math.cos(a)-1.6,r*(ring ? .32 : .64)*Math.sin(a)-1.6,3.2,3.2);
-      c.restore();
-    }
-    anchors.forEach(([x,y,z],i) => {
-      const dz = y*bx + z*ax, k = scale * 4.4 / (4.4 + dz*ay - x*by);
-      const sx = cx + (x*ay + dz*by)*k, sy = cy + (y*ax - z*bx)*k;
-      const [tx,anchorY] = endpoints[i];
-      const ty = anchorY + (i ? 42 : -42)*spread;
-      c.globalAlpha = .26;
-      c.beginPath(); c.moveTo(sx,sy); c.lineTo(tx,ty); c.stroke();
-      c.globalAlpha = .8; c.fillRect(sx-1.7,sy-1.7,3.4,3.4);
-    });
-    c.globalAlpha = 1;
-  }
-  function loop(now) {
-    raf = requestAnimationFrame(loop);
-    if (now + .75 < due) return;
-    const interval = 1000 / levels[tier].fps;
-    due = !due || now - due >= interval ? now + interval : due + interval;
-    const delta = last ? now - last : 0, dt = Math.min(delta, 70) / 1000;
-    last = now;
-    elapsed += dt;
-    blend = Math.min(1, blend + dt / .92);
-    pulse = Math.min(1, pulse + dt / .82);
-    const catchUp = 1 - Math.exp(-dt * (pointerId === null ? 9 : 19));
-    if (pointerId === null) targetY += dt * .125;
-    rx += (targetX-rx) * catchUp;
-    ry += (targetY-ry) * catchUp;
-    hover += ((inside && tier > 0 ? 1 : 0) - hover) * catchUp;
-    const started = performance.now();
-    drawSculpture();
-    sample(delta, performance.now() - started);
-  }
   let finder;
-  function syncLoop() {
-    const blocked = !menu.hidden || gallery.open || !!finder?.dialog.open;
-    journey?.block(blocked);
-    if (paused || !visible || document.hidden || blocked) {
-      cancelAnimationFrame(raf);
-      raf = last = due = 0;
-      resetStats();
-    } else if (!raf) raf = requestAnimationFrame(loop);
+  function syncOverlays() {
+    journey?.block(!menu.hidden || gallery.open || !!finder?.dialog.open);
   }
   function syncMotion() {
     paused = manualPause || reduced.matches;
@@ -542,13 +410,7 @@
     if (paused) {
       delete root.dataset.landingIntro;
       for (const effect of running.values()) effect.cancel();
-      blend = pulse = 1;
-      hover = 0;
-      inside = false;
-      pointerId = null;
-      drawSculpture();
     }
-    syncLoop();
   }
   toggleMotion.onclick = () => {
     manualPause = !manualPause;
@@ -556,8 +418,7 @@
     syncMotion();
   };
   reduced.addEventListener('change', syncMotion);
-  document.addEventListener('visibilitychange', syncLoop);
-  const overlays = new MutationObserver(syncLoop);
+  const overlays = new MutationObserver(syncOverlays);
   overlays.observe(menu, {attributes:true,attributeFilter:['hidden']});
   overlays.observe(gallery, {attributes:true,attributeFilter:['open']});
   const findLink = $('.find-work');
@@ -595,91 +456,11 @@
     if (finder?.dialog.open) finder.dialog.close();
     else openFinder();
   });
-  const sceneContent = {
-    engineering: { descriptor: 'ENGINEERING / FORM, FORCE & FUNCTION', skills: ['CAD', 'Mechanisms', 'Prototyping'], hint: 'A GEAR / IDEAS THAT MOVE THE PHYSICAL WORLD', projects: [
-      { title: 'MonoLyft', meta: 'MECHANICAL DESIGN / GRADE A', href: '/pro/monolyft/' },
-      { title: 'Illuminating the Margins', meta: 'SUSTAINABILITY / GRADE A+', href: '/engineering/illuminating-margins.html' }
-    ] },
-    development: { descriptor: 'DEVELOPMENT / STRUCTURE, LOGIC & CONNECTION', skills: ['React / Vite', 'Firebase', 'Web & Android'], hint: 'A SYSTEM / COMPLEXITY, CONNECTED', projects: [
-      { title: 'FoE-SemApp', meta: 'NATIVE AND CROSS-PLATFORM', href: '/projects/semapp/' },
-      { title: 'The Poet’s Calendar', meta: 'POETRY STUDIO / REACT', href: '/projects/poets-calendar/' }
-    ] },
-    design: { descriptor: 'DESIGN / IDENTITY, PRINT & MOTION', skills: ['Brand identity', 'Editorial', 'Video'], hint: 'A RIBBON / IDEAS GIVEN A VISUAL LIFE', projects: [
-      { title: 'Fractal.X film', meta: 'VISUAL STORYTELLING', href: '#fractalx-film' },
-      { title: 'Visual explorations', meta: 'BRAND / PRINT / DIGITAL', href: '#creative' }
-    ] }
-  };
-  function updateSceneContent(key) {
-    const data = sceneContent[key];
-    $('#sceneDescriptor').textContent = data.descriptor;
-    $('#sceneSkills').replaceChildren(...data.skills.map(text => { const span=document.createElement('span');span.textContent=text;return span; }));
-    $('#sceneHint').textContent = data.hint;
-    ['#sceneProjectOne','#sceneProjectTwo'].forEach((selector,index) => {
-      const link=$(selector), project=data.projects[index];
-      link.href=project.href;
-      link.querySelector('.scene-node-meta').textContent=project.meta;
-      link.querySelector('strong').replaceChildren(document.createTextNode(project.title+' '),Object.assign(document.createElement('span'),{textContent:'↗'}));
-      if(project.href.startsWith('https:')){link.target='_blank';link.rel='noopener';}else{link.removeAttribute('target');link.removeAttribute('rel');}
-    });
-    $('#shapeStatus').textContent = `${key[0].toUpperCase()+key.slice(1)} selected. Explore ${data.projects.map(p=>p.title).join(' and ')}.`;
-  }
-  $$('[data-shape]').forEach(button => button.addEventListener('click', () => {
-    if (current === button.dataset.shape) { if (!paused) pulse = 0; return; }
-    for (const p of points) for (let j = 0; j < 3; j++) p.start[j] = p.pos[j];
-    current = button.dataset.shape;
-    blend = paused ? 1 : 0;
-    $$('[data-shape]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-    updateSceneContent(current);
-    measureLinks();
-    if (!paused) targetY += .45;
-    arrive($('.scene-skillset'), 8);
-    links.forEach((link, i) => arrive(link, 15, i*55 + 50));
-    drawSculpture();
-  }));
-  if (context) {
-    sculpture.addEventListener('pointerdown', e => {
-      if (paused || !e.isPrimary || e.button !== 0) return;
-      pointerId = e.pointerId;
-      travel = 0; lastX = e.clientX; lastY = e.clientY;
-      inside = false;
-      sculpture.setPointerCapture(pointerId);
-    });
-    sculpture.addEventListener('pointermove', e => {
-      if (paused) return;
-      if (pointerId === null) {
-        inside = e.pointerType === 'mouse';
-        cursorX = e.offsetX; cursorY = e.offsetY;
-      } else if (pointerId === e.pointerId) {
-        const dx = e.clientX-lastX, dy = e.clientY-lastY;
-        travel += Math.abs(dx) + Math.abs(dy);
-        targetY += dx*.009;
-        targetX += dy*.009;
-        lastX = e.clientX; lastY = e.clientY;
-      }
-    });
-    sculpture.addEventListener('pointerleave', () => { inside = false; });
-    sculpture.addEventListener('pointerup', e => {
-      if (pointerId === e.pointerId && travel < 6 && !paused) pulse = 0;
-    });
-    sculpture.addEventListener('lostpointercapture', e => {
-      if (pointerId === e.pointerId) pointerId = null;
-    });
-    if ('IntersectionObserver' in window) new IntersectionObserver(([entry]) => {
-      visible = entry.isIntersecting && entry.intersectionRatio >= .14;
-      if (visible) drawSculpture();
-      syncLoop();
-    }, { threshold: [0, .14] }).observe(sculpture);
-    if ('ResizeObserver' in window) {
-      const observer = new ResizeObserver(resize);
-      observer.observe(sculpture);
-      links.forEach(link => observer.observe(link));
-    }
-  }
-  document.addEventListener('mission:theme', () => { paintSky(); drawSculpture(); });
-  addEventListener('resize', resize);
+  document.addEventListener('mission:theme', paintSky);
+  addEventListener('resize', () => { if (stars.width !== innerWidth || innerHeight > stars.height) paintSky(); });
+  paintSky();
   chooseQuality();
-  if (sculpture && window.createJourney) journey = window.createJourney({ink, reportLoad:sample});
+  if (window.createJourney && $('#sculpture')) journey = window.createJourney({ ink, reportLoad: sample, onScroll: updateScroll, arrive });
   syncMotion();
-  updateScroll();
   if (!paused && scrollY < 100 && tier > 0) arrive($('.archive-heading h1'), 16);
 })();

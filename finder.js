@@ -2,22 +2,27 @@
 const entries = [
   ['The Poet’s Calendar', 'Flagship · Poetry studio', 'poets-calendar', 'projects/poetry-calendar-small.webp', 'react firebase workbox poetry vision tpc writing app private poem vault library collections drafts editor backup restore share image export cloud sync'],
   ['Deepbolt', 'Engineering game', 'deepbolt', 'projects/deepbolt.webp', 'canvas js javascript pixel art engineering quiz corebreaker six worlds adaptive practice lab crew multiplayer survival exam challenge blitz spaced recall Chalanya Ranaweera'],
-  ['Cozy Dots', 'Ambient clock', 'cozy-dots', 'projects/dots.webp', 'canvas js javascript dot matrix wallpaper'],
+  ['Cozy Dots', 'Ambient clock', 'cozy-dots', 'projects/dots-small.webp', 'canvas js javascript dot matrix wallpaper'],
   ['MonoLyft', 'Mechanical engineering', '/pro/monolyft/', '/pro/monolyft/assets/chair.webp', 'chair spring cad prototype'],
   ['FoE-SemApp', 'Flagship · Campus app', 'semapp', 'projects/sem.webp', 'react vite firebase capacitor timetable android'],
   ['Illuminating the Margins', 'Solar engineering', '/engineering/illuminating-margins.html', '', 'sustainability energy lighting'],
   ['BitPaint', 'Pixel art', 'bitpaint', 'projects/bitpaint.webp', 'canvas js javascript paint drawing'],
-  ['CozyClock V02', 'Clock', 'cozyclock-v2', 'pro2.png', 'css html javascript js timer'],
+  ['CozyClock V02', 'Clock', 'cozyclock-v2', 'pro2-small.webp', 'css html javascript js timer'],
   ['Scrapbook Cutout Shop', 'Typography', 'scrapbook', 'projects/scrap.webp', 'canvas js javascript png export scrapcut Chalanya Ranaweera'],
   ['Cutout Word Randomizer', 'Typography', 'cutout-randomizer', 'projects/cutout.webp', 'canvas js javascript ransomizer ranzomizer Chalanya Ranaweera'],
   ['Study Timer', 'Reading tool', 'study-timer', 'pro3.png', 'js javascript countdown'],
   ['Page Goal Timer', 'Reading tool', 'page-goal', 'pro6.png', 'css js javascript countdown'],
-  ['CalendarClock', 'Clock', 'calendarclock', 'pro4.png', 'google calendar html javascript js'],
+  ['CalendarClock', 'Clock', 'calendarclock', 'pro4-small.webp', 'google calendar html javascript js'],
   ['CozyClock V01', 'Clock', 'cozyclock-v1', 'pro5.png', 'css javascript js timer'],
   ['Countries Explorer', 'Geography', 'countries', 'pro7.png', 'next.js react rest api'],
   ['Spicetify Bloom', 'Creator · 680 GitHub stars', 'bloom', 'projects/bloom-small.webp', 'spotify css theme fluent design javascript developer github 680 stars open source lyrics'],
   ['Fractal.X', 'Open source', 'fractalx', 'projects/fractalx.webp', 'fractalx.org design visual identity motion interface film']
 ];
+
+// Projects added in projects.js come first.
+await import('./projects.js').catch(() => {});
+await import('./project-cards.js');
+entries.unshift(...window.portfolio.map(p => [p.title,p.type,p.href,p.image,[p.category,p.summary,p.keywords,p.concept?.name,...p.tools].join(' ')]));
 
 const normalize = text => text.toLowerCase().replace(/[^a-z0-9]/g, '');
 export function createFinder(animate) {
@@ -60,7 +65,7 @@ export function createFinder(animate) {
     art.querySelector('small').textContent = category;
     image.hidden = !src;
     art.querySelector('span').hidden = !!src;
-    if (src) image.src = src.startsWith('/') ? src : '/img/' + src;
+    if (src) image.src = /^(\/|https?:)/.test(src) ? src : '/img/' + src;
     animate(art, [{opacity:.5, transform:'translateY(5px)'},{opacity:1, transform:'none'}],220);
   }
   const links = entries.map(([title,category,path,,tags],i) => {

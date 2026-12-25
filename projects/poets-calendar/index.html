@@ -13,7 +13,7 @@
     <meta property="og:description" content="A private poetry studio where you can revise a poem, keep its backstory and choose what to share.">
     <meta property="og:image" content="https://nimaat.top/img/projects/poetry-calendar.webp">
     <meta property="og:url" content="https://nimaat.top/projects/poets-calendar/">
-    <link rel="icon" href="/img/favicon.png">
+    <link rel="icon" href="/img/favicon-64.png" type="image/png">
     <link rel="preload" href="/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/mission.css">
     <link rel="stylesheet" href="/theme.css">
@@ -29,7 +29,6 @@
     <header class="site-nav">
       <a class="wordmark" href="/" aria-label="NK. Nimsandu Kottage home">NK<span>.</span>
       </a>
-      <a class="nav-coordinate" href="/#home">EARTH / SRI LANKA</a>
       <nav aria-label="Main navigation">
 <a href="/#about">About</a><a href="/#engineering">Engineering</a><a href="/work.html" aria-current="location">Software</a><a href="/#opensource">Open source</a><a href="/#creative">Creative</a>
 </nav>
@@ -60,16 +59,16 @@
       </a><a href="/#contact">Contact <span>06</span>
       </a><a href="/rates.html">Rates &amp; policies ↗</a>
 </nav>
-    <main id="main-content" class="study long-study" data-chapter="CASE STUDY / 04">
-      <div class="study-bar"><a class="text-link" href="/work.html">← Project archive</a><span class="eyebrow">CASE STUDY / 04</span></div>
+    <main id="main-content" class="study long-study">
+      <div class="study-bar"><a class="text-link" href="/work.html">← Project archive</a></div>
       <nav class="study-jumps" aria-label="In this case study">
-        <a href="#why">01 <span>Why</span></a>
-        <a href="#implementation">02 <span>The vault</span></a>
-        <a href="#try">03 <span>Try it</span></a>
+        <a href="#why"><span>Why</span></a>
+        <a href="#implementation"><span>The vault</span></a>
+        <a href="#try"><span>Try it</span></a>
       </nav>
       <section class="study-cover">
         <div>
-          <p class="eyebrow">Flagship / Poetry studio · 29 March 2025</p>
+          <p class="eyebrow">Poetry studio · 29 March 2025</p>
           <h1>The Poet’s <em>Calendar.</em></h1>
           <p class="study-lead">A private poetry studio where you can revise a poem, keep its backstory and choose what to share.</p>
           <p class="study-stack">React · Firestore · Workbox</p>
@@ -107,7 +106,6 @@
         <noscript><p>Enable JavaScript for the poem card demo or <a href="https://tpc.nimaat.top/">visit the app ↗</a>.</p></noscript>
       <section class="lab verse-studio" data-verse aria-label="Poem image example" hidden>
         <div class="lab-intro">
-          <span class="eyebrow">INTERACTIVE EXAMPLE / IMAGE EXPORT</span>
           <h2>Give a line <em>its space.</em></h2>
           <p>Move a line break or change the paper. Download the result to see what a reader gets. This portfolio demo keeps your text in this tab and leaves the backstory out of the image.</p>
           <label>Title<input type="text" maxlength="40" autocomplete="off" spellcheck="false" value="The Platform"></label>
@@ -189,7 +187,6 @@ const additions = backup.poems.filter(poem =&gt;
       </section>
       <section class="lab" data-lab="calendar" hidden>
         <div class="lab-intro">
-          <span class="eyebrow">INTERACTIVE EXAMPLE</span>
           <h2>Turn the <em>page.</em></h2>
           <p>This example holds today at the launch date. Browse another month and watch the grid change while the day card stays put. Try February 2024 to see the extra day.</p>
         </div>
@@ -219,8 +216,8 @@ const additions = backup.poems.filter(poem =&gt;
         </div>
       </section>
       <a class="next-study" href="/projects/cozyclock-v2/">
-        <img src="/img/pro2.png" alt="" width="192" height="120" loading="lazy" decoding="async">
-        <span><small>Next study / 05</small>CozyClock V02</span>
+        <img src="/img/pro2-small.webp" alt="" width="192" height="120" loading="lazy" decoding="async">
+        <span><small>Next study</small>CozyClock V02</span>
         <span aria-hidden="true">→</span>
       </a>
     </main>
@@ -231,9 +228,6 @@ const additions = backup.poems.filter(poem =&gt;
       <a href="#main-content">Back to the beginning ↑</a>
     </footer>
     <div class="mission-status">
-      <span>
-        <i></i> ALL SYSTEMS CURIOUS</span>
-      <span id="chapterStatus">PROJECT / CASE STUDY</span>
       <span class="status-time" data-local-time>COLOMBO / UTC +05:30</span>
       <button id="motionToggle" aria-pressed="false" type="button">Pause motion</button>
     </div>

@@ -62,7 +62,7 @@
   }
   </script>
     <!-- ── FAVICON ────────────────────────────────────────────── -->
-    <link rel="icon" href="/img/favicon.png" type="image/png">
+    <link rel="icon" href="/img/favicon-64.png" type="image/png">
     <!-- ── FONTS ──────────────────────────────────────────────── -->
     <link rel="preload" href="/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/cormorant-italic.woff2" as="font" type="font/woff2" crossorigin>
@@ -81,7 +81,6 @@
     <header class="site-nav">
       <a class="wordmark" href="/" aria-label="NK. Nimsandu Kottage home">NK<span>.</span>
       </a>
-      <a class="nav-coordinate" href="/#home">EARTH / SRI LANKA</a>
       <nav aria-label="Main navigation">
 <a href="/#about">About</a><a href="/#engineering">Engineering</a><a href="#software">Software</a><a href="/#opensource">Open source</a><a href="/#creative">Creative</a>
 </nav>
@@ -113,13 +112,8 @@
       </a><a href="/rates.html">Rates &amp; policies ↗</a>
 </nav>
     <main id="main-content" class="mission-main">
-      <section id="home" class="landing" data-chapter="00 / DEPARTURE">
+      <section id="home" class="landing" data-chapter>
         <canvas class="drift" aria-hidden="true"></canvas>
-        <div class="landing-top">
-          <span>PORTFOLIO / VOL. 03</span>
-          <span>DESIGN × CODE × ENGINEERING</span>
-          <span>6.9271° N / 79.8612° E</span>
-        </div>
         <div class="hero-identity">
           <p class="eyebrow">
             <i class="signal-dot"></i> Available for interesting problems</p>
@@ -131,7 +125,6 @@
             <img src="/img/portrait-1440.webp" width="1920" height="1080"
                  srcset="/img/portrait-880.webp 880w, /img/portrait-1440.webp 1440w, /img/portrait-1920.webp 1920w"
                  sizes="(max-width:760px) 780px, (max-width:1500px) 830px, 940px" alt="Nimsandu Kottage" fetchpriority="high">
-            <span class="portrait-coordinate">01 / THE HUMAN BEHIND THE WORK</span>
           </div>
           <div class="hero-statement">
             <p>Three disciplines.<br>One restless curiosity.</p>
@@ -139,16 +132,10 @@
           </div>
         </div>
         <div class="orbital-lab discipline-map" aria-label="Explore my disciplines">
-          <div class="lab-heading">
-            <span>THREE DISCIPLINES / ONE PRACTICE</span>
-            <span class="lab-live">
-              <i></i> EXPLORE</span>
-          </div>
           <canvas id="sculpture" aria-hidden="true"></canvas>
           <div class="lab-axis axis-x" aria-hidden="true"></div>
           <div class="lab-axis axis-y" aria-hidden="true"></div>
           <div class="scene-skillset">
-            <span class="eyebrow" id="sceneDescriptor">ENGINEERING / FORM, FORCE &amp; FUNCTION</span>
             <div id="sceneSkills">
               <span>CAD</span>
               <span>Mechanisms</span>
@@ -169,11 +156,10 @@
           </a>
           <div class="lab-controls">
             <div class="shape-controls" role="group" aria-label="Explore a discipline">
-              <button data-shape="engineering" aria-pressed="true">01 Engineering</button>
-              <button data-shape="development" aria-pressed="false">02 Development</button>
-              <button data-shape="design" aria-pressed="false">03 Design</button>
+              <button data-shape="engineering" aria-pressed="true">Engineering</button>
+              <button data-shape="development" aria-pressed="false">Development</button>
+              <button data-shape="design" aria-pressed="false">Design</button>
             </div>
-            <span id="sceneHint">A GEAR / IDEAS THAT MOVE THE PHYSICAL WORLD</span>
             <span class="scene-help">DRAG TO ROTATE · TAP TO PULSE</span>
           </div>
           <span class="sr-only" id="shapeStatus" aria-live="polite">Engineering selected. Explore MonoLyft and Illuminating the Margins.</span>
@@ -181,13 +167,11 @@
         <div class="hero-bottom">
           <a class="text-link" href="#about">Begin the exploration <span>↓</span>
           </a>
-          <span>A SMALL CORNER OF A VERY LARGE UNIVERSE.</span>
           <a href="/work.html" class="text-link">Project archive ↗</a>
         </div>
       </section>
-      <section id="about" class="mission-section about-mission" data-chapter="01 / THE HUMAN">
-        <div class="section-kicker">
-          <span>01 / THE HUMAN ELEMENT</span>
+      <section id="about" class="mission-section about-mission" data-chapter>
+        <div class="section-kicker" aria-hidden="true">
           <span class="cross">+</span>
         </div>
         <div class="about-intro">
@@ -198,16 +182,11 @@
             <p class="large-copy">There’s a thread connecting circuits and steel, pixels and physics.</p>
             <p>I’m Nimsandu, reading for a BSc. Engineering (Hons) in Mechanical Engineering at SLIIT. My path started at Ananda College and grew into software, design, ICT workshops, and the craft of building things with people.</p>
             <p>I like problems that don’t fit neatly into one field. The useful ideas often live somewhere in between.</p>
-            <div class="identity-facts">
-              <span>SLIIT / MECHANICAL ENGINEERING UG</span>
-              <span>ANANDA COLLEGE / ALUMNUS</span>
-              <span>SRI LANKA / EARTH</span>
-            </div>
           </div>
         </div>
         <div class="tide" id="ocean" hidden>
           <canvas aria-hidden="true"></canvas>
-          <div aria-hidden="true"><span>01 / WAVE FIELD</span><span>MOVE OR TAP TO MAKE WAVES</span><span>+ &nbsp; <span class="wave-meter">0</span>°</span></div>
+          <div aria-hidden="true">MOVE OR TAP TO MAKE WAVES</div>
         </div>
         <div class="institution-grid" aria-label="Education and background">
           <div class="institution-card">
@@ -215,9 +194,8 @@
               <img src="/img/st.webp" alt="SLIIT crest" loading="lazy" width="48" height="64">
             </div>
             <div>
-              <span class="eyebrow">CURRENT / MECHANICAL ENGINEERING UG</span>
               <h3>Sri Lanka Institute of<br>Information Technology</h3>
-              <p>BSc. Engineering (Hons)</p>
+              <p>BSc. Engineering (Hons) in Mechanical Engineering</p>
             </div>
           </div>
           <div class="institution-card">
@@ -225,36 +203,32 @@
               <img src="/img/ac.webp" alt="Ananda College crest" loading="lazy" width="48" height="64">
             </div>
             <div>
-              <span class="eyebrow">BACKGROUND / ALUMNUS</span>
               <h3>Ananda College</h3>
-              <p>ICT Society · Workshops · Leadership</p>
+              <p>Alumnus · ICT Society · Workshops · Leadership</p>
             </div>
           </div>
         </div>
         <div class="discipline-console reveal">
           <div class="discipline-tabs" role="group" aria-label="Explore my disciplines">
             <button data-discipline="engineering" aria-pressed="true">
-              <span>01</span>Engineering <i>↗</i>
+              Engineering <i>↗</i>
             </button>
             <button data-discipline="development" aria-pressed="false">
-              <span>02</span>Development <i>↗</i>
+              Development <i>↗</i>
             </button>
             <button data-discipline="design" aria-pressed="false">
-              <span>03</span>Design <i>↗</i>
+              Design <i>↗</i>
             </button>
           </div>
           <div class="discipline-detail" aria-live="polite">
-            <span class="eyebrow" id="disciplineLabel">MATTER / MOTION / CONSTRAINTS</span>
             <h3 id="disciplineTitle">Understand it.<br>Then build it.</h3>
             <p id="disciplineCopy">Mechanical engineering brings the ideas into the physical world: CAD, materials, mechanisms, and prototypes that have to work beyond the screen.</p>
             <a id="disciplineLink" class="text-link" href="#engineering">Explore engineering ↗</a>
-            <div class="console-reticle" aria-hidden="true">+</div>
           </div>
         </div>
       </section>
-      <section id="engineering" class="mission-section" data-chapter="02 / ENGINEERING">
-        <div class="section-kicker">
-          <span>02 / ENGINEERING MISSIONS</span>
+      <section id="engineering" class="mission-section" data-chapter>
+        <div class="section-kicker" aria-hidden="true">
           <span class="cross">+</span>
         </div>
         <div class="section-heading">
@@ -300,7 +274,6 @@
               <button class="small-control" data-solar-toggle aria-pressed="true">Night mode / switch to day ↔</button>
             </div>
             <div class="engineering-copy">
-              <span class="eyebrow">MISSION 01 / CLEAN ENERGY</span>
               <h3>Illuminating<br>
                 <em>the Margins.</em>
               </h3>
@@ -334,7 +307,6 @@
               <button class="small-control" data-chair-toggle aria-pressed="false">Release the spring ↑</button>
             </div>
             <div class="engineering-copy">
-              <span class="eyebrow">MISSION 02 / ASSISTIVE MECHANICS</span>
               <h3>MonoLyft<em>.</em>
               </h3>
               <p>A spring-powered chair that helps people stand. An ordinary frame, stored mechanical energy, and a simpler route to independence.</p>
@@ -344,9 +316,8 @@
           </article>
         </div>
       </section>
-      <section id="software" class="mission-section" data-chapter="03 / SOFTWARE">
-        <div class="section-kicker">
-          <span>03 / DIGITAL SYSTEMS</span>
+      <section id="software" class="mission-section" data-chapter>
+        <div class="section-kicker" aria-hidden="true">
           <span class="cross">+</span>
         </div>
         <div class="section-heading">
@@ -355,24 +326,23 @@
           </h2>
           <div class="software-links">
             <a class="text-link" href="#showcase">Explore highlights <span>↓</span></a>
-            <a class="text-link" href="/work.html">All 15 projects <span>↗</span></a>
+            <a class="text-link" href="/work.html" data-count="15">All 15 projects <span>↗</span></a>
           </div>
         </div>
         <a class="poet-feature spotlight reveal" id="poets-calendar" href="/projects/poets-calendar/">
           <div class="poet-copy">
-            <span class="eyebrow">FLAGSHIP / 01 &nbsp; · &nbsp; POETRY STUDIO</span>
+            <span class="eyebrow">POETRY STUDIO</span>
             <h3>The Poet’s<br><em>Calendar.</em></h3>
             <p>A private place to write and revise poetry. Keep the story behind each poem, organise your collection and turn a favourite piece into an image to share.</p>
             <span class="poet-action">Inside the writing studio <span>→</span></span>
           </div>
           <div class="poet-window">
             <span class="image-reveal" style="--image-preview:url(data:image/webp;base64,UklGRt4AAABXRUJQVlA4INIAAABQBgCdASocABEAPsFOoEqnpCMhsAgA8BgJbACdMoR/dwQ8B5dHQzsABWABaR/i8vOR0td+eFinXa5igAD3J68thHoFcB5PBebsyDemMt+91XKslJdfuhfmBa/6c4Xa05Zt7nk4X5vSoaQH8qXvdMxWDezsFtrwFiA5Uh8LUFpnwRrEULGafibDEGgQZ8cm64gyx+k3HpDDythqs5jB4XA/FrwiBL63OvtQhx4kON/FO+u9ixtp313sTcdMpbmDGah0bzWdFy8az3vY9kHPhKDSQAA=)"><img src="/img/projects/poetry-calendar-small.webp" srcset="/img/projects/poetry-calendar-small.webp 830w, /img/projects/poetry-calendar.webp 1540w" sizes="(max-width:760px) 90vw, 48vw" data-shot="shot-poets-calendar" alt="The illustrated calendar on launch day, 29 March 2025, framed by orange flowers" width="830" height="518" loading="lazy" decoding="async"></span>
-            <span>LAUNCH DAY &nbsp; / &nbsp; 29 MAR 2025</span>
           </div>
         </a>
         <article class="semapp-mission spotlight reveal">
           <div class="semapp-content">
-            <span class="eyebrow">FLAGSHIP / 02 &nbsp; · &nbsp; MOBILE + WEB</span>
+            <span class="eyebrow">MOBILE + WEB</span>
             <h3><img class="project-icon" src="/img/projects/semapp.png" alt="" width="28" height="28" loading="lazy">FoE-SemApp<em>.</em>
             </h3>
             <p class="large-copy">One system.<br>Everywhere you are.</p>
@@ -388,7 +358,6 @@
             </a>
           </div>
           <div class="semapp-display tilt-surface">
-            <span class="display-coordinate">CROSS-PLATFORM / CONNECTED</span>
             <div class="display-orbit" aria-hidden="true"></div>
             <a class="phone" href="/projects/semapp/" aria-label="Read the FoE-SemApp case study">
               <span class="image-reveal" style="--image-preview:url(data:image/webp;base64,UklGRkgAAABXRUJQVlA4IDwAAACQAwCdASoNABwAPsFOoksnpCMhsAgA8BgJaQAAW8u+qfT5gHoAAP7yssp2KybfISNq/hnuAnPvZpn8QAA=)"><img src="/img/projects/sem.webp" data-shot="shot-semapp" alt="FoE-SemApp mobile welcome screen with invite and sign-in options" loading="lazy" decoding="async" width="780" height="1688"></span>
@@ -398,7 +367,6 @@
         <div id="showcase" class="showcase" role="region" aria-label="Selected software">
           <div class="showcase-stage">
             <div class="reel-bar" hidden>
-              <span>SELECTED SOFTWARE</span>
               <span class="reel-instruction">SCROLL OR DRAG TO EXPLORE</span>
               <a href="#all-projects">Skip to all projects ↓</a>
             </div>
@@ -406,7 +374,7 @@
               <div class="selected-software" id="project-track">
                 <article class="software-tile spotlight" data-label="Deepbolt">
                   <div>
-                    <span class="eyebrow">01 / ENGINEERING GAME</span>
+                    <span class="eyebrow">ENGINEERING GAME</span>
                     <h3><img class="project-icon" src="/img/projects/bolt.png" alt="" width="28" height="28" loading="lazy">Deepbolt <span>↗</span></h3>
                     <p>Explore six worlds through engineering questions. Drill solo, practise missed answers or keep a reactor running with friends.</p>
                     <a class="study-link" href="/projects/deepbolt/" aria-label="Read the case study for Deepbolt">Read the case study <span>↗</span></a>
@@ -416,16 +384,16 @@
                 </article>
                 <article class="software-tile spotlight" data-label="Cozy Dots">
                   <div>
-                    <span class="eyebrow">02 / AMBIENT CLOCK</span>
+                    <span class="eyebrow">AMBIENT CLOCK</span>
                     <h3><img class="project-icon" src="/dots/favicon.svg" alt="" width="28" height="28" loading="lazy">Cozy Dots <span>↗</span></h3>
                     <p>A clock made of glowing dots. Swipe between five scenes, from a sunset bridge to a rainforest.</p>
                     <a class="study-link" href="/projects/cozy-dots/" aria-label="Read the case study for Cozy Dots">Read the case study <span>↗</span></a>
                   </div>
-                  <div class="frame"><div><span class="image-reveal" style="--image-preview:url(data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAABwBQCdASocABIAPsFWoEunpKMhsBgIAPAYCWUAs4d6wEy2f7ZgLnzZmj/jgxJRyDffrnngAP70JeiFoHj0HUXe0AKiJ1BFPRni8+zaFAXmuuv+n1b8+mYEAgHZOrZDu1ObHkqxqaW8p6lpfi0EK+dJIUDJk25wAAA=)"><img src="/img/projects/dots.webp" data-shot="shot-cozy-dots" alt="Dot-matrix clock above the bridge at sunset" loading="lazy" decoding="async" width="1050" height="660"></span></div></div>
+                  <div class="frame"><div><span class="image-reveal" style="--image-preview:url(data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAABwBQCdASocABIAPsFWoEunpKMhsBgIAPAYCWUAs4d6wEy2f7ZgLnzZmj/jgxJRyDffrnngAP70JeiFoHj0HUXe0AKiJ1BFPRni8+zaFAXmuuv+n1b8+mYEAgHZOrZDu1ObHkqxqaW8p6lpfi0EK+dJIUDJk25wAAA=)"><img src="/img/projects/dots-small.webp" data-shot="shot-cozy-dots" alt="Dot-matrix clock above the bridge at sunset" loading="lazy" decoding="async" width="1050" height="660"></span></div></div>
                 </article>
                 <article class="software-tile spotlight long-title" data-label="Scrapbook">
                   <div>
-                    <span class="eyebrow">03 / PAPER COLLAGE</span>
+                    <span class="eyebrow">PAPER COLLAGE</span>
                     <h3><svg class="project-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm0 10a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM8 9l13 11M8 15 21 4"/></svg>Scrapbook Cutout Shop <span>↗</span></h3>
                     <p>Turn a word into pastel scraps, then add a strip of tape or change the page behind it.</p>
                     <a class="study-link" href="/projects/scrapbook/" aria-label="Read the case study for Scrapbook Cutout Shop">Read the case study <span>↗</span></a>
@@ -435,7 +403,7 @@
                 </article>
                 <article class="software-tile spotlight long-title" data-label="Randomizer">
                   <div>
-                    <span class="eyebrow">04 / MAGAZINE TYPE</span>
+                    <span class="eyebrow">MAGAZINE TYPE</span>
                     <h3><svg class="project-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V4h18v3M12 4v16M8 20h8"/></svg>Cutout Word Randomizer <span>↗</span></h3>
                     <p>Shuffle a headline into a mix of newspaper clippings. Tap a single piece to cut it again.</p>
                     <a class="study-link" href="/projects/cutout-randomizer/" aria-label="Read the case study for Cutout Word Randomizer">Read the case study <span>↗</span></a>
@@ -445,7 +413,7 @@
                 </article>
                 <article class="software-tile spotlight" data-label="BitPaint">
                   <div>
-                    <span class="eyebrow">05 / BROWSER EXPERIMENT</span>
+                    <span class="eyebrow">BROWSER EXPERIMENT</span>
                     <h3><svg class="project-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h13v5h5v8h-5v5H3V3Zm4 4h4v4H7zM7 16h1m4 0h1"/></svg>BitPaint <span>↗</span></h3>
                     <p>One bit. A blank canvas. An unreasonable number of possibilities.</p>
                     <a class="study-link" href="/projects/bitpaint/" aria-label="Read the case study for BitPaint">Read the case study <span>↗</span></a>
@@ -454,15 +422,14 @@
                 </article>
                 <article class="software-tile spotlight archive-slide" id="all-projects" data-label="All projects">
                   <div>
-                    <span class="eyebrow">06 / SOFTWARE ARCHIVE</span>
                     <h3><svg class="project-icon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z"/></svg>All projects <span>↗</span></h3>
                     <p>Browse the apps, open-source work and experiments. Filter by category or open a preview.</p>
-                    <a class="study-link" href="/work.html#project-index" aria-label="View all 15 projects">View all 15 projects <span>↗</span></a>
+                    <a class="study-link" href="/work.html#project-index" aria-label="View all 15 projects" data-count="15">View all 15 projects <span>↗</span></a>
                   </div>
                   <div class="archive-stack" aria-hidden="true">
                     <img src="/img/pro7.png" alt="" loading="lazy">
-                    <img src="/img/pro2.png" alt="" loading="lazy">
-                    <img src="/img/pro4.png" alt="" loading="lazy">
+                    <img src="/img/pro2-small.webp" alt="" loading="lazy">
+                    <img src="/img/pro4-small.webp" alt="" loading="lazy">
                   </div>
                 </article>
               </div>
@@ -475,9 +442,8 @@
           </div>
         </div>
       </section>
-      <section id="opensource" class="mission-section open-mission" data-chapter="04 / OPEN SOURCE">
-        <div class="section-kicker">
-          <span>04 / OPEN TRANSMISSIONS</span>
+      <section id="opensource" class="mission-section open-mission" data-chapter>
+        <div class="section-kicker" aria-hidden="true">
           <span class="cross">+</span>
         </div>
         <div class="section-heading">
@@ -489,7 +455,7 @@
         <div class="transmission-list">
           <article class="bloom-feature spotlight reveal" id="bloom">
             <div class="bloom-copy">
-              <span class="eyebrow">Open source flagship · Creator &amp; developer</span>
+              <span class="eyebrow">Creator &amp; developer</span>
               <h3>Spicetify <em>Bloom.</em></h3>
               <p>I built a Fluent Design theme for Spotify Desktop. Album art sets the mood behind the lyrics, and eight colour schemes give the same player a different feel.</p>
               <a class="project-story" href="/projects/bloom/">Compare the themes <span aria-hidden="true">→</span></a>
@@ -500,7 +466,6 @@
             </div>
           </article>
           <article class="transmission spotlight reveal fractal-project">
-            <span class="transmission-number">02</span>
             <div>
               <span class="eyebrow">Contributor / Digital design</span>
               <h3><a class="project-story" href="/projects/fractalx/">Fractal.X <span aria-hidden="true">→</span></a></h3>
@@ -512,9 +477,8 @@
           </a>
         </div>
       </section>
-      <section id="creative" class="mission-section creative-mission" data-chapter="05 / CREATIVE">
-        <div class="section-kicker">
-          <span>05 / VISUAL EXPLORATIONS</span>
+      <section id="creative" class="mission-section creative-mission" data-chapter>
+        <div class="section-kicker" aria-hidden="true">
           <span class="cross">+</span>
         </div>
         <div class="section-heading">
@@ -526,61 +490,55 @@
         <div class="creative-grid">
           <button class="creative-item reveal" data-lightbox="/img/des1.png" data-caption="Brand Identity">
             <div class="creative-image">
-              <span class="image-reveal" style="--image-preview:url(data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACwBACdASocABwAPrVKnkqnJCMhsAwA4BaJYgC7ABBJF22d4E9ewcRFrf+cXEkgAP5wunfO0vUYdGLMAh+1Pys930wn6+8odiY4r92CUjVrjhh5f6MmkabzE0THhvCdgNifzpMr0abw69ME7bSPYZvOzUzjjAG52JoNNWakAAA=)"><img src="/img/des1.png" alt="Brand Identity by Nimsandu Kottage" loading="lazy" width="270" height="270" decoding="async"></span>
-              <span>EXPAND ↗</span>
+              <span class="image-reveal" style="--image-preview:url(data:image/webp;base64,UklGRooAAABXRUJQVlA4IH4AAACwBACdASocABwAPrVKnkqnJCMhsAwA4BaJYgC7ABBJF22d4E9ewcRFrf+cXEkgAP5wunfO0vUYdGLMAh+1Pys930wn6+8odiY4r92CUjVrjhh5f6MmkabzE0THhvCdgNifzpMr0abw69ME7bSPYZvOzUzjjAG52JoNNWakAAA=)"><img src="/img/des1-small.webp" alt="Brand Identity by Nimsandu Kottage" loading="lazy" width="270" height="270" decoding="async"></span>
             </div>
             <span class="creative-meta">
-              <span>01 / DIGITAL DESIGN</span>
+              <span>DIGITAL DESIGN</span>
               <strong>Brand Identity</strong>
             </span>
           </button>
           <button class="creative-item reveal" data-lightbox="/img/des6.png" data-caption="Poster / Publication">
             <div class="creative-image">
-              <span class="image-reveal" style="--image-preview:url(data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAADQBQCdASocABwAPr1OnUqnJCKhsAwA4BeJbACdOUFWHd9IAAMyl7pmlRlAU5tIsAmjRTwlbg8AAP7sCzUPl0bssTgZkByyf3L1Ml3/OKCkoUu6euH1m3PwHROSuwIG9PaWV1RfRohV8/hTRlqzzjtMmp2xH5eoipWSq8Y7en2tj+1y/32/P/l3eFvHXJPlddHNQn/2oTR3ytuvQL2vbYRxpEalpqCoN6WgcQ+JuJgAAAAA)"><img src="/img/des6.png" alt="Poster / Publication by Nimsandu Kottage" loading="lazy" width="270" height="270" decoding="async"></span>
-              <span>EXPAND ↗</span>
+              <span class="image-reveal" style="--image-preview:url(data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAADQBQCdASocABwAPr1OnUqnJCKhsAwA4BeJbACdOUFWHd9IAAMyl7pmlRlAU5tIsAmjRTwlbg8AAP7sCzUPl0bssTgZkByyf3L1Ml3/OKCkoUu6euH1m3PwHROSuwIG9PaWV1RfRohV8/hTRlqzzjtMmp2xH5eoipWSq8Y7en2tj+1y/32/P/l3eFvHXJPlddHNQn/2oTR3ytuvQL2vbYRxpEalpqCoN6WgcQ+JuJgAAAAA)"><img src="/img/des6-small.webp" alt="Poster / Publication by Nimsandu Kottage" loading="lazy" width="270" height="270" decoding="async"></span>
             </div>
             <span class="creative-meta">
-              <span>02 / PRINT DESIGN</span>
+              <span>PRINT DESIGN</span>
               <strong>Poster / Publication</strong>
             </span>
           </button>
           <button class="creative-item reveal" data-lightbox="/img/des3.jpg" data-caption="Digital Graphics">
             <div class="creative-image">
-              <span class="image-reveal" style="--image-preview:url(data:image/webp;base64,UklGRvIAAABXRUJQVlA4IOYAAAAwBgCdASocABwAPsFQoEqnpKMhsAgA8BgJbACdMzQ/UIMk/uA3RpzkLpVZvtfUROCLO6Kt5vxU0xwAAP799lNLVtTrLljsSI/h7OEWmahDdvTRoN+v2+e4PkSFUbuDzWMWx9iDKYdEYTpizW5iDyBNcFUNSRYiaRlS0FLPf/mQdmClnozNMszm8yl55FKFj6uC4chHCdcgFG2csGDiTV6saZQC7MXTM5dOuSlnbSu0uC1IJ/wPpIi+Qrjx77mYi2bz35qJG/j9QZ7KHs9+GuYQfWui5LP0xJqq4TNiHQCA7w4tHmAAAA==)"><img src="/img/des3.jpg" alt="Digital Graphics by Nimsandu Kottage" loading="lazy" width="1080" height="1080" decoding="async"></span>
-              <span>EXPAND ↗</span>
+              <span class="image-reveal" style="--image-preview:url(data:image/webp;base64,UklGRvIAAABXRUJQVlA4IOYAAAAwBgCdASocABwAPsFQoEqnpKMhsAgA8BgJbACdMzQ/UIMk/uA3RpzkLpVZvtfUROCLO6Kt5vxU0xwAAP799lNLVtTrLljsSI/h7OEWmahDdvTRoN+v2+e4PkSFUbuDzWMWx9iDKYdEYTpizW5iDyBNcFUNSRYiaRlS0FLPf/mQdmClnozNMszm8yl55FKFj6uC4chHCdcgFG2csGDiTV6saZQC7MXTM5dOuSlnbSu0uC1IJ/wPpIi+Qrjx77mYi2bz35qJG/j9QZ7KHs9+GuYQfWui5LP0xJqq4TNiHQCA7w4tHmAAAA==)"><img src="/img/des3-small.webp" alt="Digital Graphics by Nimsandu Kottage" loading="lazy" width="1080" height="1080" decoding="async"></span>
             </div>
             <span class="creative-meta">
-              <span>03 / VISUAL DESIGN</span>
+              <span>VISUAL DESIGN</span>
               <strong>Digital Graphics</strong>
             </span>
           </button>
           <button class="creative-item reveal" data-lightbox="/img/des4.png" data-caption="Collateral">
             <div class="creative-image">
-              <span class="image-reveal" style="--image-preview:url(data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAABQBQCdASocABwAPsFSokunpKMhqA1Q8BgJYwDGBEKKosJlIuu4HPiDNMryBbztj4z4oEAA/vm3pgY2dobIudUMjVG+50QQrsgcwwp8OdkpJN5jjplBVAB3cX01Xff+kAjUfeUlZHxLc7Hn7c3xvkx6nej781w6lX1ZUfh/ZSxbf1bNqEOsb7AzgQvyuWdfTfyepYQWIcSeWum+qiU2k/eW4AA=)"><img src="/img/des4.png" alt="Collateral by Nimsandu Kottage" loading="lazy" width="270" height="270" decoding="async"></span>
-              <span>EXPAND ↗</span>
+              <span class="image-reveal" style="--image-preview:url(data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAABQBQCdASocABwAPsFSokunpKMhqA1Q8BgJYwDGBEKKosJlIuu4HPiDNMryBbztj4z4oEAA/vm3pgY2dobIudUMjVG+50QQrsgcwwp8OdkpJN5jjplBVAB3cX01Xff+kAjUfeUlZHxLc7Hn7c3xvkx6nej781w6lX1ZUfh/ZSxbf1bNqEOsb7AzgQvyuWdfTfyepYQWIcSeWum+qiU2k/eW4AA=)"><img src="/img/des4-small.webp" alt="Collateral by Nimsandu Kottage" loading="lazy" width="270" height="270" decoding="async"></span>
             </div>
             <span class="creative-meta">
-              <span>04 / PRINT DESIGN</span>
+              <span>PRINT DESIGN</span>
               <strong>Collateral</strong>
             </span>
           </button>
           <button class="creative-item reveal" data-lightbox="/img/des2.jpg" data-caption="Info Graphics">
             <div class="creative-image">
-              <span class="image-reveal" style="--image-preview:url(data:image/webp;base64,UklGRvgAAABXRUJQVlA4IOwAAABwBQCdASocABwAPsFapk6npSOiKAgA8BgJQBWAnmwLhXvbPXLdFOo6lVvw83qNppgWLcYAAP5FU8x5/yo4M1Xf1AOc1ZkOmhO7QZQyXlM5zToIlL7X9WzKgcUwdQS2vAo0C9uwVpN3Ui89DT7DEE8WCyqnFD+MxdTE1U7GZhSXTj8OMl/uMchtNSuBO4FpgGXv7sojUqakocMJBv9Or3L6CFgc9mc4WkYz49SPdrehtPmYCwpX38Khg6l3ZTfK8GUm/UBMAwTnTzAqS0nshNybuLzxlC75SsNEu+x/rYz+RhoIBsuE/qAYVPtAAA==)"><img src="/img/des2.jpg" alt="Info Graphics by Nimsandu Kottage" loading="lazy" width="1080" height="1080" decoding="async"></span>
-              <span>EXPAND ↗</span>
+              <span class="image-reveal" style="--image-preview:url(data:image/webp;base64,UklGRvgAAABXRUJQVlA4IOwAAABwBQCdASocABwAPsFapk6npSOiKAgA8BgJQBWAnmwLhXvbPXLdFOo6lVvw83qNppgWLcYAAP5FU8x5/yo4M1Xf1AOc1ZkOmhO7QZQyXlM5zToIlL7X9WzKgcUwdQS2vAo0C9uwVpN3Ui89DT7DEE8WCyqnFD+MxdTE1U7GZhSXTj8OMl/uMchtNSuBO4FpgGXv7sojUqakocMJBv9Or3L6CFgc9mc4WkYz49SPdrehtPmYCwpX38Khg6l3ZTfK8GUm/UBMAwTnTzAqS0nshNybuLzxlC75SsNEu+x/rYz+RhoIBsuE/qAYVPtAAA==)"><img src="/img/des2-small.webp" alt="Info Graphics by Nimsandu Kottage" loading="lazy" width="1080" height="1080" decoding="async"></span>
             </div>
             <span class="creative-meta">
-              <span>05 / DIGITAL DESIGN</span>
+              <span>DIGITAL DESIGN</span>
               <strong>Info Graphics</strong>
             </span>
           </button>
           <button class="creative-item reveal" data-lightbox="/img/des5.png" data-caption="Editorial">
             <div class="creative-image">
               <span class="image-reveal" style="--image-preview:url(data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAABwBQCdASocABwAPrlMnEqnJCKhsAwA4BcJYwC/OFfv3CoVJfQXkVhkMKF35sGJrXAOEGwAAP70mdzOmcmdP/BYj+9FeYmnSCiQVhckZZxn2wDadaGHlxvNuNtzx/0F4bvDxrJGjUg4ipo04WyYuc9L6jPlPPfRzbc/GjrY2cUbgM7WM45Hw0lKlAyAMr/+U/kEv0UzF12Ny5ItpEUscHREc4R7SAZJK+p+UfMdSQn55uHPuIFiajO5eAkqtQAA)"><img src="/img/des5.png" alt="Editorial by Nimsandu Kottage" loading="lazy" width="270" height="270" decoding="async"></span>
-              <span>EXPAND ↗</span>
             </div>
             <span class="creative-meta">
-              <span>06 / PRINT DESIGN</span>
+              <span>PRINT DESIGN</span>
               <strong>Editorial</strong>
             </span>
           </button>
@@ -591,7 +549,6 @@
             <span class="story-play" aria-hidden="true">↗</span>
           </div>
           <div class="story-copy">
-            <span class="eyebrow">MOTION / VISUAL STORYTELLING</span>
             <h3>A story for<br>
               <em>Fractal.X</em>
             </h3>
@@ -613,9 +570,8 @@
           </a>
         </div>
       </section>
-      <section id="contact" class="mission-section contact-mission contact-refined" data-chapter="06 / CONTACT">
-        <div class="section-kicker">
-          <span>06 / THE NEXT CONVERSATION</span>
+      <section id="contact" class="mission-section contact-mission contact-refined" data-chapter>
+        <div class="section-kicker" aria-hidden="true">
           <span class="cross">+</span>
         </div>
         <div class="contact-invitation">
@@ -633,7 +589,6 @@
         </div>
         <div class="contact-mail-panel">
           <a href="mailto:hello@nimaat.top" class="contact-email">
-            <span class="eyebrow">WRITE TO ME</span>
             <span class="email-address">hello@nimaat.top</span>
             <span class="email-arrow" aria-hidden="true">↗</span>
           </a>
@@ -643,19 +598,16 @@
         </div>
         <div class="contact-destinations">
           <a href="https://github.com/nimsandu" target="_blank" rel="noopener">
-            <span class="eyebrow">01 / CODE</span>
             <strong>GitHub <span>↗</span>
             </strong>
             <span>nimsandu</span>
           </a>
           <a href="https://linkedin.com/in/nimsandu" target="_blank" rel="noopener">
-            <span class="eyebrow">02 / CONNECT</span>
             <strong>LinkedIn <span>↗</span>
             </strong>
             <span>Nimsandu Kottage</span>
           </a>
           <a href="/rates.html">
-            <span class="eyebrow">03 / WORK TOGETHER</span>
             <strong>Rates &amp; policies <span>↗</span>
             </strong>
             <span>Before we begin</span>
@@ -672,9 +624,6 @@
       <a href="#main-content">Back to the beginning ↑</a>
     </footer>
     <div class="mission-status">
-      <span>
-        <i></i> ALL SYSTEMS CURIOUS</span>
-      <span id="chapterStatus">00 / DEPARTURE</span>
       <span class="status-time" data-local-time>COLOMBO / UTC +05:30</span>
       <button id="motionToggle" aria-pressed="false" type="button">Pause motion</button>
     </div>
@@ -684,6 +633,9 @@
       <p></p>
     </dialog>
     <script src="/mission-config.js" defer></script>
+    <script src="/projects.js" defer></script>
+    <script src="/project-cards.js" defer></script>
+    <script src="/scenes.js" defer></script>
     <script src="/journey.js" defer></script>
     <script src="/mission.js" defer></script>
   </body>

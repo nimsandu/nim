@@ -179,3 +179,5 @@ body:has(.study-mobile) .gallery-dialog img { height:68svh; }
 
 .study-cover:has(.concept) .study-stack { margin-bottom:2px; }
 .study-cover .concept { margin-bottom:20px; font-size:15px; }
+
+.study-lead + .study-actions { margin-top:28px; }

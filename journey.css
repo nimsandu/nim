@@ -7,10 +7,9 @@
   height:61%;
   pointer-events:none;
 }
-.landing-top { position:relative; }
 /* Start on the first styled frame, before the main scripts initialise. */
 @media (prefers-reduced-motion:no-preference) {
-  [data-landing-intro] #home :is(.landing-top > span,.hero-identity > .eyebrow,.hero-identity h1 > *, .hero-statement > *) {
+  [data-landing-intro] #home :is(.hero-identity > .eyebrow,.hero-identity h1 > *, .hero-statement > *) {
     animation:landing-arrival var(--intro-duration,680ms) cubic-bezier(.2,.72,.3,1)
       var(--intro-delay,0ms) backwards;
   }
@@ -22,7 +21,7 @@
   [data-landing-intro="gentle"] #home {
     --intro-duration:240ms;
   }
-  [data-landing-intro="gentle"] #home :is(.landing-top > span,.hero-identity > .eyebrow,.hero-identity h1 > *, .hero-statement > *) {
+  [data-landing-intro="gentle"] #home :is(.hero-identity > .eyebrow,.hero-identity h1 > *, .hero-statement > *) {
     animation-name:landing-fade;
     animation-delay:0ms;
   }
@@ -37,11 +36,6 @@
   to { opacity:1; }
 }
 
-#home .hero-portrait { translate:var(--look-x,0px) calc(var(--depth-y,0px) + var(--look-y,0px)); }
-#home .hero-identity h1 { translate:0 var(--name-y,0px); }
-#home .hero-statement { translate:0 var(--copy-y,0px); }
-#home .scene-project-one { translate:0 var(--node-y,0px); }
-#home .scene-project-two { translate:0 calc(-1 * var(--node-y,0px)); }
 #home .scene-project { background:color-mix(in srgb,var(--space) 94%,transparent); }
 .tide { position:relative; margin:-30px 0 70px; }
 .tide canvas {
@@ -60,16 +54,6 @@
   letter-spacing:.075em;
 }
 .tide>div { padding-top:12px; border-top:1px solid var(--line); }
-.tide>div::before {
-  content:"";
-  background:var(--text);
-  height:5px;
-  width:1px;
-  position:absolute;
-  left:var(--needle,50%);
-  margin-top:-42px;
-}
-.tide>div>span:last-child { min-width:100px; text-align:right; }
 .signature p { font-size:13px; line-height:1.8; }
 .signature canvas {
   width:min(100%,400px);
@@ -81,21 +65,19 @@
 @media (min-width:761px) {
   .creative-grid { padding-block:36px; }
   .creative-grid + .story-feature { margin-top:58px; }
-  .js-motion .creative-item { translate:0 var(--float-y,0px); }
   .hero-identity h1,.hero-portrait,.hero-statement { transform-origin:left center; }
 }
 @media (max-width:760px) {
   .drift { top:11%; height:39%; }
   .tide { margin:-15px 0 36px; }
   .tide>div { font-size:8px; }
-  .tide>div>span:first-child { display:none; }
   .signature { display:flex; flex-direction:column-reverse; gap:14px; }
   .signature canvas:not([hidden]) { height:145px; margin:0; }
 }
 .js-motion .section-heading>h2 em,.js-motion .about-intro h2 em {
   display:inline-block;
-  translate:var(--line-x,0px) 0;
 }
+.section-kicker { justify-content:flex-end; }
 .js-motion .section-kicker { position:relative; padding-bottom:15px; }
 .js-motion .section-kicker::after {
   content:"";
@@ -107,9 +89,8 @@
   transform-origin:0 50%;
 }
 .js-motion .section-kicker .cross { transform:rotate(var(--cross,0deg)); }
-.js-motion .phone { translate:0 var(--phone-y,0px); }
 .about-intro h2 em,.section-heading h2 em { color:var(--text); }
-.js-motion .story-image img { scale:1.12; translate:0 var(--image-y,0px); }
+.js-motion .story-image img { scale:1.12; }
 .contact-email .email-arrow,.primary-link span,.transmission .big-arrow {
   translate:var(--pull-x,0px) var(--pull-y,0px);
   transition:translate .55s var(--ease),transform .45s var(--ease);
@@ -122,7 +103,7 @@
 .showcase { margin-top:clamp(42px,6vw,100px); }
 .showcase.pinned {
   --stage-h:min(790px,calc(100svh - 136px));
-  --run:clamp(2000px,265vw,4400px);
+  --run:calc(var(--steps,5) * clamp(400px,53vw,880px));
   --hold:clamp(120px,22svh,235px);
   padding-bottom:var(--hold);
   height:calc(var(--stage-h) + var(--run) + var(--hold));
@@ -280,7 +261,7 @@
   .pinned .software-tile>div:first-child { padding-left:2%; }
 }
 @media (max-width:760px) {
-  .showcase.pinned { --stage-h:min(750px,calc(100svh - 123px)); --run:clamp(1580px,470vw,2450px); }
+  .showcase.pinned { --stage-h:min(750px,calc(100svh - 123px)); --run:calc(var(--steps,5) * clamp(316px,94vw,490px)); }
   .pinned .showcase-stage { grid-template-rows:42px minmax(0,1fr) 57px; top:calc((100svh - var(--stage-h)) / 2 + 13px); }
   .reel-instruction { display:none; }
   .reel-bar { font-size:9px; }
@@ -471,7 +452,7 @@
 .bloom-stars small { font:13px var(--mono); letter-spacing:0; }
 .bloom-stars:hover small,.fractal-project .project-story:hover { text-decoration:underline; text-underline-offset:5px; }
 .bloom-stars:focus-visible { outline:2px solid white; outline-offset:5px; }
-.fractal-project { grid-template-columns:40px 1fr auto; }
+.fractal-project { grid-template-columns:1fr auto; }
 .fractal-project p { max-width:54ch; }
 .fractal-site { font:14px var(--mono); }
 @media(max-width:760px) {
@@ -482,9 +463,79 @@
   .bloom-copy { padding:26px; }
   .bloom-copy h3 { margin-block:18px; }
   .bloom-copy .project-story { margin-top:14px; }
-  .fractal-project { grid-template-columns:24px 1fr; gap:12px; }
-  .fractal-site { grid-column:2; }
+  .fractal-project { grid-template-columns:1fr; gap:12px; }
 }
 @media(prefers-reduced-motion:reduce) {
   .bloom-preview img { transition:none; }
+}
+
+/* One thread. The gear pours down the page and becomes the ocean. Fixed, behind every section. */
+.thread {
+  position:fixed;
+  inset:0;
+  width:100%;
+  /* The tallest viewport, so a sliding address bar never stretches the picture. */
+  height:100vh;
+  height:100lvh;
+  z-index:-1;
+  pointer-events:none;
+}
+
+#home .shape-controls button[aria-pressed=false] { background:color-mix(in srgb,var(--space) 94%,transparent); }
+
+/* Home label scale. Fewer labels, none below 10px,#home .eyebrow,#home .scene-node-meta,#home .scene-help,#home #sceneSkills span,.section-kicker,.card-topline,.engineering-visual .small-control,.institution-card .eyebrow,.discipline-detail .eyebrow,.poet-copy .eyebrow,.semapp-content .eyebrow,
+.semapp-content .tag-list span,.software-tile .eyebrow,.open-mission .eyebrow,
+.creative-meta>span,.story-copy .eyebrow,.motion-links a>span:not(.image-reveal),.motion-links a i,
+.contact-mission .eyebrow,.contact-mission .copy-email-button,#contact .contact-destinations a>span,
+.site-footer,.site-footer a,.footer-location { font-size:11px; }
+#home .shape-controls button { font-size:11px; }
+#home .hero-statement>span { font-size:12px; max-width:235px; }
+.mission-status { font-size:10px; }
+#home .scene-project { width:max-content; min-width:160px; }
+#home .scene-node-meta { letter-spacing:0; }
+@media(max-width:760px) {
+  #home .eyebrow,#home .scene-node-meta,#home .scene-help,#home #sceneSkills span,#home .shape-controls button,
+  .section-kicker,.card-topline,.institution-card .eyebrow,.tide>div,.poet-window>span:not(.image-reveal),.reel-bar>span,
+  .creative-meta>span,.motion-links a>span:not(.image-reveal),.site-footer,.mission-status,.mission-status button { font-size:10px; }
+  #home .scene-project { width:135px; min-width:0; }
+  .mission-status { letter-spacing:0; }
+  .mission-status>* { white-space:nowrap; }
+  .showcase .software-tile .eyebrow,.site-footer.refined-footer>:is(span,a) { font-size:10px; }
+  #home .hero-bottom .text-link,#home .hero-statement>span { font-size:12px; }
+}
+
+/* The figure owns the left third. The statement stands beside it, never across it. */
+@media(min-width:761px) {
+  #home .hero-portrait { left:-220px; right:55px; }
+}
+/* Past its maximum width the landing no longer reaches the window edge, so fade before its own. */
+@media(min-width:1801px) {
+  #home .hero-portrait img {
+    --edge:calc(220px - var(--gutter));
+    mask-image:linear-gradient(to right,transparent var(--edge),#000 calc(var(--edge) + 190px),#000c 45%,#0003 70%,transparent 94%),linear-gradient(to bottom,transparent,#000 12%,#000 67%,transparent);
+  }
+}
+@media(max-width:760px) {
+  #home .hero-portrait { top:165px; }
+  #home .hero-statement { margin-top:338px; }
+}
+
+/* Many projects: only the current step keeps its name. */
+.crowded .reel-steps { gap:6px; }
+.crowded .reel-steps button { justify-content:center; }
+.crowded .reel-steps button b,.crowded .reel-steps button:not([aria-current=true]) span { display:none; }
+
+/* Without WebGL the disciplines still work. A plain drawn ring stands in for the sculpture. */
+.flat #sculpture,.flat .scene-help { display:none; }
+.flat::before {
+  content:"";
+  position:absolute;
+  left:50%;
+  top:45%;
+  width:min(56%,330px);
+  aspect-ratio:1;
+  border:7px dotted var(--muted);
+  border-radius:50%;
+  opacity:.55;
+  transform:translate(-50%,-50%);
 }

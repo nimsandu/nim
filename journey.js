@@ -1,6 +1,6 @@
 'use strict';
-/* Home scenes share the mission motion settings. Scrolling stays native. */
-window.createJourney = function createJourney({ ink, reportLoad }) {
+/* Homepage motion: the project reel, scroll depth and the single animation loop. Scrolling stays native. */
+window.createJourney = function createJourney({ ink, reportLoad, onScroll, arrive }) {
   const $ = s => document.querySelector(s);
   const $$ = s => [...document.querySelectorAll(s)];
   const clamp = (n,min=0,max=1) => Math.max(min, Math.min(max,n));
@@ -11,6 +11,8 @@ window.createJourney = function createJourney({ ink, reportLoad }) {
   const destinations = slides.map(s => s.querySelector('.study-link'));
   const bar = $('.reel-bar'), controls = $('.reel-controls'), steps = $('.reel-steps');
   const prev = $('.reel-back'), next = $('.reel-next');
+  reel.style.setProperty('--steps',last);
+  reel.classList.toggle('crowded',slides.length>7);
   const mobile = matchMedia('(max-width:760px)');
   const room = matchMedia('(min-height:660px), (min-width:761px) and (min-height:580px)');
   const fine = matchMedia('(pointer:fine) and (hover:hover)');
@@ -165,95 +167,95 @@ window.createJourney = function createJourney({ ink, reportLoad }) {
     moveTrack(scrollY);
   }
 
-  const lineGroups=$$('.section-kicker').map(el=>({el,title:el.parentElement.querySelector('h2')}));
+  /* Scroll depth. Positions are measured when the layout changes, never while scrolling. */
+  const portrait=$('.hero-portrait'), name=$('#home h1'), statement=$('.hero-statement');
+  const nodes=$$('.scene-project'), help=$('.scene-help');
+  const headings=$$('.section-kicker').map(el=>({el,title:el.parentElement.querySelector('h2 em'),top:0}));
   const creative=$$('.creative-item');
-  const gallery=$('.creative-grid'), phone=$('.semapp-display'), film=$('.story-image');
-  const tide=$('.tide'), signature=$('.signature canvas');
-  tide.hidden=signature.hidden=false;
-  const meter=$('.wave-meter');
-  const fields = [$('.drift'),$('.tide canvas'),signature].map((canvas,i)=>({
-    canvas, ctx:canvas.getContext('2d'), id:i, shown:!hasObservers,
-    x:.5, y:.5, tx:.5, ty:.5, force:0, over:false, waves:[], phase:0, scroll:0
-  }));
-  const [sky, sea, mark] = fields;
-  let dissolve=0, tiltX=0, tiltY=0, currentX=0, currentY=0;
-  function scroll() {
-    const y=scrollY, h=innerHeight;
+  const gallery={el:$('.creative-grid')}, phone={el:$('.semapp-display'),part:$('.semapp-display .phone')};
+  const film={el:$('.story-image'),part:$('.story-image img')};
+  const tide=$('.tide'), signature={el:$('.signature canvas')};
+  tide.hidden=signature.el.hidden=false;
+  const scenes=window.createScenes?.({ink,onChange:full=>{ if (full) schedule(); stale=true; wake(); }});
+  if (!scenes) {
+    tide.hidden=signature.el.hidden=true;
+    $('.discipline-map').classList.add('flat');
+  }
+  const ocean={el:$('.tide canvas')};
+  let dissolve=0, lookX=0, lookY=0, view=innerHeight;
+  // Skip writes that would not change anything, so settled elements cost no style work.
+  const written=new WeakMap();
+  function put(el,property,value) {
+    if (!el) return;
+    let last=written.get(el);
+    if (!last) written.set(el,last={});
+    if (last[property]===value) return;
+    last[property]=value;
+    if (value==='') el.style.removeProperty(property);
+    else el.style.setProperty(property,value);
+  }
+  const px=n=>Math.round(n*10)/10+'px';
+  function measureDepth(y) {
+    view=innerHeight;
+    for (const item of [...headings,gallery,phone,film,signature,ocean]) {
+      const box=item.el.getBoundingClientRect();
+      item.top=box.top+y;
+      item.height=box.height;
+    }
+  }
+  function place(y) {
+    const small=mobile.matches, amount=tier ? 1 : .25, depth=clamp(y/(small ? 690 : 800));
+    put(portrait,'translate',px(lookX)+' '+px(depth*(small ? 60 : 115)*amount+lookY));
+    put(name,'translate','0 '+px(-depth*76*amount));
+    put(statement,'translate','0 '+px(-depth*58*amount));
+    dissolve=clamp((y-(small ? 730 : 65))/(small ? 420 : 540))*amount;
+    nodes.forEach((node,i)=>put(node,'translate','0 '+px((i ? 42 : -42)*dissolve)));
+    if (scenes) put(help,'opacity',String(Math.round(clamp(1-scenes.pourAt(y)*7)*100)/100));
+  }
+  function parallax(y) {
     moveTrack(y);
     if (paused) return;
-    // Read geometry together before changing any transforms.
-    const rects=lineGroups.map(({el})=>el.getBoundingClientRect().top);
-    const g=gallery.getBoundingClientRect(), f=film.getBoundingClientRect();
-    const p=phone.getBoundingClientRect(), m=signature.getBoundingClientRect(), s=sea.canvas.getBoundingClientRect();
-    const amount = tier ? 1 : .25;
-    const depth=clamp(y/(mobile.matches?690:800));
-    dissolve=clamp((y - (mobile.matches ? 730 : 65))/(mobile.matches?420:540))*amount;
-    hero.style.setProperty('--depth-y',depth*(mobile.matches?60:115)*amount+'px');
-    hero.style.setProperty('--name-y',-depth*76*amount+'px');
-    hero.style.setProperty('--copy-y',-depth*58*amount+'px');
-    hero.style.setProperty('--node-y',-dissolve*42+'px');
-    sky.scroll=depth;
-    sea.scroll=clamp((h-s.top)/(h+s.height));
-    mark.scroll=clamp((h-m.top)/(h*.48));
-    rects.forEach((top,i) => {
-      const {el,title}=lineGroups[i];
-      if (top < -h || top > h+100) return;
-      const t=clamp((h-top)/(h*.65));
-      el.style.setProperty('--line-size',.05+.95*t);
-      el.style.setProperty('--cross',t*180+'deg');
-      title?.style.setProperty('--line-x',(1-t)*amount*(mobile.matches?12:65)+'px');
-    });
-    if (!mobile.matches && g.top<h+120 && g.bottom>-120) {
-      const phase=clamp((h*.5-g.top-g.height*.5)/(h+g.height),-.5,.5);
-      creative.forEach((el,i) => el.style.setProperty('--float-y',phase*(i%3===1 ? -152 : 80)*amount+'px'));
+    const h=view, small=mobile.matches, amount=tier ? 1 : .25;
+    if (y<h*1.6 || dissolve<1) place(y);
+    if (scenes) {
+      const {sky,sea,mark}=scenes.fields;
+      sky.scroll=clamp(y/(small ? 690 : 800));
+      sea.scroll=clamp((h-ocean.top+y)/(h+ocean.height));
+      mark.scroll=clamp((h-signature.top+y)/(h*.48));
     }
-    if (p.top<h+80 && p.bottom>-80) phone.style.setProperty('--phone-y',
-      clamp((p.top+p.height/2-h/2)/h,-1,1)*amount*50+'px');
-    if (f.top<h+80 && f.bottom>-80) film.style.setProperty('--image-y',
-      clamp((h/2-f.top-f.height/2)/h,-1,1)*amount*17+'px');
-    if (mark.shown && !mark.over && !mark.waves.length) paint(mark);
-    if (!tier && sea.shown) paint(sea);
+    for (const {el,title,top} of headings) {
+      const at=top-y;
+      if (at < -h || at > h+100) continue;
+      const t=clamp((h-at)/(h*.65));
+      put(el,'--line-size',String(Math.round((.05+.95*t)*1e3)/1e3));
+      put(el,'--cross',Math.round(t*180)+'deg');
+      put(title,'translate',px((1-t)*amount*(small ? 12 : 65))+' 0');
+    }
+    const g=gallery.top-y;
+    if (!small && g<h+120 && g+gallery.height>-120) {
+      const phase=clamp((h*.5-g-gallery.height*.5)/(h+gallery.height),-.5,.5);
+      creative.forEach((el,i)=>put(el,'translate','0 '+px(phase*(i%3===1 ? -152 : 80)*amount)));
+    }
+    for (const [item,reach] of [[phone,50],[film,-17]]) {
+      const at=item.top-y;
+      if (at<h+80 && at+item.height>-80) put(item.part,'translate','0 '+px(clamp((at+item.height/2-h/2)/h,-1,1)*amount*reach));
+    }
+  }
+  function settle() {
+    for (const el of [portrait,name,statement,...nodes,phone.part,film.part,...creative,...headings.map(({title})=>title)]) put(el,'translate','');
+    put(help,'opacity','');
+    lookX=lookY=dissolve=0;
   }
 
-  function pointer(field,el) {
-    function move(e) {
-      if (paused || !tier) return;
-      const box=field.canvas.getBoundingClientRect();
-      field.tx=clamp((e.clientX-box.left)/box.width);
-      field.ty=clamp((e.clientY-box.top)/box.height);
-      field.over=true;
-      sync();
-      if (field===sky && fine.matches) {
-        tiltX=(field.tx-.5)*19;
-        tiltY=(field.ty-.5)*15;
-      }
-    }
-    function leave() {
-      field.over=false;
-      if (field===sky) tiltX=tiltY=0;
-    }
-    el.addEventListener('pointermove',move,{passive:true});
-    el.addEventListener('pointerdown',e=>{
-      if (paused || !tier) return;
-      move(e);
-      field.waves.push({x:field.tx,y:field.ty,t:0});
-      if (field.waves.length>3) field.waves.shift();
-    },{passive:true});
-    el.addEventListener('pointerleave',leave);
-    el.addEventListener('pointercancel',leave);
-    el.addEventListener('pointerup',e=>{if (e.pointerType!=='mouse') leave();});
-  }
-  pointer(sky,hero);
-  pointer(sea,sea.canvas);
-  pointer(mark,signature);
-  $$('.primary-link,.contact-email,.transmission').forEach(link=>{
-    const arrow=link.querySelector('.big-arrow,.email-arrow,span');
+  $$('.primary-link,.contact-email').forEach(link=>{
+    const arrow=link.querySelector('.email-arrow,span');
     if (!arrow) return;
+    let box;
+    link.addEventListener('pointerenter',()=>{ box=link.getBoundingClientRect(); });
     link.addEventListener('pointermove',e=>{
-      if (!fine.matches || paused || !tier) return;
-      const r=link.getBoundingClientRect();
-      arrow.style.setProperty('--pull-x',((e.clientX-r.left)/r.width-.5)*18+'px');
-      arrow.style.setProperty('--pull-y',((e.clientY-r.top)/r.height-.5)*16+'px');
+      if (!box || !fine.matches || paused || !tier) return;
+      arrow.style.setProperty('--pull-x',((e.clientX-box.left)/box.width-.5)*18+'px');
+      arrow.style.setProperty('--pull-y',((e.clientY-box.top)/box.height-.5)*16+'px');
     },{passive:true});
     link.addEventListener('pointerleave',()=>{
       arrow.style.removeProperty('--pull-x');
@@ -261,257 +263,105 @@ window.createJourney = function createJourney({ ink, reportLoad }) {
     });
   });
 
-  // Sample a tapering, twisted ribbon. Dots travel along the curves independently.
-  const seeds=[];
-  let seed=318;
-  function random() { seed=(seed*16807)%2147483647; return seed/2147483647; }
-  for (let i=0;i<1350;i++) seeds.push({t:random(),r:random()*2-1,z:random(),a:random()*tau});
-  function ribbon(field) {
-    const {ctx:c,w,h,phase:t,x,y,force,scroll}=field;
-    const count=tier===2 ? 1350 : 720;
-    const small=mobile.matches;
-    const bend=(y-.5)*force*.24;
-    const gain=small ? .85 : 1;
-    // Fine contour lines make the wind visible between the moving points.
-    c.strokeStyle=ink();
-    c.lineWidth=.68;
-    const lines=tier===2 ? 11 : 5;
-    for (let line=0;line<lines;line++) {
-      const v=line/(lines-1)-.5;
-      c.globalAlpha=(.145-.15*Math.abs(v))*gain;
-      c.beginPath();
-      for (let j=0;j<=100;j++) {
-        const u=j/100;
-        const angle=u*9+t*.46+v*.85;
-        const center=.56+.14*Math.sin(u*6.5+t*.35)+.058*Math.cos(u*10-t*.5)-scroll*.18;
-        let px=u*w,py=h*(center+.115*(v*Math.sin(angle)+.56*Math.cos(angle))+bend*Math.cos((u-x)*6));
-        const dx=px-x*w,dy=py-y*h;
-        const push=Math.max(0,1-(dx*dx+dy*dy)/20000)*force;
-        px+=dy*push*.95;
-        py-=dx*push*.95;
-        c.lineTo(px,py);
-      }
-      c.stroke();
-    }
-    for (let i=0;i<count;i++) {
-      const p=seeds[i];
-      const u=(p.t+t*(.018+p.z*.017)+scroll*.18)%1;
-      const angle=u*9+t*.46+p.r*.85;
-      const spread=.055+p.z*.102;
-      let px=u*w;
-      const center=.56+.14*Math.sin(u*6.5+t*.35)+.058*Math.cos(u*10-t*.5)-scroll*.18;
-      let py=(center + spread*(p.r*Math.sin(angle)+.56*Math.cos(angle))
-        +.14*Math.pow(p.z,6)*Math.sin(p.a+angle)+bend*Math.cos((u-x)*6))*h;
-      const dx=px-x*w,dy=py-y*h;
-      const push=Math.max(0,1-(dx*dx+dy*dy)/20000)*force;
-      px+=dy*push*.95;
-      py-=dx*push*.95;
-      for (const wave of field.waves) {
-        const d=Math.hypot(px-wave.x*w,py-wave.y*h);
-        py+=Math.max(0,1-Math.abs(d-wave.t*360)/48)*30*(1-wave.t);
-      }
-      const size=.7+1.32*p.z;
-      c.globalAlpha=(.12+.54*p.z)*Math.sin(u*Math.PI)*gain;
-      c.fillRect(px,py,size,size);
-    }
-    if (!small && (Math.abs(currentX-tiltX)>.02 || Math.abs(currentY-tiltY)>.02)) {
-      currentX+=(tiltX-currentX)*.15;
-      currentY+=(tiltY-currentY)*.15;
-      hero.style.setProperty('--look-x',currentX+'px');
-      hero.style.setProperty('--look-y',currentY+'px');
-    }
-  }
-
-  // A perspective grid of travelling waves. Each tap emits a short radial wave.
-  function ocean(field) {
-    const {ctx:c,w,h,phase:t,x,y,force,scroll}=field;
-    const rows=[16,24,33][tier], cols=Math.min([94,148,205][tier],Math.round(w/4));
-    const cycle=t*.8+scroll*4.6;
-    const near=h*.42;
-    const waves=field.waves;
-    const cursorX=w*x, cursorY=h*y;
-    const swell=Math.min(h*.24,72);
-    for (let j=0;j<rows;j++) {
-      const v=j/(rows-1);
-      const z=1/(1.75-v);
-      const rz=.3 + .7*v;
-      const base=h*(.24+(z-.57)*.65)+near*(.5-scroll)*.15;
-      const a=v*5-cycle, b=v*7+cycle*.63;
-      const step=w/cols*(.87+z*.34);
-      const shift=Math.sin(v*4+cycle*.24)*22;
-      const radius=.75+v*1.65;
-      const opacity=.15+.73*rz;
-      const roll=(y-.5)*force*(v-.5)*.36;
-      c.globalAlpha=opacity;
-      for (let i=-cols*.56;i<cols*.56;i++) {
-        const u=i/cols;
-        let px=w*.5+i*step+shift;
-        if (px<0 || px>w) continue;
-        const height=(Math.sin(9*u+a)*.63+Math.cos(16*u-b)*.38+Math.sin(u*23+a*.6)*.16);
-        let py=base+swell*(height*rz+roll)+(x-.5)*force*u*32;
-        const dx=px-cursorX, dy=py-cursorY;
-        if (force>.01) {
-          const q=Math.max(0,1-(dx*dx+dy*dy)/24000);
-          py-=q*q*force*swell*.9;
-          px+=dx*q*force*.24;
-        }
-        for (const wave of waves) {
-          const wx=px-wave.x*w,wy=base-wave.y*h;
-          const d=Math.sqrt(wx*wx+wy*wy*2.1)-wave.t*Math.min(w*.75,520);
-          if (Math.abs(d)<98) py+=Math.cos(d*.056)*Math.pow(1-Math.abs(d)/98,2)*(1-wave.t)*swell;
-        }
-        const size=radius*(.82+.22*height);
-        c.fillRect(px,py,size,size);
-      }
-    }
-    const angle=Math.round((.5+(x-.5)*force)*180);
-    if (angle!==field.angle) {
-      field.angle=angle;
-      meter.textContent=String(angle).padStart(3,'0');
-      tide.style.setProperty('--needle',angle/1.8+'%');
-    }
-  }
-
-  // Rasterize the wordmark once. Scroll gathers the scattered points into the letters.
-  let glyph;
-  function sampleGlyph() {
-    const mask=document.createElement('canvas');
-    mask.width=240; mask.height=110;
-    const pen=mask.getContext('2d');
-    pen.font='100px Georgia,serif';
-    pen.textAlign='center';
-    pen.fillText('NK.',120,90);
-    const pixels=pen.getImageData(0,0,240,110).data;
-    glyph=[];
-    for (let y=0;y<110;y+=2) for (let x=0;x<240;x+=2) {
-      if (pixels[(y*240+x)*4+3]>90) glyph.push([x-120,y-55]);
-    }
-  }
-  function wordmark(field) {
-    if (!glyph) sampleGlyph();
-    const {ctx:c,w,h,phase:t,x,y,force,scroll}=field;
-    const scale=Math.min(w/210,h/104);
-    const scattered=paused ? 0 : Math.pow(1-scroll,2);
-    glyph.forEach(([gx,gy],i)=>{
-      const p=seeds[i%seeds.length];
-      let px=w*.5+scale*gx+scattered*w*.54*p.r;
-      let py=h*.5+scale*gy+scattered*h*Math.sin(p.a+t);
-      const dx=px-x*w,dy=py-y*h;
-      const dist=Math.sqrt(dx*dx+dy*dy);
-      let push=force*Math.pow(Math.max(0,1-dist/70),2)*2.5;
-      for (const wave of field.waves) {
-        const d=Math.hypot(px-wave.x*w,py-wave.y*h);
-        push+=Math.max(0,1-Math.abs(d-wave.t*240)/38)*(1-wave.t)*.48;
-      }
-      px+=dx*push; py+=dy*push;
-      const size=scale*(1.1+p.z*.53);
-      c.globalAlpha=.55+.4*p.z;
-      c.fillRect(px,py,size,size);
+  // Each discipline shows its shape, its skills and two projects.
+  const disciplines={
+    engineering:{skills:['CAD','Mechanisms','Prototyping'],projects:[
+      ['MonoLyft','MECHANICAL DESIGN / GRADE A','/pro/monolyft/'],
+      ['Illuminating the Margins','SUSTAINABILITY / GRADE A+','/engineering/illuminating-margins.html']]},
+    development:{skills:['React / Vite','Firebase','Web & Android'],projects:[
+      ['FoE-SemApp','NATIVE AND CROSS-PLATFORM','/projects/semapp/'],
+      ['The Poet’s Calendar','POETRY STUDIO / REACT','/projects/poets-calendar/']]},
+    design:{skills:['Brand identity','Editorial','Video'],projects:[
+      ['Fractal.X film','VISUAL STORYTELLING','#fractalx-film'],
+      ['Visual explorations','BRAND / PRINT / DIGITAL','#creative']]}
+  };
+  const text=(tag,value)=>Object.assign(document.createElement(tag),{textContent:value});
+  let shape='engineering';
+  const shapeButtons=$$('[data-shape]');
+  shapeButtons.forEach(button=>button.addEventListener('click',()=>{
+    if (shape===button.dataset.shape) { scenes?.pulse(); return; }
+    shape=button.dataset.shape;
+    shapeButtons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    const {skills,projects}=disciplines[shape];
+    $('#sceneSkills').replaceChildren(...skills.map(skill=>text('span',skill)));
+    nodes.forEach((link,i)=>{
+      const [title,meta,href]=projects[i];
+      link.href=href;
+      link.querySelector('.scene-node-meta').textContent=meta;
+      link.querySelector('strong').replaceChildren(title+' ',text('span','↗'));
     });
-  }
+    $('#shapeStatus').textContent=button.textContent+' selected. Explore '+projects.map(p=>p[0]).join(' and ')+'.';
+    scenes?.setShape(shape);
+    arrive($('.scene-skillset'),8);
+    nodes.forEach((link,i)=>arrive(link,15,i*55+50));
+  }));
 
-  const renderers=[ribbon,ocean,wordmark];
-  function paint(field) {
-    const {canvas,ctx:c}=field;
-    if (!c || !field.shown) return;
-    if (!field.w) {
-      field.w=canvas.clientWidth; field.h=canvas.clientHeight;
-      if (!field.w || !field.h) return;
-      const ratio=Math.min(devicePixelRatio||1,tier===2 ? 1.55 : 1.15);
-      const w=Math.round(field.w*ratio), h=Math.round(field.h*ratio);
-      if (canvas.width!==w) canvas.width=w;
-      if (canvas.height!==h) canvas.height=h;
-      c.setTransform(ratio,0,0,ratio,0,0);
-    }
-    c.clearRect(0,0,field.w,field.h);
-    c.fillStyle=ink();
-    renderers[field.id](field);
-  }
-  function refresh() { fields.forEach(paint); }
-
-  let frame=0, lastTime=0, nextTime=0, awake=fine.matches;
-  function canAnimate() {
-    return !paused && !blocked && tier>0 && awake && !document.hidden && fields.some(f=>f.shown && (f!==mark || f.over || f.force>.002 || f.waves.length));
-  }
-  function loop(now) {
-    frame=0;
-    if (!canAnimate()) return;
-    const interval=tier===2 ? 1000/30 : 1000/24;
-    if (now>=nextTime-.8) {
-      const dt=Math.min(65,now-lastTime)/1000;
-      const tick=performance.now();
-      fields.forEach(field=>{
-        if (!field.shown) return;
-        field.phase+=dt;
-        field.x+=(field.tx-field.x)*.23;
-        field.y+=(field.ty-field.y)*.23;
-        field.force+=((field.over?1:0)-field.force)*.19;
-        for (const wave of field.waves) wave.t+=dt*.72;
-        if (field.waves[0]?.t>1) field.waves.shift();
-        paint(field);
-      });
-      const cost=performance.now()-tick;
-      if (lastTime && !sky.shown) reportLoad(now-lastTime,cost,interval);
-      lastTime=now;
-      nextTime=nextTime && now-nextTime<interval ? nextTime+interval : now+interval;
-    }
-    if (!frame && canAnimate()) frame=requestAnimationFrame(loop);
-  }
-  function sync() {
-    if (!canAnimate()) {
-      cancelAnimationFrame(frame);
-      frame=lastTime=nextTime=0;
-    } else if (!frame) frame=requestAnimationFrame(loop);
-  }
-  function wake() { awake=true; sync(); }
-  if (!awake) for (const type of ['pointerdown','scroll','keydown']) addEventListener(type,wake,{passive:true,once:true});
-  if (hasObservers) {
-    const observer=new IntersectionObserver(entries=>{
-      for (const entry of entries) {
-        const field=fields.find(f=>f.canvas===entry.target);
-        field.shown=entry.isIntersecting;
-        if (!field.shown) { field.over=false; field.waves.length=0; }
-        else paint(field);
+  /* One loop for the whole page. It follows the display while scrolling, settles to 60 or 30
+     frames a second when idle, and stops when nothing on screen moves. */
+  let request=0, previous=0, drawn=0, seen=-1, stale=true, awake=fine.matches;
+  const animating=()=>!paused && !blocked && awake && !document.hidden && Boolean(scenes?.busy);
+  function tick(now) {
+    request=0;
+    const y=scrollY, moved=y!==seen, running=animating();
+    if (moved) { seen=y; onScroll(y); parallax(y); }
+    if (running && previous) reportLoad(now-previous);
+    const interval=1000/(tier===2 ? 60 : 30);
+    if (moved || stale || (running && now-drawn>=interval-3)) {
+      const all=moved || stale;
+      stale=false;
+      const dt=running && drawn ? Math.min(.065,(now-drawn)/1000) : 0;
+      drawn=now;
+      if (dt && tier && fine.matches && scenes.fields.sky.shown) {
+        const {sky}=scenes.fields, k=1-Math.exp(-dt*4.9);
+        lookX+=((sky.over ? (sky.tx-.5)*19 : 0)-lookX)*k;
+        lookY+=((sky.over ? (sky.ty-.5)*15 : 0)-lookY)*k;
+        place(y);
       }
-      sync();
-    });
-    fields.forEach(f=>observer.observe(f.canvas));
+      scenes?.frame(dt,y,dissolve,all);
+      if (scenes?.waiting) stale=true;
+    }
+    previous=running ? now : 0;
+    if (running || moved || stale) wake();
+    else drawn=0;
   }
-  let pending=0;
+  function wake() { if (!request && !document.hidden) request=requestAnimationFrame(tick); }
+  function rouse() { awake=true; wake(); }
+  if (!awake) for (const type of ['pointerdown','scroll','keydown']) addEventListener(type,rouse,{passive:true,once:true});
+
+  let pending=0, wide=0, tall=0;
   function measure() {
     pending=0;
+    wide=innerWidth; tall=innerHeight;
     measureTrack();
-    for (const f of fields) f.w=0;
-    scroll();
-    refresh();
+    const y=scrollY;
+    measureDepth(y);
+    scenes?.measure(y);
+    seen=-1;
+    stale=true;
+    wake();
   }
   function schedule() { if (!pending) pending=requestAnimationFrame(measure); }
-  addEventListener('resize',schedule);
+  addEventListener('resize',()=>{
+    // A phone's address bar sliding away is not a new layout.
+    if (!fine.matches && innerWidth===wide && Math.abs(innerHeight-tall)<160) return;
+    schedule();
+  });
   addEventListener('pageshow',e=>{
     schedule();
     if (!e.persisted && location.hash==='#all-projects') requestAnimationFrame(()=>seek(last,true));
   });
   addEventListener('hashchange',()=>{ if (location.hash==='#all-projects') seek(last,true); });
   document.fonts?.ready.then(schedule);
-  document.addEventListener('mission:theme',refresh);
-  document.addEventListener('visibilitychange',sync);
-  if ('ResizeObserver' in window) {
-    const resize=new ResizeObserver(schedule);
-    resize.observe($('.semapp-mission'));
-    resize.observe($('.about-intro'));
-  }
+  document.addEventListener('mission:theme',()=>{ stale=true; wake(); });
+  document.addEventListener('visibilitychange',()=>{ previous=drawn=0; wake(); });
+  // Late images or fonts can move everything below them.
+  if ('ResizeObserver' in window) new ResizeObserver(schedule).observe($('main'));
   function mode(level,stop) {
     tier=level;
     paused=stop;
-    if (paused || !tier) {
-      for (const field of fields) {field.over=false;field.force=0;field.waves.length=0;}
-      for (const key of ['look-x','look-y','depth-y','copy-y','name-y','node-y']) hero.style.removeProperty('--'+key);
-      tiltX=tiltY=currentX=currentY=dissolve=0;
-      phone.style.removeProperty('--phone-y');
-      film.style.removeProperty('--image-y');
-    }
+    scenes?.setMode(tier,paused);
+    if (paused) settle();
     measure();
-    sync();
   }
-  return {mode,scroll, get dissolve(){return dissolve;}, block(value){blocked=value; sync();}};
+  return {mode, wake, block(value) { blocked=value; previous=drawn=0; wake(); }};
 };
