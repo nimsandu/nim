@@ -76,9 +76,9 @@ The canvas changes its ink for each palette, including when motion is paused. `t
 
 ## Restored film and closing chapter
 
-The Fractal.X visual-storytelling video is restored with `img/vid1.webp` and its exact original LinkedIn destination from the initial source. The design scene links directly to the film feature. Contact leads with the client portal at `consumer.nimaat.top`, the way to start a project or sign in as a client. Email (with a copy control and readable fallback), GitHub and LinkedIn follow. Rates and policies live in the portal, so nothing links to `rates.html`.
+The Fractal.X visual-storytelling video is restored with `img/vid1.webp` and its exact original LinkedIn destination from the initial source. The design scene links directly to the film feature. Contact leads with the client portal at `consumer.nimaat.top`, the way to start a project or sign in as a client. Email (with a copy control and readable fallback), GitHub and LinkedIn follow. Rates and policies live in the portal, and the old `rates.html` is gone.
 
-Additional validation: automatic theme boundaries (05:59/06:00 and 17:59/18:00 Sri Lankan time), midnight, manual overrides, saved preferences, invalid settings and blocked storage; browser theme changes and persistence across pages; all three discipline-to-project mappings; restored film destination equality against the original source; desktop and 390px mobile layouts. Clipboard copying falls back gracefully when the browser denies access. Rates content and client-ID gate logic remain unchanged.
+Additional validation: automatic theme boundaries (05:59/06:00 and 17:59/18:00 Sri Lankan time), midnight, manual overrides, saved preferences, invalid settings and blocked storage; browser theme changes and persistence across pages; all three discipline-to-project mappings; restored film destination equality against the original source; desktop and 390px mobile layouts. Clipboard copying falls back gracefully when the browser denies access.
 
 ## Identity and MonoLyft correction
 
