@@ -1162,12 +1162,6 @@ p {
   font-size:12px;
 }
 
-.contact-email {
-  font-size:clamp(20px,2.6vw,38px);
-  letter-spacing:-.04em;
-  display:block;
-}
-
 .contact-bottom button {
   font:9px var(--mono);
   padding:8px 0;
@@ -1947,9 +1941,6 @@ p {
     align-items:flex-start;
     flex-direction:column;
     margin:30px 0;
-  }
-  .contact-email {
-    font-size:25px;
   }
   .contact-links {
     gap:18px;

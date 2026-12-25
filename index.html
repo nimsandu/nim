@@ -82,22 +82,17 @@
       <a class="wordmark" href="/" aria-label="NK. Nimsandu Kottage home">NK<span>.</span>
       </a>
       <nav aria-label="Main navigation">
-<a href="/#about">About</a><a href="/#engineering">Engineering</a><a href="#software">Software</a><a href="/#opensource">Open source</a><a href="/#creative">Creative</a>
+<a href="/#about">About</a><a href="/#engineering">Engineering</a><a href="#software">Software</a><a href="/#opensource">Open source</a><a href="/#creative">Creative</a><a href="/#contact">Contact</a>
 </nav>
-      <a class="nav-contact" href="/#contact">Let’s talk <span>↗</span>
-      </a>
       <a class="find-work" href="/work.html" aria-label="Find work" title="Find a project">
         <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
         <span>Find work</span><kbd aria-hidden="true">⌘ K</kbd>
       </a>
-      <label class="theme-picker">
-        <span class="sr-only">Colour theme</span>
-        <select data-theme-select aria-label="Colour theme">
-          <option value="auto">◐ Auto</option>
-          <option value="light">☼ Light</option>
-          <option value="dark">◑ Dark</option>
-        </select>
-      </label>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg class="theme-sun" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1m0-14.2L17 7M7 17l-2.1 2.1"/></svg>
+        <svg class="theme-moon" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.5 14.2A8.8 8.8 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
+      </button>
+      <a class="nav-contact" href="https://consumer.nimaat.top/#request" target="_blank" rel="noopener">Start a project <span>↗</span></a>
       <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu">
         <span></span>
         <span></span>
@@ -109,7 +104,7 @@
       </a><a href="#software">Software <span>03</span>
       </a><a href="/#opensource">Open source <span>04</span></a><a href="/#creative">Creative <span>05</span>
       </a><a href="/#contact">Contact <span>06</span>
-      </a><a href="/rates.html">Rates &amp; policies ↗</a>
+      </a><a href="https://consumer.nimaat.top/#request" target="_blank" rel="noopener">Start a project <span>↗</span></a>
 </nav>
     <main id="main-content" class="mission-main">
       <section id="home" class="landing" data-chapter>
@@ -587,16 +582,27 @@
             <p>A useful idea. A difficult problem.<br>Or something you haven’t quite figured out yet.<br>Let’s see where it goes.</p>
           </div>
         </div>
-        <div class="contact-mail-panel">
-          <a href="mailto:hello@nimaat.top" class="contact-email">
-            <span class="email-address">hello@nimaat.top</span>
-            <span class="email-arrow" aria-hidden="true">↗</span>
+        <div class="start-panel">
+          <a class="start-project" href="https://consumer.nimaat.top/#request" target="_blank" rel="noopener">
+            <strong>Start a project</strong>
+            <span>In my client portal, choose New customer and tell me what you need. I’ll reply with a price.</span>
+            <i aria-hidden="true">↗</i>
           </a>
-          <button class="copy-email-button" data-copy-email type="button">Copy address <span aria-hidden="true">⧉</span>
-          </button>
-          <span class="sr-only" data-copy-status aria-live="polite"></span>
+          <a class="client-sign-in" href="https://consumer.nimaat.top/" target="_blank" rel="noopener">
+            <strong>Already a client?</strong>
+            <span>Sign in for your project status, past deliveries and payments.</span>
+          </a>
         </div>
         <div class="contact-destinations">
+          <div class="contact-mail">
+            <a href="mailto:hello@nimaat.top">
+              <strong>Email <span>↗</span>
+              </strong>
+              <span>hello@nimaat.top</span>
+            </a>
+            <button data-copy-email type="button">Copy address</button>
+            <span class="sr-only" data-copy-status aria-live="polite"></span>
+          </div>
           <a href="https://github.com/nimsandu" target="_blank" rel="noopener">
             <strong>GitHub <span>↗</span>
             </strong>
@@ -606,11 +612,6 @@
             <strong>LinkedIn <span>↗</span>
             </strong>
             <span>Nimsandu Kottage</span>
-          </a>
-          <a href="/rates.html">
-            <strong>Rates &amp; policies <span>↗</span>
-            </strong>
-            <span>Before we begin</span>
           </a>
         </div>
         <a class="contact-support" href="https://buymeacoffee.com/nimsandu" target="_blank" rel="noopener">Enjoy the things I make? <span>Buy me a coffee ↗</span>

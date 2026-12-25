@@ -70,15 +70,15 @@ The report PDF and team photo remain optional additions. The academic grades are
 
 ## Day and night themes
 
-`theme.js` runs before the stylesheet to choose the initial palette without flashing the wrong theme. Auto uses Asia/Colombo time: light from 06:00 inclusive to 18:00 exclusive; dark otherwise. It refreshes once a minute and when the page becomes visible again. Light and Dark override Auto, and the choice persists between pages and visits in local storage. Blocked or invalid storage falls back to Auto. The theme selector is visible on mobile as well as desktop.
+`theme.js` runs before the stylesheet to choose the initial palette without flashing the wrong theme. Auto uses Asia/Colombo time: light from 06:00 inclusive to 18:00 exclusive; dark otherwise. It refreshes once a minute and when the page becomes visible again. Light and Dark override Auto, and the choice persists between pages and visits in local storage. Blocked or invalid storage falls back to Auto. The header button switches between the two themes on every screen size. Picking the theme the clock would show anyway returns to Auto.
 
 The canvas changes its ink for each palette, including when motion is paused. `theme.css` contains the daylight styling, project-map cards, restored Fractal.X feature and refined contact/footer layouts. The original assets remain in the repository alongside optimized previews.
 
 ## Restored film and closing chapter
 
-The Fractal.X visual-storytelling video is restored with `img/vid1.webp` and its exact original LinkedIn destination from the initial source. The design scene links directly to the film feature. Contact now has a single email panel, a separate copy control with a readable fallback, clear GitHub/LinkedIn/rates destinations and a compact footer.
+The Fractal.X visual-storytelling video is restored with `img/vid1.webp` and its exact original LinkedIn destination from the initial source. The design scene links directly to the film feature. Contact leads with the client portal at `consumer.nimaat.top`, the way to start a project or sign in as a client. Email (with a copy control and readable fallback), GitHub and LinkedIn follow. Rates and policies live in the portal, and the old `rates.html` is gone.
 
-Additional validation: automatic theme boundaries (05:59/06:00 and 17:59/18:00 Sri Lankan time), midnight, manual overrides, saved preferences, invalid settings and blocked storage; browser theme changes and persistence across pages; all three discipline-to-project mappings; restored film destination equality against the original source; desktop and 390px mobile layouts. Clipboard copying falls back gracefully when the browser denies access. Rates content and client-ID gate logic remain unchanged.
+Additional validation: automatic theme boundaries (05:59/06:00 and 17:59/18:00 Sri Lankan time), midnight, manual overrides, saved preferences, invalid settings and blocked storage; browser theme changes and persistence across pages; all three discipline-to-project mappings; restored film destination equality against the original source; desktop and 390px mobile layouts. Clipboard copying falls back gracefully when the browser denies access.
 
 ## Identity and MonoLyft correction
 

@@ -91,7 +91,7 @@
 .js-motion .section-kicker .cross { transform:rotate(var(--cross,0deg)); }
 .about-intro h2 em,.section-heading h2 em { color:var(--text); }
 .js-motion .story-image img { scale:1.12; }
-.contact-email .email-arrow,.primary-link span,.transmission .big-arrow {
+.start-project i,.primary-link span,.transmission .big-arrow {
   translate:var(--pull-x,0px) var(--pull-y,0px);
   transition:translate .55s var(--ease),transform .45s var(--ease);
 }
@@ -483,10 +483,11 @@
 
 #home .shape-controls button[aria-pressed=false] { background:color-mix(in srgb,var(--space) 94%,transparent); }
 
-/* Home label scale. Fewer labels, none below 10px,#home .eyebrow,#home .scene-node-meta,#home .scene-help,#home #sceneSkills span,.section-kicker,.card-topline,.engineering-visual .small-control,.institution-card .eyebrow,.discipline-detail .eyebrow,.poet-copy .eyebrow,.semapp-content .eyebrow,
+/* Home label scale. Fewer labels, none below 10px. */
+#home .eyebrow,#home .scene-node-meta,#home .scene-help,#home #sceneSkills span,.section-kicker,.card-topline,.engineering-visual .small-control,.institution-card .eyebrow,.discipline-detail .eyebrow,.poet-copy .eyebrow,.semapp-content .eyebrow,
 .semapp-content .tag-list span,.software-tile .eyebrow,.open-mission .eyebrow,
 .creative-meta>span,.story-copy .eyebrow,.motion-links a>span:not(.image-reveal),.motion-links a i,
-.contact-mission .eyebrow,.contact-mission .copy-email-button,#contact .contact-destinations a>span,
+.contact-mission .eyebrow,#contact .contact-destinations a>span,
 .site-footer,.site-footer a,.footer-location { font-size:11px; }
 #home .shape-controls button { font-size:11px; }
 #home .hero-statement>span { font-size:12px; max-width:235px; }

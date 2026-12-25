@@ -98,18 +98,22 @@
     root.dataset.theme = theme;
     root.dataset.themeMode = mode;
     root.style.colorScheme = theme;
-    document.querySelectorAll('[data-theme-select]').forEach(select => { select.value = mode; });
+    const label = `Switch to ${theme === 'light' ? 'dark' : 'light'} theme`;
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => { button.title = label; button.setAttribute('aria-label', label); });
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'light' ? '#f1f1ec' : '#0b0c0e');
     if (persist) { try { localStorage.setItem(storageKey, mode); } catch {} }
     if (changed) document.dispatchEvent(new CustomEvent('mission:theme', { detail: { theme, mode } }));
+  }
+  // Choosing the theme the clock would pick anyway hands control back to the clock.
+  function toggle() {
+    const next = root.dataset.theme === 'light' ? 'dark' : 'light';
+    apply(next === resolve('auto') ? 'auto' : next, true);
   }
   window.MissionTheme = Object.freeze({ resolve, apply, get mode() { return mode; } });
   apply();
   document.addEventListener('DOMContentLoaded', () => {
     apply();
-    document.querySelectorAll('[data-theme-select]').forEach(select => {
-      select.addEventListener('change', () => apply(select.value, true));
-    });
+    document.querySelectorAll('[data-theme-toggle]').forEach(button => button.addEventListener('click', toggle));
   });
   setInterval(() => { if (mode === 'auto') apply(); }, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) apply(); });
