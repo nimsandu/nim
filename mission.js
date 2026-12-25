@@ -83,7 +83,7 @@
       reveal.unobserve(e.target);
     }), { rootMargin:'0px 0px 48px' });
     $$('.reveal').forEach(el => reveal.observe(el));
-    const sectionLinks = $$('.site-nav nav a, .mobile-menu a, .nav-contact');
+    const sectionLinks = $$('.site-nav nav a, .mobile-menu a');
     const chapters = new IntersectionObserver(entries => entries.forEach(e => {
       if (!e.isIntersecting) return;
       for (const link of sectionLinks) {

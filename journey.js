@@ -247,8 +247,8 @@ window.createJourney = function createJourney({ ink, reportLoad, onScroll, arriv
     lookX=lookY=dissolve=0;
   }
 
-  $$('.primary-link,.contact-email').forEach(link=>{
-    const arrow=link.querySelector('.email-arrow,span');
+  $$('.primary-link,.start-project').forEach(link=>{
+    const arrow=link.querySelector('i,span:last-child');
     if (!arrow) return;
     let box;
     link.addEventListener('pointerenter',()=>{ box=link.getBoundingClientRect(); });
