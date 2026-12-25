@@ -426,7 +426,8 @@
         engineering, development: cube.map(n => n * .74),
         design: [ribbon * ca, ribbon * sa, .52 * Math.sin(3*a) + .145 * sb],
         start: engineering.slice(), pos: engineering.slice(), phase: a*3 + b,
-        lum: .58 + .4 * Math.sin(a + b), size: .82 + .27 * cb, delay: .085 * (1 + ca)
+        lum: .58 + .4 * Math.sin(a + b), size: .82 + .27 * cb, delay: .085 * (1 + ca),
+        order: (i * .618034) % 1, x: 0, y: 0, dot: 0, alpha: 0, leave: 0
       });
     }
   }
@@ -437,11 +438,15 @@
   function measureLinks() {
     endpoints = links.map((link,i) => [link.offsetLeft + (i ? 0 : link.offsetWidth), link.offsetTop + link.offsetHeight/2]);
   }
-  function drawSculpture() {
-    if (!context || !width || !visible) return;
+  // Project every point, and paint those still in the gear unless only positions are needed.
+  function drawSculpture(paint = true) {
+    if (!context || !width || (paint && !visible)) return;
     if (points.length < activeCount()) buildMesh();
     const c = context, color = ink();
-    c.clearRect(0,0,width,height);
+    const pour = journey?.pour || 0, pouring = journey?.pouring;
+    if (paint) c.clearRect(0,0,width,height);
+    // Every point has left by now. Their last positions stay valid for the ones still falling.
+    if (paint && pouring && pour > .345 && points[0].dot) return;
     const scale = Math.min(width / 3.85, height / 3.95);
     const cx = width * .52, cy = height * .45;
     const spread = journey?.dissolve || 0;
@@ -470,24 +475,31 @@
         const force = falloff * falloff * hover * .86;
         sx += dx * force; sy += dy * force;
       }
-      c.globalAlpha = Math.min(.97, (.8 - depth*.27) * p.lum);
-      if (spread) {
+      p.alpha = Math.min(.97, (.8 - depth*.27) * p.lum);
+      if (spread && !pouring) {
         const disperse = spread*spread*scale;
         sx += Math.cos(p.phase)*disperse*1.4;
         sy += Math.sin(p.phase*2.3)*disperse + spread*scale*.4;
       }
       const size = p.size * dot * k;
+      p.x = sx; p.y = sy; p.dot = size;
+      // The lowest points let go first. Height does not change as the gear spins.
+      p.leave = .22 * Math.max(0, Math.min(1, .5 - pos[1] * .45)) + .12 * p.order;
+      if (!paint || (pouring && pour > p.leave)) continue;
+      c.globalAlpha = p.alpha;
       c.fillRect(sx-size/2,sy-size/2,size,size);
     }
+    if (!paint) return;
+    const hold = pouring ? Math.max(0, 1 - pour / .3) : 1;
     c.lineWidth = .8;
     for (let ring = 0; ring < 2; ring++) {
       const r = scale * (1.5 + ring*.13), angle = (ring ? -.36 : .24) + Math.sin(elapsed*.15)*.1;
       c.save();
       c.translate(cx, cy); c.rotate(angle);
-      c.globalAlpha = ring ? .095 : .17;
+      c.globalAlpha = (ring ? .095 : .17) * hold;
       c.beginPath(); c.ellipse(0,0,r,r*(ring ? .32 : .64),0,0,tau); c.stroke();
       const a = elapsed * (ring ? -.36 : .23) + ring*2;
-      c.globalAlpha = .85;
+      c.globalAlpha = .85 * hold;
       c.fillRect(r*Math.cos(a)-1.6,r*(ring ? .32 : .64)*Math.sin(a)-1.6,3.2,3.2);
       c.restore();
     }
@@ -496,9 +508,9 @@
       const sx = cx + (x*ay + dz*by)*k, sy = cy + (y*ax - z*bx)*k;
       const [tx,anchorY] = endpoints[i];
       const ty = anchorY + (i ? 42 : -42)*spread;
-      c.globalAlpha = .26;
+      c.globalAlpha = .26 * hold;
       c.beginPath(); c.moveTo(sx,sy); c.lineTo(tx,ty); c.stroke();
-      c.globalAlpha = .8; c.fillRect(sx-1.7,sy-1.7,3.4,3.4);
+      c.globalAlpha = .8 * hold; c.fillRect(sx-1.7,sy-1.7,3.4,3.4);
     });
     c.globalAlpha = 1;
   }
@@ -596,15 +608,15 @@
     else openFinder();
   });
   const sceneContent = {
-    engineering: { descriptor: 'ENGINEERING / FORM, FORCE & FUNCTION', skills: ['CAD', 'Mechanisms', 'Prototyping'], hint: 'A GEAR / IDEAS THAT MOVE THE PHYSICAL WORLD', projects: [
+    engineering: { descriptor: 'ENGINEERING / FORM, FORCE & FUNCTION', skills: ['CAD', 'Mechanisms', 'Prototyping'], projects: [
       { title: 'MonoLyft', meta: 'MECHANICAL DESIGN / GRADE A', href: '/pro/monolyft/' },
       { title: 'Illuminating the Margins', meta: 'SUSTAINABILITY / GRADE A+', href: '/engineering/illuminating-margins.html' }
     ] },
-    development: { descriptor: 'DEVELOPMENT / STRUCTURE, LOGIC & CONNECTION', skills: ['React / Vite', 'Firebase', 'Web & Android'], hint: 'A SYSTEM / COMPLEXITY, CONNECTED', projects: [
+    development: { descriptor: 'DEVELOPMENT / STRUCTURE, LOGIC & CONNECTION', skills: ['React / Vite', 'Firebase', 'Web & Android'], projects: [
       { title: 'FoE-SemApp', meta: 'NATIVE AND CROSS-PLATFORM', href: '/projects/semapp/' },
       { title: 'The Poet’s Calendar', meta: 'POETRY STUDIO / REACT', href: '/projects/poets-calendar/' }
     ] },
-    design: { descriptor: 'DESIGN / IDENTITY, PRINT & MOTION', skills: ['Brand identity', 'Editorial', 'Video'], hint: 'A RIBBON / IDEAS GIVEN A VISUAL LIFE', projects: [
+    design: { descriptor: 'DESIGN / IDENTITY, PRINT & MOTION', skills: ['Brand identity', 'Editorial', 'Video'], projects: [
       { title: 'Fractal.X film', meta: 'VISUAL STORYTELLING', href: '#fractalx-film' },
       { title: 'Visual explorations', meta: 'BRAND / PRINT / DIGITAL', href: '#creative' }
     ] }
@@ -613,7 +625,6 @@
     const data = sceneContent[key];
     $('#sceneDescriptor').textContent = data.descriptor;
     $('#sceneSkills').replaceChildren(...data.skills.map(text => { const span=document.createElement('span');span.textContent=text;return span; }));
-    $('#sceneHint').textContent = data.hint;
     ['#sceneProjectOne','#sceneProjectTwo'].forEach((selector,index) => {
       const link=$(selector), project=data.projects[index];
       link.href=project.href;
@@ -678,7 +689,9 @@
   document.addEventListener('mission:theme', () => { paintSky(); drawSculpture(); });
   addEventListener('resize', resize);
   chooseQuality();
-  if (sculpture && window.createJourney) journey = window.createJourney({ink, reportLoad:sample});
+  if (sculpture && window.createJourney) journey = window.createJourney({ink, reportLoad:sample, gear:context && {
+    canvas:sculpture, points, count:activeCount, project:() => drawSculpture(false), get shown() { return visible; }
+  }});
   syncMotion();
   updateScroll();
   if (!paused && scrollY < 100 && tier > 0) arrive($('.archive-heading h1'), 16);
