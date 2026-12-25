@@ -51,6 +51,11 @@
   });
   root.classList.add('image-reveals');
 
+  function projectIn(url) {
+    if (!url) return null;
+    const { pathname, searchParams } = new URL(url);
+    return pathname.startsWith('/projects/') ? pathname.split('/')[2] : pathname === '/project.html' ? searchParams.get('p') : null;
+  }
   // Capture only the selected project. Rapid navigation can skip the transition.
   function prepareShot(event) {
     const transition = event.viewTransition;
@@ -65,9 +70,8 @@
     }
     const destination = event.activation?.entry?.url || location.href;
     const previous = window.navigation?.activation?.from?.url;
-    const project = [destination, location.href, previous].find(url => url?.includes('/projects/'));
-    if (!project) return;
-    const slug = new URL(project).pathname.split('/')[2];
+    const slug = [destination, location.href, previous].map(projectIn).find(Boolean);
+    if (!slug) return;
     const img = [...document.querySelectorAll('[data-shot]')].find(el => el.dataset.shot === 'shot-' + slug);
     if (!img?.naturalWidth || img.closest('[hidden]') || document.querySelector('dialog[open]')) return;
     img.style.viewTransitionName = img.dataset.shot;

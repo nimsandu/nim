@@ -16,6 +16,14 @@ A complete redesign of the portfolio around a monochrome mission-through-space a
 - `/pro/monolyft/`: the user's complete case study, reframed in the shared mission shell. Its text, prototype photographs, results and working spring demo are retained. The homepage records its Y1S1 grade A.
 - `/pro/asg-sus.html`: the original interactive overview, retained unchanged.
 
+## Add a project
+
+Open `projects.js`, copy the template block, fill it in and set `enabled: true`. Put its screenshot in `img/projects/`. `project-cards.js` then adds the archive card, a filter for any new category, the finder entry, every project count, an optional homepage slide and a case study at `/project.html?p=<title-in-lowercase>`. The homepage reel grows to fit. Projects without a screenshot use their title as the cover. Missing details are reported in the browser console.
+
+Run `node tests/projects.mjs` to check the entries for missing text, images and broken paths.
+
+These entries are drawn in the browser. A link shared on social media shows the site's general preview, not the project's own. For a project that needs its own preview card, make a page in `projects/<slug>/`, add its card to `work.html`, and list it in `finder.js` and `sitemap.xml`, as the original fifteen do.
+
 ## Project studies
 
 The thirteen software projects and two open-source contributions each have a static page in `projects/<slug>/index.html`. A card leads to its study. The study links to the app and to public source when available. The site needs no build step.
@@ -41,8 +49,9 @@ The example paths above are optional overrides. With null values the site uses t
 ## Interaction and accessibility
 
 - On the homepage, `journey.js` and `journey.css` add depth to the portrait and gallery, a particle ocean at `#ocean` and the closing NK. signature. Tap or move the pointer over the ocean to disturb the surface. The canvases stop animating outside the viewport. Eco renders the fields without continuous animation.
-- Scrolling out of the hero pours the discipline sculpture's particles down the page into the ocean, and scrolling back up reverses it. The falling particles are drawn in one WebGL batch on a fixed canvas behind the content. Eco, paused motion, reduced motion and browsers without WebGL keep the sculpture and the ocean as separate scenes.
-- At `#showcase`, vertical scrolling moves five projects and the archive link horizontally across a sticky stage. A drag, swipe, arrow key or chapter control also moves between projects. The stage releases after the archive card. Pausing motion, requesting reduced motion or using a short viewport returns the projects to a grid.
+- Scrolling out of the hero pours the discipline sculpture's particles down the page into the ocean, and scrolling back up reverses it. Paused motion, reduced motion and very tall windows keep the sculpture and the ocean as separate scenes.
+- `scenes.js` holds every particle scene. Positions are calculated in WebGL vertex shaders, so each frame sends only a few numbers. Without WebGL a plain ring replaces the sculpture and the water is left out. `journey.js` runs one animation loop for the page, reads layout only when it changes, and stops when nothing on screen moves.
+- At `#showcase`, vertical scrolling moves the chosen projects and the archive link horizontally across a sticky stage. A drag, swipe, arrow key or chapter control also moves between projects. The stage releases after the archive card. Pausing motion, requesting reduced motion or using a short viewport returns the projects to a grid.
 - Keep the view transition declaration in each page head before the theme script. This lets the browser opt in before the first paint, even when external styles are still loading.
 - The discipline explorer morphs between an engineering gear, a development cube and a design ribbon. Each selection updates relevant skills, two real project links and their connecting lines. It supports drag rotation and click disturbance, with semantic buttons and a live selection announcement.
 - The portrait fades horizontally toward the scene on desktop; mobile uses a vertical fade beneath the name. Responsive WebP versions use the original photograph.
@@ -50,7 +59,7 @@ The example paths above are optional overrides. With null values the site uses t
 - The discipline console switches between engineering, development and design content.
 - Software filters announce their result count. Native dialog semantics provide creative preview focus handling, Escape and focus return.
 - Contact supports copying the email address, with a readable fallback if clipboard access fails.
-- Motion respects the system preference, can be paused, and keeps that choice for the browser session. Background-tab animation stops; the sculpture skips rendering outside the viewport. Eco, Balanced and Fluid target 24, 40 and 60 frames per second with pixel ratio limits of 1, 1.4 and 1.8. Auto starts from processor, memory, input and data-saving hints. Sustained missed frames or high render time lower quality. Longer periods of spare capacity allow recovery. A manual choice persists locally. The starfield is static, and the sculpture stops while menus and dialogs are open.
+- Motion respects the system preference, can be paused, and keeps that choice for the browser session. Background-tab animation stops; the sculpture skips rendering outside the viewport. Eco, Balanced and Fluid idle at 30, 30 and 60 frames per second, with fewer particles and lower pixel ratios on the lower settings. Scrolling always follows the display. Auto starts from processor, memory, input and data-saving hints, then judges two seconds of frames at a time. It steps down after sustained missed frames, waits longer before each retry, and remembers the result for the session. A manual choice persists locally. The starfield is static, and the sculpture stops while menus and dialogs are open.
 - The main content remains readable without JavaScript. Mobile navigation keeps background content inert while open.
 
 ## Validation
@@ -85,7 +94,7 @@ Validation: JavaScript syntax; direct execution of the actual detailed-demo scri
 
 ## Project navigation
 
-Use the magnifier or ⌘ K / Ctrl K on any portfolio page. The finder searches project names, disciplines and technologies. Enter opens the highlighted result. Arrow keys move between links and Escape closes the dialog. The project data and preview images load on demand. Update the entries in `finder.js` when adding a study.
+Use the magnifier or ⌘ K / Ctrl K on any portfolio page. The finder searches project names, disciplines and technologies. Enter opens the highlighted result. Arrow keys move between links and Escape closes the dialog. The project data and preview images load on demand. Projects in `projects.js` are included automatically.
 
 Archive filters use the `category` query parameter so browser Back and reload preserve the selection. The return link on a study uses a same-origin archive referrer when available. Every software and open-source study includes direct links to `#why`, `#implementation` and `#try`, followed by a preview of the next project.
 
