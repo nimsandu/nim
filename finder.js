@@ -4,7 +4,7 @@ const entries = [
   ['Deepbolt', 'Engineering game', 'deepbolt', 'projects/deepbolt.webp', 'canvas js javascript pixel art engineering quiz corebreaker six worlds adaptive practice lab crew multiplayer survival exam challenge blitz spaced recall Chalanya Ranaweera'],
   ['Cozy Dots', 'Ambient clock', 'cozy-dots', 'projects/dots-small.webp', 'canvas js javascript dot matrix wallpaper'],
   ['MonoLyft', 'Mechanical engineering', '/pro/monolyft/', '/pro/monolyft/assets/chair.webp', 'chair spring cad prototype'],
-  ['FoE-SemApp', 'Flagship · Campus app', 'semapp', 'projects/sem.webp', 'react vite firebase capacitor timetable android'],
+  ['SemMap', 'Flagship · Semester app', 'semmap', 'projects/semmap-home.webp', 'react vite firebase capacitor timetable calendar android ios pwa widgets labs exams assignments planner encryption student university semapp'],
   ['Illuminating the Margins', 'Solar engineering', '/engineering/illuminating-margins.html', '', 'sustainability energy lighting'],
   ['BitPaint', 'Pixel art', 'bitpaint', 'projects/bitpaint.webp', 'canvas js javascript paint drawing'],
   ['CozyClock V02', 'Clock', 'cozyclock-v2', 'pro2-small.webp', 'css html javascript js timer'],

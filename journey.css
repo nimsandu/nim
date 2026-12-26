@@ -484,8 +484,8 @@
 #home .shape-controls button[aria-pressed=false] { background:color-mix(in srgb,var(--space) 94%,transparent); }
 
 /* Home label scale. Fewer labels, none below 10px. */
-#home .eyebrow,#home .scene-node-meta,#home .scene-help,#home #sceneSkills span,.section-kicker,.card-topline,.engineering-visual .small-control,.institution-card .eyebrow,.discipline-detail .eyebrow,.poet-copy .eyebrow,.semapp-content .eyebrow,
-.semapp-content .tag-list span,.software-tile .eyebrow,.open-mission .eyebrow,
+#home .eyebrow,#home .scene-node-meta,#home .scene-help,#home #sceneSkills span,.section-kicker,.card-topline,.engineering-visual .small-control,.institution-card .eyebrow,.discipline-detail .eyebrow,.poet-copy .eyebrow,.semmap-content .eyebrow,
+.semmap-content .tag-list span,.software-tile .eyebrow,.open-mission .eyebrow,
 .creative-meta>span,.story-copy .eyebrow,.motion-links a>span:not(.image-reveal),.motion-links a i,
 .contact-mission .eyebrow,#contact .contact-destinations a>span,
 .site-footer,.site-footer a,.footer-location { font-size:11px; }

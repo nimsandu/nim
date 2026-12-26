@@ -172,7 +172,7 @@ window.createJourney = function createJourney({ ink, reportLoad, onScroll, arriv
   const nodes=$$('.scene-project'), help=$('.scene-help');
   const headings=$$('.section-kicker').map(el=>({el,title:el.parentElement.querySelector('h2 em'),top:0}));
   const creative=$$('.creative-item');
-  const gallery={el:$('.creative-grid')}, phone={el:$('.semapp-display'),part:$('.semapp-display .phone')};
+  const gallery={el:$('.creative-grid')}, phone={el:$('.semmap-display'),part:$('.semmap-display .phone')};
   const film={el:$('.story-image'),part:$('.story-image img')};
   const tide=$('.tide'), signature={el:$('.signature canvas')};
   tide.hidden=signature.el.hidden=false;
@@ -269,7 +269,7 @@ window.createJourney = function createJourney({ ink, reportLoad, onScroll, arriv
       ['MonoLyft','MECHANICAL DESIGN / GRADE A','/pro/monolyft/'],
       ['Illuminating the Margins','SUSTAINABILITY / GRADE A+','/engineering/illuminating-margins.html']]},
     development:{skills:['React / Vite','Firebase','Web & Android'],projects:[
-      ['FoE-SemApp','NATIVE AND CROSS-PLATFORM','/projects/semapp/'],
+      ['SemMap','SEMESTER APP / WEB & ANDROID','/projects/semmap/'],
       ['The Poet’s Calendar','POETRY STUDIO / REACT','/projects/poets-calendar/']]},
     design:{skills:['Brand identity','Editorial','Video'],projects:[
       ['Fractal.X film','VISUAL STORYTELLING','#fractalx-film'],
