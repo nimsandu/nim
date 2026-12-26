@@ -160,7 +160,36 @@
       update();
     }
 
-    ({calendar,restore,drill,collage,press,bloom})[lab.dataset.lab]();
+    // The same three questions the app asks about each class in an updated timetable.
+    function merge() {
+      const picks = {local:'edited', remote:'changed'};
+      const mine = {
+        same:['Mon 9:00, Hall A','As you imported it'],
+        edited:['Tue 11:00, Hall A','You moved it'],
+        deleted:['Not in your calendar','You deleted it']
+      };
+      const theirs = {same:['Mon 9:00, Hall A','Same as before'], changed:['Mon 9:00, Hall C','Moved to a new room']};
+      const result = () => {
+        if (picks.remote === 'same') return 'Nothing to do. Your copy stays as it is.';
+        if (picks.local === 'same') return 'Safe to update. You never touched this class, so Hall C goes in once you confirm.';
+        if (picks.local === 'deleted') return 'It stays deleted. You removed it on purpose.';
+        return 'SemMap asks you. You both changed it, so you choose which one to keep.';
+      };
+      function show() {
+        [get('[data-mine]').textContent,get('[data-mine-note]').textContent] = mine[picks.local];
+        [get('[data-theirs]').textContent,get('[data-theirs-note]').textContent] = theirs[picks.remote];
+        for (const name of ['local','remote']) {
+          all(`button[data-${name}]`).forEach(b => b.setAttribute('aria-pressed',String(b.dataset[name] === picks[name])));
+        }
+        get('.merge-result').textContent = result();
+      }
+      for (const name of ['local','remote']) {
+        all(`button[data-${name}]`).forEach(b => b.onclick = () => { picks[name] = b.dataset[name]; show(); });
+      }
+      show();
+    }
+
+    ({calendar,restore,drill,collage,press,bloom,merge})[lab.dataset.lab]();
     lab.hidden = false;
   }
 })();

@@ -495,7 +495,7 @@ images retain their monochrome treatment. */
   box-shadow:0 0 8px #1112;
 }
 
-[data-theme="light"] .engineering-card,[data-theme="light"] .semapp-mission,[data-theme="light"] .software-tile,[data-theme="light"] .discipline-console,[data-theme="light"] .index-card {
+[data-theme="light"] .engineering-card,[data-theme="light"] .semmap-mission,[data-theme="light"] .software-tile,[data-theme="light"] .discipline-console,[data-theme="light"] .index-card {
   background-color:#eceee8;
 }
 
@@ -566,15 +566,15 @@ images retain their monochrome treatment. */
   color:#262c30;
 }
 
-[data-theme="light"] .semapp-display {
+[data-theme="light"] .semmap-display {
   background:#151719;
 }
 
-[data-theme="light"] .semapp-display img {
+[data-theme="light"] .semmap-display img {
   mix-blend-mode:normal;
 }
 
-[data-theme="light"] .semapp-display .display-coordinate {
+[data-theme="light"] .semmap-display .display-coordinate {
   color:#aaa;
 }
 

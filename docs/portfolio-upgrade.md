@@ -11,7 +11,7 @@ A complete redesign of the portfolio around a monochrome mission-through-space a
 ## Pages
 
 - `/`: portrait-led landing, interactive orbital sculpture, engineering projects, featured software, interactive discipline console, open source, creative gallery and contact.
-- `/work.html`: software archive. The Poet’s Calendar and FoE-SemApp lead the archive. The final showcase card jumps to the full 15-project index. Filter by Apps (3), Tools (6), Experiments (4) or Open source (2).
+- `/work.html`: software archive. The Poet’s Calendar and SemMap lead the archive. The final showcase card jumps to the full 15-project index. Filter by Apps (3), Tools (6), Experiments (4) or Open source (2).
 - `/engineering/illuminating-margins.html`: a simple case study with the A+ result, project summary, Group 19 credit, report area, and the original interactive overview in an expandable iframe. A separate link opens the overview in a new tab.
 - `/pro/monolyft/`: the user's complete case study, reframed in the shared mission shell. Its text, prototype photographs, results and working spring demo are retained. The homepage records its Y1S1 grade A.
 - `/pro/asg-sus.html`: the original interactive overview, retained unchanged.
@@ -28,9 +28,9 @@ These entries are drawn in the browser. A link shared on social media shows the 
 
 The thirteen software projects and two open-source contributions each have a static page in `projects/<slug>/index.html`. A card leads to its study. The study links to the app and to public source when available. The site needs no build step.
 
-Keep card images and icons grayscale on the home page and in the archive. The expanded gallery and the studies display the originals. The `data-shot` value pairs thumbnails with cover images for browsers that support cross-document view transitions. `study.css` styles the pages. `study.js` draws the small canvas demos on input. `stories.js` powers the longer studies for The Poet’s Calendar, Deepbolt and both cutout tools. Code examples are simplified explanations.
+Keep card images and icons grayscale on the home page and in the archive. The expanded gallery and the studies display the originals. The `data-shot` value pairs thumbnails with cover images for browsers that support cross-document view transitions. `study.css` styles the pages. `study.js` draws the small canvas demos on input. `stories.js` powers the longer studies for SemMap, The Poet’s Calendar, Deepbolt and both cutout tools. Code examples are simplified explanations.
 
-The Deepbolt and Cozy Dots images show their opening screens. The SemApp phone shows the public invite screen. BitPaint, Scrapbook and Cutout previews were captured from the corresponding local projects. The Bloom cover comes from [the theme repository](https://github.com/nimsandu/spicetify-bloom). The Latin font files and accompanying OFL licenses are in `fonts/`.
+The Deepbolt and Cozy Dots images show their opening screens. The SemMap screens show a made-up semester and match the ones on semmap.org. BitPaint, Scrapbook and Cutout previews were captured from the corresponding local projects. The Bloom cover comes from [the theme repository](https://github.com/nimsandu/spicetify-bloom). The Latin font files and accompanying OFL licenses are in `fonts/`.
 
 ## Asset handoff
 
@@ -38,13 +38,13 @@ Edit `mission-config.js` after adding the assets:
 
 ```js
 window.MISSION_ASSETS = Object.freeze({
-  semAppImage: '/img/semapp-screenshot.png',
+  semMapImage: '/img/semmap-screenshot.png',
   illuminatingReport: '/reports/illuminating-margins.pdf',
   illuminatingTeamImage: '/img/illuminating-team.jpg',
 });
 ```
 
-The example paths above are optional overrides. With null values the site uses the bundled SemApp screen, the Group 19 credit and a pending report notice. Adding an actual report path enables its download link.
+The example paths above are optional overrides. With null values the site uses the bundled SemMap screen, the Group 19 credit and a pending report notice. Adding an actual report path enables its download link.
 
 ## Interaction and accessibility
 

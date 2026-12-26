@@ -14,8 +14,8 @@
     const placeholder = $('[data-team-placeholder]');
     if (placeholder) { const image = document.createElement('img'); image.src = assets.illuminatingTeamImage; image.alt = 'Illuminating the Margins project team'; image.loading = 'lazy'; placeholder.replaceChildren(image); }
   }
-  if (assets.semAppImage) {
-    $$('.phone img').forEach(image => { image.src = assets.semAppImage; image.alt = 'FoE-SemApp application screenshot'; });
+  if (assets.semMapImage) {
+    $$('.phone img').forEach(image => { image.src = assets.semMapImage; image.alt = 'SemMap application screenshot'; });
   }
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const fine = matchMedia('(hover:hover) and (pointer:fine)');
@@ -94,7 +94,7 @@
     $$('[data-chapter]').forEach(el => chapters.observe(el));
     // Looping decoration rests while it is out of sight.
     const loops = new IntersectionObserver(entries => entries.forEach(e => e.target.classList.toggle('resting', !e.isIntersecting)));
-    $$('.solar-visual, .semapp-display, .contact-signal').forEach(el => loops.observe(el));
+    $$('.solar-visual, .semmap-display, .contact-signal').forEach(el => loops.observe(el));
   }
   function localTime() {
     const time = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Colombo', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());

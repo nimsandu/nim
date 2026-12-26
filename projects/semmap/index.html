@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <style>@view-transition { navigation:auto; }</style>
+    <meta charset="utf-8">
+    <script src="/theme.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0b0c0e">
+    <title>SemMap — Case study · Nimsandu Kottage</title>
+    <meta name="description" content="A calendar tells you when. SemMap tells you where to be, what to bring and what you still owe.">
+    <link rel="canonical" href="https://nimaat.top/projects/semmap/">
+    <meta property="og:title" content="SemMap — Nimsandu Kottage">
+    <meta property="og:description" content="A calendar tells you when. SemMap tells you where to be, what to bring and what you still owe.">
+    <meta property="og:image" content="https://nimaat.top/img/projects/semmap-og.jpg">
+    <meta property="og:url" content="https://nimaat.top/projects/semmap/">
+    <link rel="icon" href="/img/favicon-64.png" type="image/png">
+    <link rel="preload" href="/fonts/syne.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/mission.css">
+    <link rel="stylesheet" href="/theme.css">
+    <link rel="stylesheet" href="/study.css">
+    <link rel="stylesheet" href="/stories.css">
+    <script defer src="/stories.js"></script>
+  </head>
+  <body class="mission-site">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <canvas id="starfield" aria-hidden="true"></canvas>
+    <div class="reading-progress" aria-hidden="true"></div>
+    <header class="site-nav">
+      <a class="wordmark" href="/" aria-label="NK. Nimsandu Kottage home">NK<span>.</span>
+      </a>
+      <nav aria-label="Main navigation">
+<a href="/#about">About</a><a href="/#engineering">Engineering</a><a href="/work.html" aria-current="location">Software</a><a href="/#opensource">Open source</a><a href="/#creative">Creative</a><a href="/#contact">Contact</a>
+</nav>
+      <a class="find-work" href="/work.html" aria-label="Find work" title="Find a project">
+        <svg width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+        <span>Find work</span><kbd aria-hidden="true">⌘ K</kbd>
+      </a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch theme">
+        <svg class="theme-sun" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9 7 7m10 10 2.1 2.1m0-14.2L17 7M7 17l-2.1 2.1"/></svg>
+        <svg class="theme-moon" width="19" height="19" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M20.5 14.2A8.8 8.8 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
+      </button>
+      <a class="nav-contact" href="https://consumer.nimaat.top/#request" target="_blank" rel="noopener">Start a project <span>↗</span></a>
+      <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu">
+        <span></span>
+        <span></span>
+      </button>
+    </header>
+    <nav id="mobile-menu" class="mobile-menu" aria-label="Mobile navigation" hidden>
+<a href="/#about">About <span>01</span>
+      </a><a href="/#engineering">Engineering <span>02</span>
+      </a><a href="/work.html">Software <span>03</span>
+      </a><a href="/#opensource">Open source <span>04</span></a><a href="/#creative">Creative <span>05</span>
+      </a><a href="/#contact">Contact <span>06</span>
+      </a><a href="https://consumer.nimaat.top/#request" target="_blank" rel="noopener">Start a project <span>↗</span></a>
+</nav>
+    <main id="main-content" class="study long-study">
+      <div class="study-bar"><a class="text-link" href="/work.html">← Project archive</a></div>
+      <nav class="study-jumps" aria-label="In this case study">
+        <a href="#why"><span>Why</span></a>
+        <a href="#implementation"><span>How it works</span></a>
+        <a href="#try"><span>Try it</span></a>
+      </nav>
+      <section class="study-cover">
+        <div>
+          <p class="eyebrow">Semester app</p>
+          <h1>SemMap<em>.</em></h1>
+          <p class="study-lead">A calendar tells you when. SemMap tells you where to be, what to bring and what you still owe.</p>
+          <p class="study-stack">React · Vite · Firebase · Capacitor · Web Crypto</p>
+          <p class="concept">Name and brand by <a href="https://chalanya.is-cool.dev/" target="_blank" rel="noopener noreferrer">Chalanya Ranaweera ↗</a></p>
+          <div class="study-actions">
+            <a class="primary-link" href="https://semmap.org" target="_blank" rel="noopener">Visit semmap.org <span>↗</span></a>
+            <a class="text-link" href="#screens">Look inside ↓</a>
+          </div>
+        </div>
+        <button class="study-shot study-mobile" data-lightbox="/img/projects/semmap-home.webp" data-caption="Home, with the class you are in, its room and the minutes left" aria-haspopup="dialog">
+              <span class="image-reveal" style="--image-preview:url(data:image/webp;base64,UklGRnAAAABXRUJQVlA4IGQAAACwAwCdASoNABwAPu1iqU2ppaOiMAgBMB2JaQAAW9wxfuNArk3xUAD+8uPsKmArFSRiREjW+4nImCRarWUyCN30LrjOZZOBnx5eBH3WSn8nfnDDCMSYuNNfFfpgOT16Vz+wAAAA)"><img src="/img/projects/semmap-home.webp" alt="Home, with the class you are in, its room and the minutes left" width="780" height="1688" fetchpriority="high" data-shot="shot-semmap"></span>
+              <span>Expand ⤢</span>
+            </button>
+      </section>
+      <section class="study-section reveal" id="why">
+        <h2>A lab ends. <em>The report starts.</em></h2>
+        <div>
+          <p>My timetable was a PDF. The room changes were in a group chat, the deadlines were somewhere above the memes, and I zoomed in on the same screenshot every morning. A normal calendar didn’t help much. It was made for meetings, and a meeting is over when it ends.</p>
+          <p>A semester doesn’t work like that. A lab leaves you with a report. An exam has a hall, a seat number and things you must not forget. So I built a small app for my group of friends at SLIIT, called SemApp. It grew, and it became SemMap: for any student, at any university.</p>
+        </div>
+      </section>
+      <section class="mode-tour" id="screens" aria-label="Explore SemMap">
+        <div class="mode-options" role="group" aria-label="Choose a screen" hidden>
+          <button type="button" aria-controls="mode-calendar" aria-pressed="true">Calendar</button>
+          <button type="button" aria-controls="mode-labs" aria-pressed="false">Labs</button>
+          <button type="button" aria-controls="mode-exams" aria-pressed="false">Exams</button>
+          <button type="button" aria-controls="mode-planner" aria-pressed="false">Planner</button>
+        </div>
+        <div aria-live="polite">
+          <div class="mode-panel" id="mode-calendar">
+            <div>
+              <span class="eyebrow">Calendar</span>
+              <h2>Your week, <em>as it is.</em></h2>
+              <p>Real timetables change. Drag a class to its new day and SemMap shows you the change before it saves. Only that date moves. The rest of the semester stays where it was.</p>
+              <p>Every module keeps its own colour, so you can read a whole week without reading any of the words.</p>
+            </div>
+            <button class="study-shot study-mobile" data-lightbox="/img/projects/semmap-calendar.webp" data-caption="The week view, with every module in its own colour" aria-haspopup="dialog">
+              <span class="image-reveal" style="--image-preview:url(data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAABQBACdASoNABwAPu1iqU2ppaOiMAgBMB2JaQAD5Sou2aqOKqHJ88J6GpYAAP7xHAMFuaB1q1nr2eUBe+OT8m7KXJudtGSuGI6GFWwdsy2CFBK5hnFC51acpB/GuCrHr2voTRkpYgbj5LK8JOUHzEHpGqGUwEAjuwcDhYBPlrx4QAAA)"><img src="/img/projects/semmap-calendar.webp" alt="The week view, with every module in its own colour" width="780" height="1688" loading="lazy" decoding="async"></span>
+              <span>Expand ⤢</span>
+            </button>
+          </div>
+          <div class="mode-panel" id="mode-labs">
+            <div>
+              <span class="eyebrow">Labs</span>
+              <h2>Two jobs, <em>two ticks.</em></h2>
+              <p>Going to the lab and handing in the report are different jobs. One tick records that you were there. The report stays on your list, with its own deadline, until you tick that too.</p>
+              <p>Safety glasses, closed shoes and anything else you need sit on the lab itself.</p>
+            </div>
+            <button class="study-shot study-mobile" data-lightbox="/img/projects/semmap-labs.webp" data-caption="Lab sessions with separate ticks for attendance and the report" aria-haspopup="dialog">
+              <span class="image-reveal" style="--image-preview:url(data:image/webp;base64,UklGRogAAABXRUJQVlA4IHwAAAAQBACdASoNABwAPu1kqU4ppaOiMAgBMB2JaQAAV9G/ft3GHvnOJMXQAAD+0Kh7vzMuRHZVxGtHHTDsnaCyP3XUjpQy3yxc2iwZnjrhqnfQ1IlU9qQj4jKqfll1EAnKnkMpI5FBPcPoptPtcnNDvZYW6bXTJvLU+NYIgAAA)"><img src="/img/projects/semmap-labs.webp" alt="Lab sessions with separate ticks for attendance and the report" width="780" height="1688" loading="lazy" decoding="async"></span>
+              <span>Expand ⤢</span>
+            </button>
+          </div>
+          <div class="mode-panel" id="mode-exams">
+            <div>
+              <span class="eyebrow">Exams</span>
+              <h2>Walk in <em>ready.</em></h2>
+              <p>Date, hall and seat number share one card with a packing list. A reminder goes out before the day, while there is still time to buy a pen.</p>
+              <p>There should be nothing left to look up on the morning itself.</p>
+            </div>
+            <button class="study-shot study-mobile" data-lightbox="/img/projects/semmap-exams.webp" data-caption="Exams with the hall, the seat and what to bring" aria-haspopup="dialog">
+              <span class="image-reveal" style="--image-preview:url(data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAABQBACdASoNABwAPu1iqU2ppaOiMAgBMB2JaQAAYcueLnkFivOKhOoFtVoAAP7yvygprOR1c0Q4Pc2Q/eAf/Te+dTZNIW+AJRqa0ohcDmmz8G14TgquMLq01PWtoagJz54C/goTt2jc6T5eIAA=)"><img src="/img/projects/semmap-exams.webp" alt="Exams with the hall, the seat and what to bring" width="780" height="1688" loading="lazy" decoding="async"></span>
+              <span>Expand ⤢</span>
+            </button>
+          </div>
+          <div class="mode-panel" id="mode-planner">
+            <div>
+              <span class="eyebrow">Planner</span>
+              <h2>Life <em>fits in too.</em></h2>
+              <p>Library books, futsal, a call home. The Planner sits next to your classes without getting mixed into them.</p>
+              <p>It can be encrypted on your own device. After that, not even I can read it.</p>
+            </div>
+            <button class="study-shot study-mobile" data-lightbox="/img/projects/semmap-planner.webp" data-caption="The Planner, with to-dos and events for today and tomorrow" aria-haspopup="dialog">
+              <span class="image-reveal" style="--image-preview:url(data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADQAwCdASoNABwAPu1iqk2ppaQiMAgBMB2JaQAAUpKK3dqYEjCmVwAA/vEcDRWXWpZE/4z5/59fLBvYScCdklsP82Kt2cFH2vwHJxb56pJrohq3ozKVbmHzetozyfwfngSTPsdEalKhf/3iartbwKTvF2FYAAAA)"><img src="/img/projects/semmap-planner.webp" alt="The Planner, with to-dos and events for today and tomorrow" width="780" height="1688" loading="lazy" decoding="async"></span>
+              <span>Expand ⤢</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section class="study-section reveal" id="implementation">
+        <h2>When the timetable <em>changes.</em></h2>
+        <div>
+          <p>One student can share a timetable and a whole batch can use it. That raises an awkward question. Halfway through the semester a new version comes out, but you have already moved one class, renamed another and deleted a third. Overwriting your copy would lose your work. Ignoring the update would send you to the wrong room.</p>
+          <p>SemMap keeps a short fingerprint of every class as it looked when you imported it. Compare that with your copy and with the new version, and you know who changed what. The app only makes a plan. Nothing in your calendar moves until you have seen it.</p>
+          <figure class="study-code">
+            <figcaption>Planning an update · simplified JavaScript</figcaption>
+            <pre><code>for (const change of newVersion) {
+  const mine = calendar[change.key]
+  if (!mine) plan(change, 'keep deleted')
+  else if (hash(mine) === imported[change.key])
+    plan(change, 'safe to update')
+  else plan(change, 'ask me')
+}</code></pre>
+          </figure>
+        </div>
+      </section>
+      <section class="lab merge-lab" id="try" data-lab="merge" hidden>
+        <div class="lab-intro">
+          <h2>Your edit, <em>or theirs?</em></h2>
+          <p>Here is one class. Choose what you did to your copy, choose what the new timetable did, and see what SemMap decides.</p>
+        </div>
+        <div class="lab-surface">
+          <div class="merge-cards">
+            <div><small>Your copy</small><b data-mine></b><span data-mine-note></span></div>
+            <div><small>New timetable</small><b data-theirs></b><span data-theirs-note></span></div>
+          </div>
+          <div class="lab-buttons" role="group" aria-label="What you did to your copy">
+            <button type="button" data-local="same">I left it alone</button>
+            <button type="button" data-local="edited">I moved it</button>
+            <button type="button" data-local="deleted">I deleted it</button>
+          </div>
+          <div class="lab-buttons" role="group" aria-label="What the new timetable did">
+            <button type="button" data-remote="same">No change</button>
+            <button type="button" data-remote="changed">New room</button>
+          </div>
+          <p class="merge-result" role="status"></p>
+        </div>
+      </section>
+      <section class="study-section reveal">
+        <h2>Private means <em>I can’t look.</em></h2>
+        <div>
+          <p>Turn on encryption and your Planner is locked with AES-256 on your own device before it is sent. The key is protected by a recovery code that only you have. The server stores something it can’t read, and neither can I.</p>
+          <p>That promise has a cost. If you lose the code, nobody can open those notes again, including me. The app says so before you turn it on, and it keeps timetables, labs and exams outside the lock so a lost code never costs you your semester.</p>
+        </div>
+      </section>
+      <section class="study-section reveal">
+        <h2>One semester, <em>every screen.</em></h2>
+        <div>
+          <p>The same React app runs in the browser, installs on an iPhone, iPad or computer, and becomes a native Android app through Capacitor. Android adds what a web page can’t do: reminders that work without a connection, six home screen widgets, a live countdown to the next class and fingerprint unlock.</p>
+          <button class="study-shot" data-lightbox="/img/projects/semmap-tablet.webp" data-caption="SemMap on a tablet, with the day next to its deadlines" aria-haspopup="dialog">
+            <span class="image-reveal" style="--image-preview:url(data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACwBACdASocABMAPu1oqk+ppiOiKA1RMB2JaQAAFmz+HvOLo3CChzL4FA2cuLQAAP7p41JPp7aVCH+11s4OIvE/uWNWtunhbDlFGv90SAXj/g4/1dwIMte+wriYJ2tSZCVrt2LQRqZMAAAA)"><img src="/img/projects/semmap-tablet.webp" alt="SemMap on a tablet, with the day next to its deadlines" width="1600" height="1112" loading="lazy" decoding="async"></span>
+            <span>Expand ⤢</span>
+          </button>
+          <p>The whole Android download is under 4 MB. Your semester is kept on the device, so it opens even when the campus Wi-Fi won’t. Every change has to pass more than 890 automated tests before it reaches anyone.</p>
+        </div>
+      </section>
+      <section class="study-section reveal">
+        <h2>Built by one. <em>Not alone.</em></h2>
+        <div>
+          <p>I designed and built SemMap alongside my engineering degree. <a href="https://chalanya.is-cool.dev/" target="_blank" rel="noopener noreferrer">Chalanya Ranaweera</a> made the brand and found the name. Nirma Abhayawardhana gave the idea and the guidance behind it. Lovindu Ilangamge led testing and publishing. A group of friends used the early versions, found what was broken and told me.</p>
+          <p>It has no adverts and it sells no data. The web app is free, with every feature.</p>
+          <div class="study-actions">
+            <a class="primary-link" href="https://semmap.org" target="_blank" rel="noopener">Visit semmap.org <span>↗</span></a>
+            <a class="text-link" href="https://semmap.org/story" target="_blank" rel="noopener">Read the full story ↗</a>
+          </div>
+        </div>
+      </section>
+      <a class="next-study" href="/projects/deepbolt/">
+        <img src="/img/projects/deepbolt.webp" alt="" width="192" height="120" loading="lazy" decoding="async">
+        <span><small>Next study</small>Deepbolt</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </main>
+    <footer class="site-footer refined-footer">
+      <a href="/" class="wordmark" aria-label="NK. Nimsandu Kottage home">NK.</a>
+      <span>© 2026 Nimsandu Kottage <span class="footer-location">/ Sri Lanka</span>
+      </span>
+      <a href="#main-content">Back to the beginning ↑</a>
+    </footer>
+    <div class="mission-status">
+      <span class="status-time" data-local-time>COLOMBO / UTC +05:30</span>
+      <button id="motionToggle" aria-pressed="false" type="button">Pause motion</button>
+    </div>
+    <dialog id="galleryDialog" class="gallery-dialog" aria-label="Project preview">
+      <button type="button" class="dialog-close" aria-label="Close image">Close ×</button>
+      <img alt="">
+      <p></p>
+    </dialog>
+    <script src="/mission-config.js" defer></script>
+    <script src="/mission.js" defer></script>
+  </body>
+</html>

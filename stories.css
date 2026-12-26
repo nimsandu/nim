@@ -211,3 +211,10 @@
   .mode-options { grid-template-columns:1fr 1fr; }
   .mode-options button { font-size:12px; min-height:46px; }
 }
+
+/* SemMap: one class, two versions of it. */
+.merge-cards { display:grid; grid-template-columns:1fr 1fr; gap:10px; text-align:left; }
+.merge-cards>div { display:grid; gap:8px; align-content:start; padding:clamp(14px,1.6vw,24px); border:1px solid var(--line); background:var(--space); }
+.merge-cards small,.merge-cards span { font:12px/1.5 var(--mono); color:var(--muted); }
+.merge-cards b { font:400 clamp(17px,1.5vw,24px)/1.25 var(--sans); letter-spacing:-.03em; }
+.merge-lab .merge-result { min-height:3.4em; margin:26px auto 0; max-width:44ch; font:clamp(19px,1.6vw,25px)/1.3 var(--serif); color:var(--text); text-wrap:balance; }

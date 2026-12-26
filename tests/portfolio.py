@@ -7,7 +7,9 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
-STUDIES = {f'/projects/{p.parent.name}/' for p in ROOT.glob('projects/*/index.html')}
+# An old address that only forwards to its new page is not a study.
+STUDIES = {f'/projects/{p.parent.name}/' for p in ROOT.glob('projects/*/index.html')
+           if 'http-equiv="refresh"' not in p.read_text(encoding='utf-8')}
 SITE = 'http://portfolio.test'
 
 
