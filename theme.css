@@ -1129,12 +1129,28 @@ html:has(.finder[open]) { overflow:hidden; }
   --blue:var(--text);
   --ice:var(--text);
 }
+/* A hairline at the crop, with reflected light falling away under it. */
+.footer-mark + .site-footer {
+  position:relative;
+  border-top-color:transparent;
+  background:radial-gradient(ellipse 47% 85% at 50% 0,
+    color-mix(in srgb,var(--text) 5%,transparent),transparent);
+}
+.footer-mark + .site-footer::before {
+  content:"";
+  position:absolute;
+  inset:-1px 0 auto;
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--text) 50%,transparent);
+  opacity:.27;
+  pointer-events:none;
+}
 .footer-mark:focus-visible { outline-offset:-3px; }
 .footer-mark svg { display:block; width:100%; overflow:visible; pointer-events:none; }
 .letter-base {
-  fill:color-mix(in srgb,var(--text) 6%,var(--space));
+  fill:color-mix(in srgb,var(--text) 3%,var(--space));
   stroke:var(--text);
-  stroke-opacity:.04;
+  stroke-opacity:.022;
   stroke-width:.8;
 }
 .footer-mark stop { transition:stop-color .65s; }
@@ -1145,11 +1161,13 @@ html:has(.finder[open]) { overflow:hidden; }
   .footer-mark:hover .letter-light { opacity:1; transition-duration:.095s; }
 }
 [data-prism] .letter-base {
+  opacity:calc(.1 + .9 * var(--wash,1));
   fill:url(#spectrum);
   fill-opacity:.1;
   stroke:url(#spectrum);
   stroke-opacity:.1;
 }
+[data-prism][data-theme=dark] .letter-base { filter:brightness(.74); }
 [data-prism] .letter-light g[clip-path] use:first-child { opacity:.24; }
 [data-prism] .letter-light g[clip-path] use:last-child { opacity:.8; }
 [data-prism] .footer-mark {
@@ -1213,7 +1231,7 @@ html:has(.finder[open]) { overflow:hidden; }
     background-position:5% 65%,95% 26%,30% 92%,76% 32%;
     background-size:182% 235%, 179% 256%, 200% 261%, 230% 220%;
     background-clip:text;
-    -webkit-text-fill-color:transparent;
+    -webkit-text-fill-color:color-mix(in srgb,currentColor calc((1 - var(--wash,1))*100%),transparent);
     background-color:var(--prism-accent);
     animation:liquid-type 8.5s ease-in-out infinite;
     animation-play-state:paused;
@@ -1236,7 +1254,7 @@ html:has(.finder[open]) { overflow:hidden; }
   box-shadow:0 0 9px var(--prism-sky);
 }
 [data-prism] .reading-progress { background:var(--prism-accent); }
-[data-prism] #starfield { opacity:1; }
+[data-prism] #starfield { opacity:calc(.15 + .85 * var(--wash,1)); }
 [data-prism] .hero-statement p { text-shadow:none; }
 [data-prism][data-theme=light] .hero-statement {
   --prism-ember:#00465f;
@@ -1276,21 +1294,43 @@ html:has(.finder[open]) { overflow:hidden; }
 :root[data-prism] .start-panel { border-color:color-mix(in srgb,var(--prism-horizon) 34%,var(--line)); }
 :root[data-prism] .site-nav nav a[aria-current]::after { background:var(--prism-accent); }
 
-.color-ripple::before,.color-ripple canvas {
+/* During the wave, ease the luminance of the large solid controls too. */
+:root[data-prism] :is(.start-project,.primary-link) {
+  background-image:linear-gradient(
+    color-mix(in srgb,var(--text) calc((1 - var(--wash,1))*100%),transparent) 0 100%),
+    var(--button-fill);
+}
+.liquid-rim,.color-ripple canvas {
   position:fixed;
   inset:0;
   width:100%;
   height:100%;
   pointer-events:none;
 }
+.liquid-rim {
+  z-index:1100;
+  overflow:hidden;
+  opacity:var(--wash,1);
+}
+.liquid-rim canvas {
+  position:absolute;
+  width:100%;
+  height:clamp(37px,7vmin,68px);
+  transform-origin:top left;
+}
+.liquid-rim canvas:nth-child(1) { top:0; left:0; }
+.liquid-rim canvas:nth-child(2) { top:0; left:100%; width:100dvh; transform:rotate(90deg); }
+.liquid-rim canvas:nth-child(3) { top:100%; left:100%; transform:rotate(180deg); }
+.liquid-rim canvas:nth-child(4) { top:100%; left:0; width:100dvh; transform:rotate(270deg); }
 .color-ripple canvas { z-index:1102; }
-/* Neutral color preserves the live page's luminance outside the wave. */
-@supports (mix-blend-mode:color) and (clip-path:polygon(evenodd,0 0,100% 0,100% 100%)) {
-  [data-prism] .color-ripple::before {
-    content:'';
-    z-index:1101;
-    background:#888;
-    mix-blend-mode:color;
-    clip-path:var(--crest,none);
-  }
+.color-ripple canvas:first-child {
+  z-index:1101;
+  inset:-64px;
+  width:calc(100% + 128px);
+  height:calc(100% + 128px);
+  filter:blur(18px);
+  mix-blend-mode:color;
+}
+@supports not (mix-blend-mode:color) {
+  .color-ripple canvas:first-child { display:none; }
 }

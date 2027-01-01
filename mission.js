@@ -378,6 +378,8 @@
     quality.options[0].textContent = 'Auto · ' + levels[tier];
     frames = slow = 0;
     journey?.mode(tier, paused);
+    if (!tier) wave?.finish();
+    syncRim();
   }
   // Judge two seconds of frames at a time. Each step down makes the next attempt to step up wait longer.
   let frames = 0, slow = 0, good = 0, bad = 0, patience = 4;
@@ -416,8 +418,9 @@
     toggleMotion.disabled = reduced.matches;
     toggleMotion.textContent = reduced.matches ? 'Reduced motion' : paused ? 'Resume motion' : 'Pause motion';
     journey?.mode(tier,paused);
+    syncRim();
     if (paused) {
-      stopRipple?.();
+      wave?.finish();
       settleName?.cancel();
       delete root.dataset.landingIntro;
       for (const effect of running.values()) effect.cancel();
@@ -547,57 +550,156 @@
   wordmark.addEventListener('pointermove', event => {
     if (fine.matches && !paused && tier && event.pointerType !== 'touch') aimLight(event);
   });
-  // The live page starts desaturated. Cut the advancing crest out of that
-  // layer as particles travel through the same current, leaving color behind.
-  let stopRipple, settleName;
-  function ripple(x, y) {
-    const canvas = document.createElement('canvas');
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    const width = innerWidth, height = innerHeight;
-    const reach = Math.hypot(Math.max(x,width-x), Math.max(y,height-y)) + 160;
-    const scale = Math.min(devicePixelRatio, tier === 2 ? 1.5 : 1);
-    const colored = root.hasAttribute('data-prism');
-    const duration = colored ? 1250 : 850;
+  // Four narrow strips share one continuous coordinate around the viewport.
+  // Only shade the pixels near the glass, leaving the page center untouched.
+  let rim, wave, settleName;
+  function createRim() {
+    const layer = document.createElement('div');
+    layer.className = 'liquid-rim';
+    layer.setAttribute('aria-hidden','true');
+    const w = innerWidth, h = innerHeight;
+    const edges = [s => [s,0], s => [w,s], s => [w-s,h], s => [0,h-s]];
+    const sides = Array.from({length:4}, (_,i) => {
+      const canvas = document.createElement('canvas');
+      layer.append(canvas);
+      const length = i % 2 ? h : w;
+      canvas.width = Math.ceil(length / (tier === 2 ? 3 : 4));
+      canvas.height = 56;
+      const context = canvas.getContext('2d');
+      if (!context) return null;
+      return {length, point:edges[i], context, image:context.createImageData(canvas.width,canvas.height)};
+    });
+    if (sides.includes(null)) return;
+    document.body.append(layer);
+    const perimeter = 2 * (w + h);
+    const palette = spectrum().map(hex => hex.slice(1).match(/../g).map(v => parseInt(v,16)));
+    palette.push(palette[3],palette[2],palette[1],palette[0]);
+    const dark = root.dataset.theme === 'dark';
+    let frame, last = 0;
+    function draw(now) {
+      frame = requestAnimationFrame(draw);
+      if (!wave && now - last < (tier === 2 ? 22 : 31)) return;
+      last = now;
+      const time = now * .001;
+      let offset = 0;
+      for (const {length,point,context,image} of sides) {
+        const {width,height,data} = image;
+        for (let i = 0; i < width; i++) {
+          const s = length * i / width;
+          const wet = wave ? wave.coverage(...point(s)) : 1;
+          const u = (offset + s) / perimeter;
+          const a = u * 2 * Math.PI;
+          const tide = Math.sin(3*a - time * .83 + .8 * Math.sin(5*a + time * .62));
+          const roll = Math.sin(7*a + time * 1.19 + 1.2*tide);
+          const eddy = Math.sin(13*a - time * 1.47 + roll);
+          const swell = .5 + .27*tide + .16*roll + .07*eddy;
+          const corner = Math.min(1,s/36,(length-s)/36);
+          const crest = .4 + 16*swell*swell*corner;
+          const echo = .7 + (1 + Math.cos(6*a - time*1.15 + eddy*.38)) * 4.4*corner;
+          const hue = (u*16 + 8 + .68*Math.sin(4*a + time*.65) + time*.56) % 8;
+          const k = Math.floor(hue), f = hue - k;
+          const from = palette[k], to = palette[k+1];
+          const r = from[0] + f*(to[0]-from[0]);
+          const g = from[1] + f*(to[1]-from[1]);
+          const b = from[2] + f*(to[2]-from[2]);
+          // Thin caustics cross a much wider, dimmer band of scattered light.
+          for (let j = 0, p = 4*i; j < height; j++, p += 4*width) {
+            const d = j / (10 + crest*1.36);
+            const primary = (j - crest) / (1 + .13*crest);
+            const secondary = (j - echo) / 1.7;
+            const glint = corner * (.35/(1+primary*primary) + .16/(1+secondary*secondary));
+            const bloom = .47/(1+d*d*2.7) + .48/(1+j*j*.11);
+            const shine = dark ? glint*.82 : 0;
+            data[p] = r + (255-r)*shine;
+            data[p+1] = g + (255-g)*shine;
+            data[p+2] = b + (255-b)*shine;
+            data[p+3] = 255 * wet * (bloom+glint) * (.17+.91*swell) * (1-j/height) * (dark ? 1 : .83);
+          }
+        }
+        context.putImageData(image,0,0);
+        offset += length;
+      }
+    }
+    frame = requestAnimationFrame(draw);
+    return () => { cancelAnimationFrame(frame); layer.remove(); };
+  }
+  function syncRim() {
+    rim?.();
+    rim = null;
+    if (!tier || paused || document.hidden || !root.hasAttribute('data-prism')) return;
+    rim = createRim();
+  }
+  document.addEventListener('visibilitychange', syncRim);
+  document.addEventListener('mission:theme', () => { wave?.finish(); syncRim(); });
+
+  // One playhead drives both the soft desaturation mask and the droplets.
+  // Turning around halfway preserves the same surface, origin and momentum.
+  function ripple(x, y, enabled) {
     const layer = document.createElement('div');
     layer.className = 'color-ripple';
     layer.setAttribute('aria-hidden','true');
+    const mask = document.createElement('canvas');
+    const veil = mask.getContext('2d');
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    if (!ctx || !veil) return;
+    const width = innerWidth, height = innerHeight;
+    const reach = Math.hypot(Math.max(x,width-x), Math.max(y,height-y)) + 90;
+    const scale = Math.min(devicePixelRatio, tier === 2 ? 1.5 : 1);
     canvas.width = width * scale;
     canvas.height = height * scale;
     ctx.scale(scale, scale);
-    layer.append(canvas);
+    // Overscan keeps the soft edge from leaking color at viewport boundaries.
+    mask.width = Math.ceil((width+128)/4);
+    mask.height = Math.ceil((height+128)/4);
+    veil.scale(mask.width/(width+128),mask.height/(height+128));
+    veil.translate(64,64);
+    veil.fillStyle = '#888';
+    layer.append(mask,canvas);
     document.body.append(layer);
-
-    const palette = colored ? spectrum() : [ink()];
-    const count = Math.min(tier === 2 ? 6200 : 3500, Math.round(reach * 5));
+    const palette = spectrum();
+    const count = Math.min(tier === 2 ? 5200 : 3000, Math.round(reach * 4.5));
     const drops = Array.from({length:count}, (_,i) => ({
       angle:i * 2 * Math.PI / count,
       depth:Math.random() ** 2,
       drift:Math.random() - .5,
-      size:.7 + Math.random() ** 3 * 1.65
+      size:.65 + Math.random() ** 3 * 1.5
     }));
-    let start, frame;
+    let position = enabled ? 0 : 1, speed = 0, direction = enabled ? 1 : -1;
+    let last = performance.now(), frame;
+    let t, radius, spread;
+    function surface(a, depth) {
+      const swell = .3 * Math.sin(4*a - 5*t + 2*depth) + .18 * Math.sin(7*a + 6*t + 4*depth);
+      const curl = .12 * Math.sin(11*a + 8*depth - 7*t) + .05 * Math.cos(20*a + 8*t);
+      return radius + spread * (swell + curl - depth * 1.5);
+    }
+    function coverage(px,py) {
+      const r = surface(Math.atan2(py-y,px-x), 0);
+      const distance = r - Math.hypot(px-x,py-y);
+      const f = Math.min(1,Math.max(0,(distance+12)/90));
+      return f*f*(3-2*f);
+    }
     function draw(now) {
-      start ??= now;
-      const t = (now - start) / duration;
-      if (t >= 1 || paused || !tier) return stop();
-      const radius = reach * t * (1.6 - .6 * t);
-      const spread = Math.min(radius * .26, 105);
-      const fade = Math.min(1, t * 13, (1 - t) * 4);
-      // Swells overtake each other. The smaller waves trail the leading edge.
-      function surface(a, depth) {
-        const swell = .3 * Math.sin(4*a - 5*t + 2*depth) + .18 * Math.sin(7*a + 6*t + 4*depth);
-        const curl = .12 * Math.sin(11*a + 8*depth - 7*t) + .05 * Math.cos(20*a + 8*t);
-        return radius + spread * (swell + curl - depth * 1.5);
+      const elapsed = Math.max(0,Math.min(now-last,65));
+      last = now;
+      speed += (direction-speed) * (1-Math.exp(-elapsed/85));
+      position = Math.min(1,Math.max(0,position + speed * elapsed/2050));
+      if (elapsed && position === (direction > 0 ? 1 : 0)) return finish();
+      t = position * (.58 + .42*position*(3-2*position));
+      radius = reach * t;
+      spread = Math.min(radius*.33, (reach-radius)*.5, 96);
+      const fade = Math.min(1,t*9,(1-t)*5);
+      const light = Math.min(1,position*3.4);
+      root.style.setProperty('--wash', (light*light*(3-2*light)).toFixed(3));
+      veil.clearRect(-64,-64,width+128,height+128);
+      veil.beginPath();
+      veil.rect(-64,-64,width+128,height+128);
+      for (let i=0; i<=160; i++) {
+        const a = i*Math.PI/80, r = surface(a,0);
+        const px = x+r*Math.cos(a), py = y+r*Math.sin(a);
+        if (i) veil.lineTo(px,py); else veil.moveTo(px,py);
       }
-      if (colored) {
-        const edge = [];
-        for (let i = 0; i <= 120; i++) {
-          const a = i * Math.PI / 60, r = surface(a,0);
-          edge.push((x + r*Math.cos(a)).toFixed(1) + 'px ' + (y + r*Math.sin(a)).toFixed(1) + 'px');
-        }
-        layer.style.setProperty('--crest','polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,' + edge.join(',') + ')');
-      }
+      veil.fill('evenodd');
       ctx.clearRect(0,0,width,height);
       for (const {angle, depth, drift, size} of drops) {
         const a = angle + .08 * depth * Math.sin(4 * angle + 5 * t) + drift * .03 * t;
@@ -605,31 +707,38 @@
         const px = x + r * Math.cos(a), py = y + r * Math.sin(a);
         if (px < 0 || py < 0 || px > width || py > height) continue;
         ctx.fillStyle = palette[Math.floor((.5 + .49 * Math.sin(a * 3 + depth + 2 * t)) * palette.length)];
-        ctx.globalAlpha = fade * (.95 - depth * .73) * (.79 + .21 * Math.sin(18 * a - 9 * t));
+        ctx.globalAlpha = fade * (.87 - depth * .67) * (.79 + .21 * Math.sin(18 * a - 9 * t));
         ctx.fillRect(px, py, size, size);
       }
       frame = requestAnimationFrame(draw);
     }
-    function stop() {
+    function finish() {
       cancelAnimationFrame(frame);
       layer.remove();
-      stopRipple = null;
+      wave = null;
+      window.MissionTheme.applyColor();
+      root.style.removeProperty('--wash');
     }
-    stopRipple = stop;
-    frame = requestAnimationFrame(draw);
+    draw(last);
+    return {finish, coverage, reverse() { direction *= -1; }};
   }
   wordmark.addEventListener('click', event => {
     if (event.detail) aimLight(event);
-    window.MissionTheme.toggleColor();
-    if (paused || !tier || reduced.matches) return;
-    const rect = wordmark.firstElementChild.getBoundingClientRect();
-    ripple(event.detail ? event.clientX : rect.left + rect.width / 2,
-           event.detail ? event.clientY : rect.top + rect.height / 2);
+    const animate = tier && !paused && !reduced.matches;
+    const enabled = window.MissionTheme.toggleColor(animate);
+    wordmark.setAttribute('aria-pressed',String(enabled));
+    if (!animate) return;
+    if (wave) wave.reverse();
+    else {
+      const rect = wordmark.firstElementChild.getBoundingClientRect();
+      wave = ripple(event.detail ? event.clientX : rect.left + rect.width / 2,
+                    event.detail ? event.clientY : rect.top + rect.height / 2, enabled);
+      if (!wave) window.MissionTheme.applyColor();
+    }
   });
-  addEventListener('pagehide', () => stopRipple?.());
-  addEventListener('resize', () => stopRipple?.());
+  addEventListener('pagehide', () => wave?.finish());
+  addEventListener('resize', () => { wave?.finish(); syncRim(); });
   focusLight(0);
-
   // Keep the liquid color within the ink. Only animate visible titles.
   const titles = $$('.hero-statement p, .wordmark, .client-sign-in strong, ' +
     '.contact-destinations strong, .creative-meta strong, .scene-project strong');
@@ -658,14 +767,15 @@
     [...titles, wordmark].forEach(el => observer.observe(el));
   }
   function syncColor() {
-    stopRipple?.();
+    wave?.finish();
+    syncRim();
     const enabled = root.hasAttribute('data-prism');
     wordmark.setAttribute('aria-pressed', String(enabled));
     settleName?.cancel();
     if (enabled && tier && !paused) {
       settleName = wordmark.querySelector('.letter-base').animate(
-        [{fillOpacity:.42, strokeOpacity:.95}, {fillOpacity:.1, strokeOpacity:.1}],
-        {delay:4300, duration:700, easing:'ease-out', fill:'backwards'}
+        [{fillOpacity:.35, strokeOpacity:.88}, {fillOpacity:.1, strokeOpacity:.1}],
+        {delay:3750, duration:1250, easing:'ease-in-out', fill:'backwards'}
       );
     }
     paintSky();
