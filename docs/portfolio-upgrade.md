@@ -22,13 +22,23 @@ Open `projects.js`, copy the template block, fill it in and set `enabled: true`.
 
 Run `node tests/projects.mjs` to check the entries for missing text, images and broken paths.
 
-These entries are drawn in the browser. A link shared on social media shows the site's general preview, not the project's own. For a project that needs its own preview card, make a page in `projects/<slug>/`, add its card to `work.html`, and list it in `finder.js` and `sitemap.xml`, as the original fifteen do.
+Projects added through `projects.js` share the archive artwork because the browser creates their pages. For a dedicated link preview, add a static page in `projects/<slug>/`, add its card to `work.html` and list it in `finder.js`, `sitemap.html` and `sitemap.xml`.
+
+## Sharing and search
+
+The homepage, archive and case studies include their canonical links, Open Graph tags, X cards and structured data in the HTML. When adding a study, give it a unique title, description, image URL and image description. Run `python3 tests/portfolio.py` to check the static cards and sitemaps.
+
+The 1200 × 630 JPEGs in `img/share/` and the NK. icons are checked in. To change the artwork, edit `scripts/social-cards.cjs` and run `node scripts/social-cards.cjs` with Playwright and Chromium available. Set `CHROMIUM_PATH` if using a local Chromium binary. The wallpaper at `/dots/` keeps its own icon and preview.
+
+## Color mode
+
+Click the footer name or focus it and press Enter or Space. The site remembers this choice independently of the day and night setting. The particle wave respects reduced motion, pause and Eco mode. The white edge, diffusion and mist share the scale of the wordmark in `img/nimsandu.svg`.
 
 ## Project studies
 
 The thirteen software projects and two open-source contributions each have a static page in `projects/<slug>/index.html`. A card leads to its study. The study links to the app and to public source when available. The site needs no build step.
 
-Keep card images and icons grayscale on the home page and in the archive. The expanded gallery and the studies display the originals. The `data-shot` value pairs thumbnails with cover images for browsers that support cross-document view transitions. `study.css` styles the pages. `study.js` draws the small canvas demos on input. `stories.js` powers the longer studies for SemMap, The Poet’s Calendar, Deepbolt and both cutout tools. Code examples are simplified explanations.
+Card images and icons start in grayscale on the home page and in the archive. Color mode restores their original colors. The expanded gallery and the studies display the originals. The `data-shot` value pairs thumbnails with cover images for browsers that support cross-document view transitions. `study.css` styles the pages. `study.js` draws the small canvas demos on input. `stories.js` powers the longer studies for SemMap, The Poet’s Calendar, Deepbolt and both cutout tools. Code examples are simplified explanations.
 
 The Deepbolt and Cozy Dots images show their opening screens. The SemMap screens show a made-up semester and match the ones on semmap.org. BitPaint, Scrapbook and Cutout previews were captured from the corresponding local projects. The Bloom cover comes from [the theme repository](https://github.com/nimsandu/spicetify-bloom). The Latin font files and accompanying OFL licenses are in `fonts/`.
 

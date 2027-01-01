@@ -169,7 +169,7 @@ window.createJourney = function createJourney({ ink, reportLoad, onScroll, arriv
 
   /* Scroll depth. Positions are measured when the layout changes, never while scrolling. */
   const portrait=$('.hero-portrait'), name=$('#home h1'), statement=$('.hero-statement');
-  const nodes=$$('.scene-project'), help=$('.scene-help');
+  const nodes=$$('.scene-project');
   const headings=$$('.section-kicker').map(el=>({el,title:el.parentElement.querySelector('h2 em'),top:0}));
   const creative=$$('.creative-item');
   const gallery={el:$('.creative-grid')}, phone={el:$('.semmap-display'),part:$('.semmap-display .phone')};
@@ -210,7 +210,6 @@ window.createJourney = function createJourney({ ink, reportLoad, onScroll, arriv
     put(statement,'translate','0 '+px(-depth*58*amount));
     dissolve=clamp((y-(small ? 730 : 65))/(small ? 420 : 540))*amount;
     nodes.forEach((node,i)=>put(node,'translate','0 '+px((i ? 42 : -42)*dissolve)));
-    if (scenes) put(help,'opacity',String(Math.round(clamp(1-scenes.pourAt(y)*7)*100)/100));
   }
   function parallax(y) {
     moveTrack(y);
@@ -243,7 +242,6 @@ window.createJourney = function createJourney({ ink, reportLoad, onScroll, arriv
   }
   function settle() {
     for (const el of [portrait,name,statement,...nodes,phone.part,film.part,...creative,...headings.map(({title})=>title)]) put(el,'translate','');
-    put(help,'opacity','');
     lookX=lookY=dissolve=0;
   }
 
@@ -352,7 +350,9 @@ window.createJourney = function createJourney({ ink, reportLoad, onScroll, arriv
   });
   addEventListener('hashchange',()=>{ if (location.hash==='#all-projects') seek(last,true); });
   document.fonts?.ready.then(schedule);
-  document.addEventListener('mission:theme',()=>{ stale=true; wake(); });
+  function repaint() { stale=true; wake(); }
+  document.addEventListener('mission:theme',repaint);
+  document.addEventListener('mission:color',repaint);
   document.addEventListener('visibilitychange',()=>{ previous=drawn=0; wake(); });
   // Late images or fonts can move everything below them.
   if ('ResizeObserver' in window) new ResizeObserver(schedule).observe($('main'));

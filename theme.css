@@ -46,7 +46,10 @@
   left:3%;
   right:3%;
   align-items:center;
-  gap:10px;
+}
+
+@media(min-width:761px) {
+  .discipline-map .lab-controls { bottom:28px; }
 }
 
 .discipline-map .shape-controls {
@@ -148,12 +151,6 @@
   left:auto;
 }
 
-.scene-help {
-  font:6px var(--mono);
-  color:var(--muted);
-  opacity:.7;
-}
-
 .story-feature {
   display:grid;
   grid-template-columns:1.4fr 1fr;
@@ -175,13 +172,13 @@
   height:100%;
   width:100%;
   object-fit:cover;
-  filter:grayscale(1) brightness(.85);
+  filter:grayscale(var(--photo-gray,1)) brightness(.85);
   transition:transform 1s var(--ease),filter .4s;
 }
 
 .story-feature:hover img {
   transform:scale(1.03);
-  filter:grayscale(1);
+  filter:grayscale(var(--photo-gray,1));
 }
 
 .story-play {
@@ -377,20 +374,6 @@
   color:var(--muted);
 }
 
-.contact-support {
-  align-items:center;
-  min-height:44px;
-  font-size:12px;
-  color:var(--muted);
-  display:flex;
-  gap:20px;
-  margin-top:25px;
-}
-
-.contact-support span {
-  color:var(--text);
-}
-
 .refined-footer {
   padding-top:27px;
   padding-bottom:75px;
@@ -463,7 +446,7 @@ images retain their monochrome treatment. */
 }
 
 [data-theme="light"] .hero-portrait img {
-  filter:grayscale(1) invert(1);
+  filter:grayscale(var(--photo-gray,1)) invert(1);
   mix-blend-mode:multiply;
   mask-image:linear-gradient(to right,transparent,#000 15%,#000 45%,transparent 94%),linear-gradient(to bottom,transparent,#000 14%,#000 65%,transparent);
   mask-composite:intersect;
@@ -756,15 +739,11 @@ images retain their monochrome treatment. */
   .discipline-map .lab-controls {
     left:0;
     right:0;
-    gap:9px;
   }
   .discipline-map .shape-controls button {
     font-size:7px;
     padding:11px 5px;
     min-height:42px;
-  }
-  .scene-help {
-    font-size:5px;
   }
   .story-feature {
     grid-template-columns:1fr;
@@ -822,11 +801,6 @@ images retain their monochrome treatment. */
   }
   .contact-destinations a>span {
     font-size:9px;
-  }
-  .contact-support {
-    font-size:10px;
-    flex-wrap:wrap;
-    gap:8px 15px;
   }
   .contact-refined {
     padding-bottom:45px;
@@ -890,7 +864,7 @@ images retain their monochrome treatment. */
 .institution-grid { display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:-10px 0 45px; }
 .institution-card { display:flex;align-items:center;gap:24px;padding:26px;border:1px solid var(--line);background:var(--panel); }
 .institution-mark { width:76px;height:88px;padding:12px 14px;background:#f1f1ec;display:flex;align-items:center;justify-content:center;flex-shrink:0; }
-.institution-mark img { width:48px;height:64px;object-fit:contain;filter:grayscale(1); }
+.institution-mark img { width:48px;height:64px;object-fit:contain;filter:grayscale(var(--photo-gray,1)); }
 .institution-card .eyebrow { font-size:6px; }
 .institution-card h3 { font-size:18px;line-height:1.35;letter-spacing:-.035em;margin:9px 0; }
 .institution-card p { font-size:10px;line-height:1.8; }
@@ -899,10 +873,8 @@ images retain their monochrome treatment. */
 /* Slide one highlight beneath the discipline buttons. */
 .discipline-map .shape-controls { position:relative; isolation:isolate; }
 .discipline-map .shape-controls button { font-size:10px; }
-.discipline-map .scene-node-meta,.discipline-map .scene-skillset>.eyebrow,
-.discipline-map .scene-help { font-size:8px; }
+.discipline-map .scene-node-meta,.discipline-map .scene-skillset>.eyebrow { font-size:8px; }
 .discipline-map #sceneSkills span { font-size:9px; }
-.scene-help { opacity:1; }
 @supports selector(:has(*)) {
   .shape-controls::before {
     content:'';
@@ -924,7 +896,6 @@ images retain their monochrome treatment. */
 @media (min-width:761px) and (max-height:870px) {
   .discipline-map { top:180px; height:clamp(452px,calc(100svh - 240px),575px); }
   .discipline-map .scene-skillset { top:24px; }
-  .discipline-map .lab-controls { gap:6px; }
 }
 @media (min-width:761px) and (max-width:1100px) {
   .discipline-map .shape-controls button { font-size:8px; }
@@ -1046,7 +1017,7 @@ html:has(.finder[open]) { overflow:hidden; }
   text-align:center;
   align-content:center;
 }
-.finder-art img { width:100%; height:min(25dvh,200px); object-fit:contain; filter:grayscale(1); }
+.finder-art img { width:100%; height:min(25dvh,200px); object-fit:contain; filter:grayscale(var(--photo-gray,1)); }
 .finder-art span { font:72px var(--serif); }
 .finder-art small { display:block; margin-top:18px; font:11px var(--mono); text-transform:uppercase; }
 @media(max-width:1220px) {
@@ -1119,7 +1090,7 @@ html:has(.finder[open]) { overflow:hidden; }
   position:absolute;
   inset:0 0 0 36%;
   background:url(/img/projects/poetry-calendar-small.webp) center 32% / cover;
-  filter:grayscale(1);
+  filter:grayscale(var(--photo-gray,1));
   mask-image:linear-gradient(90deg,transparent 8%,#000 58%);
   z-index:-1;
   transition:scale .75s var(--ease);
@@ -1143,7 +1114,183 @@ html:has(.finder[open]) { overflow:hidden; }
   .work-filters button:nth-child(n+4) { grid-column:span 3; }
 }
 
-/* Keep the drag hint clear of the divider below the hero. */
-@media(min-width:761px) {
-  .discipline-map .lab-controls { translate:0 -16px; }
+/* Nimsandu is the color switch. Both the sharp edge and diffusion scale with the type. */
+.footer-mark {
+  display:block;
+  overflow:hidden;
+  width:100%;
+  max-width:1500px;
+  margin:0 auto;
+  min-height:44px;
+  padding:clamp(10px,2.5vw,42px) var(--gutter) 0;
+  user-select:none;
+  --rose:var(--text);
+  --iris:var(--text);
+  --blue:var(--text);
+  --ice:var(--text);
+}
+.footer-mark:focus-visible { outline-offset:-3px; }
+.footer-mark svg { display:block; width:100%; overflow:visible; pointer-events:none; }
+.letter-base {
+  fill:color-mix(in srgb,var(--text) 6%,var(--space));
+  stroke:var(--text);
+  stroke-opacity:.04;
+  stroke-width:.8;
+}
+.footer-mark stop { transition:stop-color .65s; }
+#glint stop { stop-color:var(--text); }
+.letter-light { opacity:0; transition:opacity .28s ease-out; }
+.footer-mark:focus-visible .letter-light { opacity:.92; }
+@media (hover:hover) and (pointer:fine) {
+  .footer-mark:hover .letter-light { opacity:1; transition-duration:.095s; }
+}
+[data-prism] .letter-base {
+  fill:url(#spectrum);
+  fill-opacity:.1;
+  stroke:url(#spectrum);
+  stroke-opacity:.1;
+}
+[data-prism] .letter-light g[clip-path] use:first-child { opacity:.24; }
+[data-prism] .letter-light g[clip-path] use:last-child { opacity:.8; }
+[data-prism] .footer-mark {
+  --rose:var(--prism-ember);
+  --iris:var(--prism-dusk);
+  --blue:var(--prism-sky);
+  --ice:var(--prism-sun);
+}
+
+@keyframes refraction {
+  0%,100% { stop-color:var(--rose); }
+  25% { stop-color:var(--iris); }
+  50% { stop-color:var(--blue); }
+  75% { stop-color:var(--ice); }
+}
+[data-prism]:not([data-quality=eco]) body:not(.motion-paused) .prism-visible #spectrum stop {
+  animation:refraction 9s ease-in-out var(--offset,0s) infinite;
+}
+.footer-mark #spectrum stop:nth-child(2) { --offset:-2.25s; }
+.footer-mark #spectrum stop:nth-child(3) { --offset:-4.5s; }
+.footer-mark #spectrum stop:nth-child(4) { --offset:-6.75s; }
+
+/* Light sampled from the portrait, with the tonal range reversed on paper. */
+:root[data-prism] {
+  --photo-gray:0;
+  --prism-ember:#ff5062;
+  --prism-dusk:#c28ee6;
+  --prism-sky:#51c1ff;
+  --prism-sun:#ffda74;
+  --prism-horizon:#ff8244;
+  --prism-accent:#ffb565;
+  --button-ink:#201224;
+  --button-fill:linear-gradient(116deg,#ffe38b,#ff995b 54%,#ff737d);
+  --button-shadow:#ff602e4d;
+}
+:root[data-prism][data-theme=light] {
+  --prism-ember:#006b88;
+  --prism-dusk:#614196;
+  --prism-sky:#9f364e;
+  --prism-sun:#10397d;
+  --prism-horizon:#006499;
+  --prism-accent:#005b93;
+  --button-ink:#fff;
+  --button-fill:linear-gradient(116deg,#143675,#004f93 54%,#006e77);
+  --button-shadow:#006ab338;
+}
+
+@keyframes liquid-type {
+  0%,100% { background-position:5% 65%,95% 26%,30% 92%,76% 32%; }
+  29% { background-position:43% 24%,66% 68%,81% 15%,12% 78%; }
+  62% { background-position:80% 54%,4% 64%,57% 15%,23% 40%; }
+  83% { background-position:39% 74%,25% 28%,11% 72%,83% 55%; }
+}
+@supports (background-clip:text) {
+  [data-prism] .prism-ink {
+    background-image:
+      radial-gradient(ellipse 26% 36% at center,var(--prism-sun) 12%,transparent),
+      radial-gradient(ellipse 27% 40% at center,var(--prism-ember) 18%,transparent),
+      radial-gradient(ellipse 25% 38% at center,var(--prism-sky) 10%,transparent),
+      linear-gradient(113deg,var(--prism-sky),var(--prism-dusk) 23%,var(--prism-ember) 41%,var(--prism-horizon) 60%,var(--prism-sun) 84%);
+    background-position:5% 65%,95% 26%,30% 92%,76% 32%;
+    background-size:182% 235%, 179% 256%, 200% 261%, 230% 220%;
+    background-clip:text;
+    -webkit-text-fill-color:transparent;
+    background-color:var(--prism-accent);
+    animation:liquid-type 8.5s ease-in-out infinite;
+    animation-play-state:paused;
+  }
+  [data-prism] :is(h2,.contact-destinations,.hero-statement) .prism-ink { animation-delay:-4s; }
+  [data-prism] :is(h3.prism-ink,em .prism-ink,.wordmark,.scene-project strong) { animation-delay:-5.2s; }
+  [data-prism] :is(h1,h2,h3) span.prism-ink { padding-block:.18em; }
+  [data-prism] em .prism-ink { padding-inline:.12em; margin-inline:-.12em; }
+  [data-prism] .prism-ink::selection { -webkit-text-fill-color:var(--space); background:var(--text); }
+  [data-prism] .prism-ink :is(a,span:last-child) { -webkit-text-fill-color:currentColor; }
+  [data-prism]:not([data-quality=eco]) body:not(.motion-paused) .prism-ink.prism-visible {
+    animation-play-state:running;
+  }
+}
+[data-prism] :is(.text-link,.eyebrow,.study-link,.site-nav nav a[aria-current],.mobile-menu a,.poet-action,.next-study>span,.contact-mail button) {
+  color:var(--prism-accent);
+}
+[data-prism] .signal-dot {
+  background:var(--prism-sun);
+  box-shadow:0 0 9px var(--prism-sky);
+}
+[data-prism] .reading-progress { background:var(--prism-accent); }
+[data-prism] #starfield { opacity:1; }
+[data-prism] .hero-statement p { text-shadow:none; }
+[data-prism][data-theme=light] .hero-statement {
+  --prism-ember:#00465f;
+  --prism-sun:#0a2657;
+  --prism-sky:#762338;
+}
+[data-prism] .contact-destinations strong>span { color:var(--prism-horizon); }
+[data-prism] :is(.text-link,.site-nav nav a,.contact-mail button,.find-work,.theme-toggle,.mission-status button):is(:hover,:focus-visible) {
+  color:var(--prism-sun);
+}
+
+/* Filled controls always use opaque ink, including when hovered or selected. */
+:root[data-prism] .shape-controls::before { display:none; }
+:root[data-prism] :is(.small-control,.shape-controls button,.work-filters button,.reel-controls>button,.lab-buttons button) {
+  background:var(--panel);
+  color:var(--text);
+  border-color:color-mix(in srgb,var(--prism-horizon) 50%,var(--line));
+}
+:root[data-prism] :is(.discipline-tabs,.shape-controls,.work-filters,.lab-buttons) button[aria-pressed=false] {
+  color:var(--text);
+}
+:root[data-prism] :is(.nav-contact,.primary-link,.start-project,.mobile-menu a:last-child,.archive-slide .study-link,
+  .shape-controls button[aria-pressed=true],.discipline-tabs button[aria-pressed=true],.work-filters button[aria-pressed=true],
+  .lab-buttons button[aria-pressed=true],.mode-options button[aria-pressed=true],.lab [data-add],
+  .reel-controls>button:hover:not([aria-disabled=true]),.small-control:hover) {
+  background:var(--button-fill);
+  color:var(--button-ink);
+  -webkit-text-fill-color:currentColor;
+  border-color:transparent;
+  box-shadow:0 4px 23px -5px var(--button-shadow), inset 0 1px 0 #ffffff50;
+}
+:root[data-prism] :is(.nav-contact,.primary-link,.start-project,.scene-project,.archive-slide .study-link,
+  .shape-controls button,.discipline-tabs button,.work-filters button,.small-control,.lab-buttons button,.client-sign-in):is(:hover,:focus-visible) {
+  border-color:var(--prism-horizon);
+}
+:root[data-prism] .start-project :is(strong,i,span) { color:inherit; }
+:root[data-prism] .start-panel { border-color:color-mix(in srgb,var(--prism-horizon) 34%,var(--line)); }
+:root[data-prism] .site-nav nav a[aria-current]::after { background:var(--prism-accent); }
+
+.color-ripple::before,.color-ripple canvas {
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+.color-ripple canvas { z-index:1102; }
+/* Neutral color preserves the live page's luminance outside the wave. */
+@supports (mix-blend-mode:color) and (clip-path:polygon(evenodd,0 0,100% 0,100% 100%)) {
+  [data-prism] .color-ripple::before {
+    content:'';
+    z-index:1101;
+    background:#888;
+    mix-blend-mode:color;
+    clip-path:var(--crest,none);
+  }
 }

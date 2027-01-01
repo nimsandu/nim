@@ -364,7 +364,7 @@ p {
   height:100%;
   object-fit:cover;
   object-position:center 38%;
-  filter:grayscale(1) brightness(.63) contrast(1.14);
+  filter:grayscale(var(--photo-gray,1)) brightness(.63) contrast(1.14);
   mask-image:linear-gradient(to right,transparent,#000 18%,#000c 42%,#0003 68%,transparent 94%),linear-gradient(to bottom,transparent,#000 12%,#000 67%,transparent);
   mask-composite:intersect;
   -webkit-mask-composite:source-in;
@@ -896,12 +896,12 @@ p {
   aspect-ratio:1.75;
   width:100%;
   object-fit:cover;
-  filter:grayscale(1) brightness(.88);
+  filter:grayscale(var(--photo-gray,1)) brightness(.88);
   transition:filter .8s,transform 1s;
 }
 
 .software-tile:hover>img {
-  filter:grayscale(1);
+  filter:grayscale(var(--photo-gray,1));
   transform:scale(1.025);
 }
 
@@ -1078,7 +1078,7 @@ p {
   height:100%;
   width:100%;
   object-fit:contain;
-  filter:grayscale(1);
+  filter:grayscale(var(--photo-gray,1));
   transition:transform 1s var(--ease);
 }
 
@@ -1115,12 +1115,12 @@ p {
   width:100%;
   height:230px;
   object-fit:cover;
-  filter:grayscale(1) brightness(.7);
+  filter:grayscale(var(--photo-gray,1)) brightness(.7);
   transition:filter .5s;
 }
 
 .motion-links a:hover img {
-  filter:grayscale(1) brightness(1);
+  filter:grayscale(var(--photo-gray,1)) brightness(1);
 }
 
 .motion-links a>span:not(.image-reveal) {
@@ -1402,12 +1402,12 @@ p {
   height:100%;
   width:100%;
   object-fit:cover;
-  filter:grayscale(1);
+  filter:grayscale(var(--photo-gray,1));
   transition:transform .8s var(--ease),filter .55s;
 }
 
 .index-card:is(:hover,:focus-within) .index-visual img {
-  filter:grayscale(1);
+  filter:grayscale(var(--photo-gray,1));
   transform:scale(1.035);
 }
 
@@ -1738,7 +1738,7 @@ p {
   }
   .hero-portrait img {
     object-position:center 35%;
-    filter:grayscale(1) brightness(.72) contrast(1.05);
+    filter:grayscale(var(--photo-gray,1)) brightness(.72) contrast(1.05);
     mask-image:linear-gradient(to bottom,transparent,#000 7%,#000 25%,#000b 52%,transparent 95%);
     -webkit-mask-image:linear-gradient(to bottom,transparent,#000 7%,#000 25%,#000b 52%,transparent 95%);
   }
@@ -2195,7 +2195,7 @@ body.motion-paused .tilt-surface {
   width:100%;
   max-height:600px;
   object-fit:contain;
-  filter:grayscale(1);
+  filter:grayscale(var(--photo-gray,1));
 }
 
 @media(max-width:420px) {
@@ -2223,7 +2223,7 @@ body.motion-paused .tilt-surface {
 }
 img.project-icon {
   border-radius:22%;
-  filter:grayscale(1);
+  filter:grayscale(var(--photo-gray,1));
   transition:filter .4s;
 }
 
@@ -2242,7 +2242,7 @@ img.project-icon {
 }
 .software-tile p { font-size:12px; max-width:38ch; }
 .software-tile>div:first-child { min-height:185px; }
-.software-tile:focus-visible>img { filter:grayscale(1); }
+.software-tile:focus-visible>img { filter:grayscale(var(--photo-gray,1)); }
 .semmap-display {
   background-image:radial-gradient(ellipse,#34373c,transparent 68%);
 }
@@ -2259,7 +2259,7 @@ img.project-icon {
   transition:transform .75s var(--ease);
 }
 .phone img {
-  filter:grayscale(1);
+  filter:grayscale(var(--photo-gray,1));
   width:100%;
   height:auto;
   border-radius:26px;
@@ -2377,7 +2377,6 @@ img.project-icon {
 .quality option { color:var(--text); background:var(--space); }
 .mission-status button:disabled { cursor:default; }
 .motion-paused #sculpture { cursor:default; }
-.motion-paused .scene-help { visibility:hidden; }
 #sculpture { touch-action:pan-y pinch-zoom; }
 html:has(.motion-paused) { scroll-behavior:auto; }
 [data-quality="eco"] :is(.display-orbit,.contact-signal i,.energy-path) { animation:none; }
@@ -2481,7 +2480,7 @@ html:has(.motion-paused)::view-transition-new(*) { animation:none!important; }
 }
 
 .image-reveals :is(.poet-window,.bloom-preview,.frame,.phone,.index-visual,.creative-image,.story-image,.motion-links) .image-reveal::after {
-  filter:grayscale(1);
+  filter:grayscale(var(--photo-gray,1));
 }
 
 .image-reveals .image-reveal:not([data-image-state]) img { opacity:0; }
