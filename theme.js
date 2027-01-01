@@ -111,23 +111,29 @@
   }
   // This preference is independent of the day/night theme.
   const colorKey = 'mission-prism';
-  function setColor(enabled) {
-    if (enabled === root.hasAttribute('data-prism')) return;
-    root.toggleAttribute('data-prism', enabled);
+  // Save the choice immediately, but keep the live palette during the return wave.
+  let colorTarget = false;
+  function applyColor(forceSync = false) {
+    if (!forceSync && colorTarget === root.hasAttribute('data-prism')) return;
+    root.toggleAttribute('data-prism', colorTarget);
     document.dispatchEvent(new Event('mission:color'));
   }
   function restoreColor() {
-    try { setColor(localStorage.getItem(colorKey) === 'true'); } catch {}
+    const previous = colorTarget;
+    try { colorTarget = localStorage.getItem(colorKey) === 'true'; } catch {}
+    // Another tab can switch back on before a local return wave finishes.
+    applyColor(previous !== colorTarget);
   }
-  function toggleColor() {
-    const enabled = !root.hasAttribute('data-prism');
-    setColor(enabled);
-    try { localStorage.setItem(colorKey, String(enabled)); } catch {}
+  function toggleColor(deferOff = false) {
+    colorTarget = !colorTarget;
+    try { localStorage.setItem(colorKey, String(colorTarget)); } catch {}
+    if (colorTarget || !deferOff) applyColor();
+    return colorTarget;
   }
   restoreColor();
   addEventListener('pageshow', e => { if (e.persisted) restoreColor(); });
   addEventListener('storage', e => { if (!e.key || e.key === colorKey) restoreColor(); });
-  window.MissionTheme = Object.freeze({ resolve, apply, toggleColor, get mode() { return mode; } });
+  window.MissionTheme = Object.freeze({ resolve, apply, toggleColor, applyColor, get mode() { return mode; } });
   apply();
   document.addEventListener('DOMContentLoaded', () => {
     apply();
