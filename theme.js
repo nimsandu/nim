@@ -109,7 +109,25 @@
     const next = root.dataset.theme === 'light' ? 'dark' : 'light';
     apply(next === resolve('auto') ? 'auto' : next, true);
   }
-  window.MissionTheme = Object.freeze({ resolve, apply, get mode() { return mode; } });
+  // This preference is independent of the day/night theme.
+  const colorKey = 'mission-prism';
+  function setColor(enabled) {
+    if (enabled === root.hasAttribute('data-prism')) return;
+    root.toggleAttribute('data-prism', enabled);
+    document.dispatchEvent(new Event('mission:color'));
+  }
+  function restoreColor() {
+    try { setColor(localStorage.getItem(colorKey) === 'true'); } catch {}
+  }
+  function toggleColor() {
+    const enabled = !root.hasAttribute('data-prism');
+    setColor(enabled);
+    try { localStorage.setItem(colorKey, String(enabled)); } catch {}
+  }
+  restoreColor();
+  addEventListener('pageshow', e => { if (e.persisted) restoreColor(); });
+  addEventListener('storage', e => { if (!e.key || e.key === colorKey) restoreColor(); });
+  window.MissionTheme = Object.freeze({ resolve, apply, toggleColor, get mode() { return mode; } });
   apply();
   document.addEventListener('DOMContentLoaded', () => {
     apply();

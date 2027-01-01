@@ -25,6 +25,7 @@
   const menuButton = $('.menu-toggle');
   const main = $('main');
   const footer = $('.site-footer');
+  const wordmark = document.createElement('button');
   const toggleMotion = $('#motionToggle');
   const progress = $('.reading-progress');
   function setMenu(open, restore = false) {
@@ -32,7 +33,7 @@
     menuButton.setAttribute('aria-expanded', String(open));
     menuButton.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
     main.inert = open;
-    footer.inert = open;
+    footer.inert = wordmark.inert = open;
     $('.mission-status').inert = open;
     document.body.style.overflow = open ? 'hidden' : '';
     if (open) menu.querySelector('a')?.focus();
@@ -349,18 +350,26 @@
   let tier;
   const ink = () => root.dataset.theme === 'light' ? '#23272b' : '#edeff0';
 
+  function spectrum() {
+    const style = getComputedStyle(root);
+    return ['sun','horizon','ember','dusk','sky'].map(key => style.getPropertyValue('--prism-' + key).trim());
+  }
+
   // The sparse background needs one paint per resize or theme, not a full-screen canvas every frame.
   function paintSky() {
     if (!sky) return;
     stars.width = innerWidth;
     stars.height = innerHeight;
-    sky.fillStyle = ink();
+    const colored = root.hasAttribute('data-prism');
+    const palette = colored ? spectrum() : [ink()];
     let seed = 42;
     function random() { seed = (1664525 * seed + 1013904223) >>> 0; return seed / 4294967296; }
     for (let i = 0; i < Math.min(180, innerWidth / 8); i++) {
       const size = random() > .7 ? 1.5 : 1;
-      sky.globalAlpha = .12 + random() * .36;
-      sky.fillRect(random() * stars.width, random() * stars.height, size, size);
+      sky.fillStyle = palette[i % palette.length];
+      sky.globalAlpha = (colored ? .38 : .12) + random() * (colored ? .58 : .36);
+      const side = colored ? size * 1.35 : size;
+      sky.fillRect(random() * stars.width, random() * stars.height, side, side);
     }
   }
   function applyTier(value) {
@@ -408,6 +417,8 @@
     toggleMotion.textContent = reduced.matches ? 'Reduced motion' : paused ? 'Resume motion' : 'Pause motion';
     journey?.mode(tier,paused);
     if (paused) {
+      stopRipple?.();
+      settleName?.cancel();
       delete root.dataset.landingIntro;
       for (const effect of running.values()) effect.cancel();
     }
@@ -456,9 +467,214 @@
     if (finder?.dialog.open) finder.dialog.close();
     else openFinder();
   });
+  // All dimensions in the light field are relative to the 1200-unit wordmark.
+  wordmark.type = 'button';
+  wordmark.className = 'footer-mark';
+  wordmark.setAttribute('aria-label', 'Nimsandu · Color mode');
+  wordmark.innerHTML = `
+    <svg viewBox="-3 -5 1206 139" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="letter-face"><use href="/img/nimsandu.svg#name"/></clipPath>
+        <linearGradient id="spectrum" x2="1" y2=".35" spreadMethod="reflect">
+          <stop stop-color="var(--rose)"/><stop offset=".26" stop-color="var(--iris)"/>
+          <stop offset=".53" stop-color="var(--blue)"/><stop offset=".72" stop-color="var(--ice)"/>
+          <stop offset="1" stop-color="var(--rose)"/>
+        </linearGradient>
+        <radialGradient id="edge" gradientUnits="userSpaceOnUse" r="168">
+          <stop stop-color="white"/><stop offset=".12" stop-color="white" stop-opacity=".68"/>
+          <stop offset="1" stop-color="white" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="glint" gradientUnits="userSpaceOnUse" r="62">
+          <stop stop-color="white"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+        </radialGradient>
+        <mask id="edge-falloff" maskUnits="userSpaceOnUse" x="-48" y="-48" width="1296" height="264">
+          <rect x="-48" y="-48" width="1296" height="264" fill="url(#edge)"/>
+        </mask>
+        <filter id="diffusion" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="5.6"/></filter>
+        <filter id="letter-mist" x="-4%" y="-28%" width="108%" height="156%" color-interpolation-filters="sRGB">
+          <feGaussianBlur stdDeviation="14" result="haze"/>
+          <feTurbulence type="fractalNoise" baseFrequency=".021 .032" numOctaves="3" seed="7" result="texture"/>
+          <feComposite in="haze" in2="texture" operator="in"/>
+        </filter>
+      </defs>
+      <use class="letter-base" href="/img/nimsandu.svg#name"/>
+      <g class="letter-light" fill="none" stroke-linejoin="round">
+        <g mask="url(#edge-falloff)" stroke="url(#spectrum)">
+          <use href="/img/nimsandu.svg#name" stroke="var(--text)" stroke-width="14" filter="url(#letter-mist)" opacity=".15"/>
+          <!-- Diffuse across the edge, with a second, stronger reflection inside the face. -->
+          <use href="/img/nimsandu.svg#name" stroke-width="6" filter="url(#diffusion)" opacity=".22"/>
+          <g clip-path="url(#letter-face)">
+            <use href="/img/nimsandu.svg#name" fill="url(#spectrum)" opacity=".047"/>
+            <use href="/img/nimsandu.svg#name" stroke-width="6" filter="url(#diffusion)" opacity=".31"/>
+          </g>
+          <use href="/img/nimsandu.svg#name" stroke-width=".94"/>
+        </g>
+        <use href="/img/nimsandu.svg#name" stroke="url(#glint)" stroke-width="1.3"/>
+      </g>
+    </svg>`;
+  footer.before(wordmark);
+  // The fine glint catches up first. The diffused light follows a little later.
+  const lights = [
+    { gradient:wordmark.querySelector('#glint'), x:630, y:60, decay:19 },
+    { gradient:wordmark.querySelector('#edge'), x:630, y:60, decay:38 }
+  ];
+  let frame = 0, previous = 0, pointer, targetX = 630, targetY = 60;
+  function focusLight(now) {
+    if (pointer) {
+      const svg = wordmark.firstElementChild;
+      const rect = svg.getBoundingClientRect(), view = svg.viewBox.baseVal;
+      targetX = (pointer.clientX - rect.left) * view.width / rect.width + view.x;
+      targetY = (pointer.clientY - rect.top) * view.height / rect.height + view.y;
+      pointer = null;
+    }
+    const dt = previous ? now - previous : 16;
+    let moving = false;
+    lights.forEach(light => {
+      const k = paused || !tier ? 1 : 1 - Math.exp(-dt / light.decay);
+      light.x += (targetX - light.x) * k;
+      light.y += (targetY - light.y) * k;
+      light.gradient.setAttribute('cx', light.x.toFixed(2));
+      light.gradient.setAttribute('cy', light.y.toFixed(2));
+      moving ||= Math.hypot(targetX - light.x, targetY - light.y) > .1;
+    });
+    previous = moving ? now : 0;
+    frame = moving ? requestAnimationFrame(focusLight) : 0;
+  }
+  function aimLight(event) {
+    pointer = event;
+    if (!frame) frame = requestAnimationFrame(focusLight);
+  }
+  wordmark.addEventListener('pointermove', event => {
+    if (fine.matches && !paused && tier && event.pointerType !== 'touch') aimLight(event);
+  });
+  // The live page starts desaturated. Cut the advancing crest out of that
+  // layer as particles travel through the same current, leaving color behind.
+  let stopRipple, settleName;
+  function ripple(x, y) {
+    const canvas = document.createElement('canvas');
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+    const width = innerWidth, height = innerHeight;
+    const reach = Math.hypot(Math.max(x,width-x), Math.max(y,height-y)) + 160;
+    const scale = Math.min(devicePixelRatio, tier === 2 ? 1.5 : 1);
+    const colored = root.hasAttribute('data-prism');
+    const duration = colored ? 1250 : 850;
+    const layer = document.createElement('div');
+    layer.className = 'color-ripple';
+    layer.setAttribute('aria-hidden','true');
+    canvas.width = width * scale;
+    canvas.height = height * scale;
+    ctx.scale(scale, scale);
+    layer.append(canvas);
+    document.body.append(layer);
+
+    const palette = colored ? spectrum() : [ink()];
+    const count = Math.min(tier === 2 ? 6200 : 3500, Math.round(reach * 5));
+    const drops = Array.from({length:count}, (_,i) => ({
+      angle:i * 2 * Math.PI / count,
+      depth:Math.random() ** 2,
+      drift:Math.random() - .5,
+      size:.7 + Math.random() ** 3 * 1.65
+    }));
+    let start, frame;
+    function draw(now) {
+      start ??= now;
+      const t = (now - start) / duration;
+      if (t >= 1 || paused || !tier) return stop();
+      const radius = reach * t * (1.6 - .6 * t);
+      const spread = Math.min(radius * .26, 105);
+      const fade = Math.min(1, t * 13, (1 - t) * 4);
+      // Swells overtake each other. The smaller waves trail the leading edge.
+      function surface(a, depth) {
+        const swell = .3 * Math.sin(4*a - 5*t + 2*depth) + .18 * Math.sin(7*a + 6*t + 4*depth);
+        const curl = .12 * Math.sin(11*a + 8*depth - 7*t) + .05 * Math.cos(20*a + 8*t);
+        return radius + spread * (swell + curl - depth * 1.5);
+      }
+      if (colored) {
+        const edge = [];
+        for (let i = 0; i <= 120; i++) {
+          const a = i * Math.PI / 60, r = surface(a,0);
+          edge.push((x + r*Math.cos(a)).toFixed(1) + 'px ' + (y + r*Math.sin(a)).toFixed(1) + 'px');
+        }
+        layer.style.setProperty('--crest','polygon(evenodd,0 0,100% 0,100% 100%,0 100%,0 0,' + edge.join(',') + ')');
+      }
+      ctx.clearRect(0,0,width,height);
+      for (const {angle, depth, drift, size} of drops) {
+        const a = angle + .08 * depth * Math.sin(4 * angle + 5 * t) + drift * .03 * t;
+        const r = surface(a,depth) + spread * drift * (.06 + .32 * depth);
+        const px = x + r * Math.cos(a), py = y + r * Math.sin(a);
+        if (px < 0 || py < 0 || px > width || py > height) continue;
+        ctx.fillStyle = palette[Math.floor((.5 + .49 * Math.sin(a * 3 + depth + 2 * t)) * palette.length)];
+        ctx.globalAlpha = fade * (.95 - depth * .73) * (.79 + .21 * Math.sin(18 * a - 9 * t));
+        ctx.fillRect(px, py, size, size);
+      }
+      frame = requestAnimationFrame(draw);
+    }
+    function stop() {
+      cancelAnimationFrame(frame);
+      layer.remove();
+      stopRipple = null;
+    }
+    stopRipple = stop;
+    frame = requestAnimationFrame(draw);
+  }
+  wordmark.addEventListener('click', event => {
+    if (event.detail) aimLight(event);
+    window.MissionTheme.toggleColor();
+    if (paused || !tier || reduced.matches) return;
+    const rect = wordmark.firstElementChild.getBoundingClientRect();
+    ripple(event.detail ? event.clientX : rect.left + rect.width / 2,
+           event.detail ? event.clientY : rect.top + rect.height / 2);
+  });
+  addEventListener('pagehide', () => stopRipple?.());
+  addEventListener('resize', () => stopRipple?.());
+  focusLight(0);
+
+  // Keep the liquid color within the ink. Only animate visible titles.
+  const titles = $$('.hero-statement p, .wordmark, .client-sign-in strong, ' +
+    '.contact-destinations strong, .creative-meta strong, .scene-project strong');
+  // A transformed italic line must never be painted into its parent's text mask.
+  // Keep the original text nodes, line breaks and layout of each heading.
+  for (const heading of $$('main :is(h1,h2,h3)')) {
+    if (!heading.querySelector('em')) {
+      titles.push(heading);
+      continue;
+    }
+    for (const run of [heading, ...heading.querySelectorAll('em,span')]) {
+      for (const text of [...run.childNodes]) {
+        if (text.nodeType !== Node.TEXT_NODE || !text.data.trim()) continue;
+        const ink = document.createElement('span');
+        text.replaceWith(ink);
+        ink.append(text);
+        titles.push(ink);
+      }
+    }
+  }
+  titles.forEach(el => el.classList.add('prism-ink'));
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const {target, isIntersecting} of entries) target.classList.toggle('prism-visible', isIntersecting);
+    });
+    [...titles, wordmark].forEach(el => observer.observe(el));
+  }
+  function syncColor() {
+    stopRipple?.();
+    const enabled = root.hasAttribute('data-prism');
+    wordmark.setAttribute('aria-pressed', String(enabled));
+    settleName?.cancel();
+    if (enabled && tier && !paused) {
+      settleName = wordmark.querySelector('.letter-base').animate(
+        [{fillOpacity:.42, strokeOpacity:.95}, {fillOpacity:.1, strokeOpacity:.1}],
+        {delay:4300, duration:700, easing:'ease-out', fill:'backwards'}
+      );
+    }
+    paintSky();
+  }
+  document.addEventListener('mission:color', syncColor);
+  syncColor();
+
   document.addEventListener('mission:theme', paintSky);
   addEventListener('resize', () => { if (stars.width !== innerWidth || innerHeight > stars.height) paintSky(); });
-  paintSky();
   chooseQuality();
   if (window.createJourney && $('#sculpture')) journey = window.createJourney({ ink, reportLoad: sample, onScroll: updateScroll, arrive });
   syncMotion();

@@ -9,24 +9,41 @@ window.createScenes = function createScenes({ ink, onChange }) {
   if (!window.WebGLRenderingContext) return null;
 
   /* ── Shaders ─────────────────────────────────────────────────────── */
-  const DOT = `precision highp float;
-    uniform vec3 view; varying vec4 box;
+  // Sample a slowly bending band of light at each particle or line vertex.
+  const LIGHT = `precision highp float;
+    uniform vec3 ink,view; uniform vec2 prism;
+    varying mediump vec3 tone;
+    vec3 tint(vec2 at) {
+      if (prism.x==0.) return ink;
+      vec2 p=at/view.xy;
+      float t=prism.y;
+      float phase=5.4*p.x+2.*p.y+.84*sin(4.7*p.y+t)+.62*sin(6.*p.x-t*.8)+t;
+      float u=.5+.5*cos(phase);
+      vec3 sky=vec3(.24,.68,1.), dusk=vec3(.82,.42,.68);
+      vec3 ember=vec3(1.,.24,.16), sun=vec3(1.,.86,.39);
+      vec3 color=mix(mix(sky,dusk,smoothstep(.02,.38,u)),mix(ember,sun,smoothstep(.67,.99,u)),smoothstep(.32,.67,u));
+      if (ink.r<.5) color=(1.-color)*.78;
+      return mix(ink,color,prism.x);
+    }`;
+  const DOT = LIGHT + `
+    varying vec4 box;
     void hide() { gl_Position=vec4(2.,2.,2.,1.); gl_PointSize=1.; box=vec4(0.,0.,1.,0.); }
     void put(vec2 at,vec2 size,float alpha) {
+      tone=tint(at);
       gl_Position=vec4(at/view.xy*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);
       gl_PointSize=ceil(max(size.x,size.y)*view.z)+2.;
-      box=vec4(size*view.z*.5,gl_PointSize,alpha);
+      box=vec4(size*view.z*.5,gl_PointSize,min(1.,alpha*(1.+.45*prism.x)));
     }`;
   const DOT_INK = `precision mediump float;
-    uniform vec3 ink; varying vec4 box;
+    varying vec3 tone; varying vec4 box;
     void main() {
       vec2 away=abs(gl_PointCoord-.5)*box.z;
       vec2 cover=clamp(box.xy-away+.5,0.,1.)*min(box.xy*2.,1.);
-      gl_FragColor=vec4(ink,1.)*(cover.x*cover.y*box.w);
+      gl_FragColor=vec4(tone,1.)*(cover.x*cover.y*box.w);
     }`;
   const LINE_INK = `precision mediump float;
-    uniform vec3 ink; varying vec3 edge;
-    void main() { gl_FragColor=vec4(ink,1.)*(clamp(edge.y-abs(edge.x),0.,1.)*edge.z); }`;
+    varying vec3 tone; varying vec3 edge;
+    void main() { gl_FragColor=vec4(tone,1.)*(clamp(edge.y-abs(edge.x),0.,1.)*edge.z); }`;
   const WAVES = `uniform vec3 waves[3];`;
 
   // Where a dot sits in the sculpture, and when the pour reaches it.
@@ -112,12 +129,13 @@ window.createScenes = function createScenes({ ink, onChange }) {
       float size=mix(g.z,mix(g.z,w.z,lands),e), tail=size*(1.+2.2*sin(3.14159*f));
       put(vec2(x,y-fall.y+(tail-size)*.5),vec2(size,tail),mix(g.w,w.w*lands,e));
     }`;
-  const LINE = `precision highp float;
-    uniform vec3 view; varying vec3 edge;
+  const LINE = LIGHT + `
+    varying vec3 edge;
     void line(vec2 at,float side,float width,float alpha) {
+      tone=tint(at);
       gl_Position=vec4(at/view.xy*vec2(2.,-2.)+vec2(-1.,1.),0.,1.);
       float reach=width*view.z*.5+.5;
-      edge=vec3(side*(reach+.5),reach,alpha*min(1.,width*view.z));
+      edge=vec3(side*(reach+.5),reach,min(1.,alpha*(1.+.45*prism.x))*min(1.,width*view.z));
     }`;
   const strokes = LINE + `
     attribute vec4 mark;
@@ -250,7 +268,7 @@ window.createScenes = function createScenes({ ink, onChange }) {
         gl.vertexAttribPointer(at,size,gl.FLOAT,false,stride,offset);
       }
       const hex = parseInt(ink().slice(1),16);
-      const all = {...values,view:[layer.w,layer.h,layer.ratio],ink:[(hex>>16)/255,(hex>>8&255)/255,(hex&255)/255]};
+      const all = {...values,prism:[strength,phase],view:[layer.w,layer.h,layer.ratio],ink:[(hex>>16)/255,(hex>>8&255)/255,(hex&255)/255]};
       for (const key in all) pass.uniforms[key]?.(all[key]);
       gl.viewport(0,0,canvas.width,canvas.height);
       gl.drawArrays(gl[mode],0,count);
@@ -571,16 +589,23 @@ window.createScenes = function createScenes({ ink, onChange }) {
       if (f.waves[0]?.t>1) f.waves.shift();
     }
   }
-  const markBusy = () => mark.over || mark.force>.002 || mark.waves.length>0;
+  let strength = document.documentElement.hasAttribute('data-prism') ? 1 : 0, phase = 0;
+  const markBusy = () => strength>0 || mark.over || mark.force>.002 || mark.waves.length>0;
   const pourAt = y => thread.on ? clamp((y-thread.from)/(thread.to-thread.from)) : 0;
   // Advance by dt seconds and paint what the reader can see. `all` repaints still scenes too.
   function frame(dt,y,spread,all) {
     waiting = false;
+    const wasColored = strength>0;
+    const goal = document.documentElement.hasAttribute('data-prism') ? 1 : 0;
+    if (paused || !tier || !dt) strength = goal;
+    else strength += (goal-strength)*(1-Math.exp(-dt*6));
+    if (Math.abs(goal-strength)<.002) strength=goal;
+    if (strength && tier) phase=(phase + dt*.82) % (Math.PI*10);
     thread.pour = pourAt(y);
     if (dt) step(dt);
     drawGear(spread);
     if (tier || all) { drawSky(); drawSea(); }
-    if (all || markBusy()) drawMark();
+    if (all || markBusy() || wasColored) drawMark();
     drawThread(y,spread);
   }
   function setShape(name) {
@@ -619,7 +644,6 @@ window.createScenes = function createScenes({ ink, onChange }) {
   return {
     measure, frame, setMode, setShape, fields:{sky,sea,mark},
     pulse() { if (!paused) spin.pulse = 0; },
-    pourAt,
     get waiting() { return waiting; },
     get busy() { return gear.shown || pouring() || (tier>0 && (sky.shown || sea.shown || (mark.shown && markBusy()))); }
   };
